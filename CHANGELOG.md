@@ -6,3 +6,5 @@
 - Übergabedokumentation konfliktfrei in `feature/phase-01-foundation` übernommen; bestehende README-Inhalte zusammengeführt.
 - React/TypeScript/Vite/PWA-Grundprojekt, envabhängige Testkennung, transaktionale Dexie-Outbox, Supabase-Migrationssockel ohne Clientrechte und CI angelegt.
 - Phase 01 bleibt bis zur Cloud-/Browser-/Geräteprüfung offen; keine Veröffentlichung.
+
+- Lint-Setup auf das in der Spezifikation geforderte ESLint umgestellt; TypeScript auf kompatible 5.9-Version gesetzt.

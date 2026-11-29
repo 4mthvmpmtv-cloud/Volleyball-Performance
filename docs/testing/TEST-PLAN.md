@@ -20,10 +20,10 @@ P0 Datenverlust/Sicherheit/falsche Statistik/nicht nutzbare Live-Erfassung; P1 s
 
 
 ## Phase-01-Prüfbericht 29.11.2026
-- `npm run check` — bestanden: Oxlint; Vitest 2/2 (Outbox + Metadaten atomar, Rollback bei Folgefehler); TypeScript und Vite/PWA-Build.
+- `npm run check` — bestanden: ESLint; Vitest 2/2 (Outbox + Metadaten atomar, Rollback bei Folgefehler); TypeScript 5.9 und Vite/PWA-Build.
 - `VITE_APP_ENV=test npm run build` — bestanden; Test-Manifest/App-ID erzeugt.
 - `npm audit --audit-level=moderate` — bestanden, 0 Schwachstellen nach Auflösung gepatchter Workbox-Abhängigkeiten.
-- `npm run test:e2e` — blockiert, Chromium nicht installiert. `npx playwright install chromium` scheiterte wiederholt durch HTTP 403 vom Browser-CDN.
+- `npm run test:e2e` lokal — blockiert, Chromium fehlt; `npx playwright install chromium` scheiterte mit HTTP 403 vom Browser-CDN. Derselbe Playwright-Smoke-Test lief in GitHub Actions erfolgreich (Run `46235546043`, Commit `8e80ea59703ad03ee7e4b8ac5517a79dae2eae18`).
 - Supabase-Migration/RLS und Rechte: nicht ausgeführt, weil kein Projekt oder CLI-/Datenbankzugang bereitgestellt wurde.
 - Safari/PWA auf realem iPad/iPhone, Desktop, Deploy, Offline-Neustart: nicht geprüft.
 

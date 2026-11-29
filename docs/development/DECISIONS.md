@@ -15,7 +15,7 @@ Freigegeben: alle 16 Abschnitte gemäß MASTER-PROMPT. Spätere Änderungen: kei
 
 
 ## Technische Festlegungen aus Phase 01 (29.11.2026)
-- Entwicklungsstand: React 19, TypeScript 7, Vite 8, Tailwind CSS 4, `vite-plugin-pwa`, Dexie 4, Zustand 5, Supabase JS 2, Recharts 3, React PDF 4, Vitest 5 und Playwright 1. npm-Lockfile fixiert die konkreten Paketauflösungen. Aktualisierungen bleiben reguläre Reviewänderungen.
+- Entwicklungsstand: React 19, TypeScript 5.9, Vite 8, Tailwind CSS 4, `vite-plugin-pwa`, Dexie 4, Zustand 5, Supabase JS 2, Recharts 3, React PDF 4, Vitest 5, Playwright 1 und ESLint 9. npm-Lockfile fixiert die konkreten Paketauflösungen. Aktualisierungen bleiben reguläre Reviewänderungen.
 - PWA-Service-Worker cached nur statische App-Shell-Dateien; keine API-Antworten, Spielerdaten oder Freigaben werden durch Workbox gecacht. Updates benötigen Bestätigung (`prompt`).
 - Lokale IndexedDB-Outbox und Metadaten werden in einer Dexie-Transaktion geschrieben. Datenbanknamen unterscheiden die Laufzeitumgebung. Dies ist ein Fundament und noch kein Spiel-/Sync-Datenmodell.
 - Test- und Produktionsmanifest tragen getrennte Namen und App-IDs. Getrennte Origins, Projekte, Datenbanken und PWA-Scopes müssen bei der Bereitstellung noch tatsächlich eingerichtet werden; die Kennungen allein sind keine Isolation.
@@ -23,3 +23,5 @@ Freigegeben: alle 16 Abschnitte gemäß MASTER-PROMPT. Spätere Änderungen: kei
 - Sicherheitskonflikt bleibt offen: anonyme/scoped Zugänge ohne persönliche Konten müssen mit RLS, serverseitiger Widerrufbarkeit und Offline-Nutzung zusammenpassen. Offline-Rechteentzug kann nach bestehender lokaler Bereitstellung erst beim nächsten Onlinekontakt wirksam werden; dies ist in der Spezifikation ausdrücklich als Grenze festgehalten. Kein Session-/JWT-Verfahren wird ohne Testprojekt und Sicherheitsprüfung festgelegt.
 - npm-Audit meldete initial moderate Glob-/minimatch-Funde in Workbox. Mit aufgelösten, nicht betroffenen Versionen (`glob` 14.0.6 und `minimatch` 11.0.9) ist `npm audit --audit-level=moderate` sauber; Build und Tests liefen danach erneut erfolgreich.
 - Keine Kostenpflicht oder Hostinganbieter festgelegt. Fehlende Projekt-URL/Zugänge blockieren die Cloudteile von Phase 01.
+
+- ESLint 9 wird als geforderter Linter verwendet. TypeScript wurde für die unterstützte `typescript-eslint`-Peer-Range auf 5.9 festgelegt; TypeScript 7 wird derzeit vom ausgewählten Parser nicht unterstützt.

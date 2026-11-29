@@ -4,16 +4,16 @@ Alle Einträge offen; erst nach Implementierung und nachgewiesenem Test abhaken.
 ## Implementierungsstand Phase 01 (29.11.2026)
 Die großen Anforderungsgruppen bleiben offen, bis alle Unteranforderungen geprüft sind. Teilfortschritte: React/TypeScript/Vite/PWA-Projekt, IndexedDB-Transaktion, statische Offline-App-Shell, envabhängige App-/DB-Kennung, serverseitig gesperrter SQL-Sockel sowie CI-Workflow angelegt. Zwei lokale Datenbanktests, Lint, TypeScript-Build und npm-Audit bestanden.
 
-- [x] VP-01-001a — Grundprojekt React/TypeScript/Vite erstellt; übrige in VP-01-001 genannte Bibliotheken im Lockfile installiert. Fachfunktionen dieser Bibliotheken noch offen.
+- [x] VP-01-001a — Grundprojekt React/TypeScript 5.9/Vite erstellt; übrige in VP-01-001 genannte Bibliotheken im Lockfile installiert. Fachfunktionen dieser Bibliotheken noch offen.
 - [x] VP-01-002a — `src/core/database` als getrennte Datengrenze angelegt; UI greift nicht direkt auf Datenbanktabellen zu. Domain-Schicht muss mit Fachmodellen erweitert werden.
 - [x] VP-01-004a — PWA-App-Shell und lokale Dexie-Transaktion eingerichtet; atomarer Schreib-/Rollbacktest bestanden. Vollständige Offline-Spielabläufe sind offen.
 - [x] VP-01-005a — Repository enthält keine Projektschlüssel, Spieler- oder Spieldaten; Environment-Dateien mit Credentials sind ignoriert.
 - [x] VP-15-001a — `develop` und `feature/phase-01-foundation` angelegt; `main` blieb unverändert. Weitere `fix/*`/`hotfix/*` werden bei Bedarf angelegt.
-- [x] VP-15-005a — CI-Workflow für Lint, Unit-Tests, Test-Build und npm-Audit angelegt; GitHub Actions wurde noch nicht auf einem Remote-Run verifiziert.
+- [x] VP-15-005a — GitHub Actions für Lint, Unit-Tests, Test-Build, Playwright-E2E und npm-Audit angelegt und auf Commit `8e80ea59703ad03ee7e4b8ac5517a79dae2eae18` vollständig erfolgreich ausgeführt.
 - [ ] VP-01-007 — Vereinszugang serverseitig verifizieren (Testprojekt/Zugänge fehlen).
 - [ ] VP-01-008 / VP-02-009 — Migration ausführen und Datenbankzugriff/RLS in separater Testumgebung nachweisen (nicht verfügbar).
 - [ ] VP-15-002 — Separate Test-App, URL, Datenbank und Origins/PWA-Scope einrichten (Hostingzugang/URL fehlen).
-- [ ] VP-16-005 — Reale iPad-/iPhone-Tests; außerdem Playwright-E2E (Chromium-CDN verweigert Download mit HTTP 403).
+- [ ] VP-16-005 — Reale iPad-/iPhone-PWA-Tests stehen noch aus. Playwright-E2E besteht in GitHub Actions; lokaler Chromium-Download bleibt durch HTTP 403 gesperrt.
 
 
 ## 01 Systemarchitektur
