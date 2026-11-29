@@ -1,0 +1,12 @@
+# Architektur
+Verbindliche Produktregeln: ../requirements/MASTER-PROMPT.md. Vorgeschlagene Implementierungsstruktur:
+```
+src/app
+src/features/{dashboard,live-match,analytics,tournaments,teams,archive,reports,settings}
+src/{core,shared,design-system,database,sync}
+supabase/{migrations,functions}
+tests/{unit,integration,e2e}
+public
+.github/workflows
+```
+UI → Domain-Kommandos → lokale transaktionale Speicherung (Dexie) → Outbox → autorisierte Serveroperation → PostgreSQL → Realtime/Delta-Abgleich. Server prüft Vereinsgrenze, Slotrechte, Schreibgerätegeneration und Idempotenz; Realtime ersetzt keinen dauerhaften Delta-Abgleich. Domain-Projektionen aus Ereignissen, zentrale Statistikbibliothek für UI, PDF und freigegebene Berichte. Korrektur/Undo als referenzierende Operation, keine stille Rohdatenmutation. Score/Rotation/Lineup-Änderungen atomar; serverseitige Versionsprüfung für Controlleroperationen. Konflikte in separater Review-Queue, unklarer Kontext explizit. Cache pro Umgebung/Verein; PWA Service Worker nur für passende Assets, sensible Freigabeantworten nicht öffentlich cachen. Offlinezugang nur nach vorheriger autorisierter Bereitstellung. Keine persönlichen Konten: serverseitig verifizierter Vereinszugang, scoped kurzlebige Sitzungen und Erfasserslot-Capabilities; Supabase-RLS oder streng begrenzte serverseitige Operationen mit zusätzlicher Autorisierung. Keine Service-Role-Schlüssel im Browser. Berichtstoken nur gehasht speichern, hohe Entropie, Rate-Limits, Widerruf, noindex/no-store, Referrer-Policy no-referrer; keine Tokenlogs. Separate Test-/Produktivprojekte, Origins und PWA-IDs. Keine Videomodule. Erweiterungen über Domain-Schnittstellen, keine leeren UI-Reiter. Konkrete Auth-/Hosting-/Migrationsstrategie vor Umsetzung prüfen.

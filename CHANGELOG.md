@@ -1,0 +1,8 @@
+# Changelog
+## Unreleased – 28.11.2026
+- Konzeption und Übergabedokumentation erstellt. Keine implementierte oder veröffentlichte App-Version.
+
+## Unreleased – 29.11.2026
+- Übergabedokumentation konfliktfrei in `feature/phase-01-foundation` übernommen; bestehende README-Inhalte zusammengeführt.
+- React/TypeScript/Vite/PWA-Grundprojekt, envabhängige Testkennung, transaktionale Dexie-Outbox, Supabase-Migrationssockel ohne Clientrechte und CI angelegt.
+- Phase 01 bleibt bis zur Cloud-/Browser-/Geräteprüfung offen; keine Veröffentlichung.

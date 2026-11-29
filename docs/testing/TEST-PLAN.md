@@ -1,0 +1,30 @@
+# Testplan
+Automatisiert: TypeScript, ESLint, Vitest Unit/Integration, Statistikreferenzen, DB/RLS und Serverrechte, Playwright, Produktionsbuild, Abhängigkeits-/Sicherheitsprüfung. Reale Safari/PWA-Tests iPad Querformat und iPhone Hochformat zusätzlich, Desktop. Ergebnisse mit Umgebung, Commit, Befehlen, Pass/Fail/Blocked und Nachweis dokumentieren.
+
+## A Ligaspiel
+Best-of-5 mit fünf Sätzen; alle 21 Bewertungen; Aufschlagwechsel/Rotation; Wechsel, Auszeiten; Satzabschluss undo; Scorekorrektur; Archiv; unabhängige Statistikrechnung. Doppeltipp gleiche Aktion, anderer Spieler/Button, Zeitgrenze, Undo, automatische Punkte atomar. Satzstartaufstellung wiederherstellen.
+## B Turnier
+8 Spieler, 5 Gegner/Spiele; Kader/Regeln übernehmen; Aufstellungen ändern; Einzel-/Gesamtanalyse; gepoolte Tagesperformance; 8 Einzel-PDFs, gemeinsame PDF, ZIP; iPhone teilen; Mannschafts-/Spielerlink; Korrektur aktualisiert Link; Filter/Vorlagen; keine fremden personenbezogenen Details in Einzelberichten.
+## C Mehrgeräte
+Solo starten, drei Erfasser hinzufügen; Rechte, gleichzeitige Aktionen; Slotwechsel, gleiches Code auf anderem Gerät, alte Sitzung sperren; Aufgaben neu verteilen; Controller übertragen; Netzwerkduplikate; solo beenden. Unberechtigte Aktionen serverseitig ablehnen; alte Offline-Ereignisse zur Prüfung.
+## D Offline
+Netz trennen, alle Aktionen lokal; App schließen, Gerät neu starten, offline abschließen; Netz wiederherstellen, Outbox vollständig; Konflikte, späte Ereignisse, unklarer Kontext, Offline-Undo; JSON Backup/Restore; keine Duplikate oder verlorenen bestätigten lokalen Ereignisse im getesteten Szenario. Cache-/Speichergrenzen dokumentieren. PWA-Update während Spiel testen.
+## E Regeln/Sicherheit
+Mixed Mindestzahl, Mehrfachwechsel, Warn/Block/Aus, Libero optional, Systeme, Satzregeln; fehlende Aktionen nicht bewerten; tenant isolation, direkte API/DB-Zugriffe, Token-Ratenlimit, widerrufene Links, abgelaufene Slots, eingeschränkte Berichtsinhalte, kein PIN für Links, keine Secrets in Bundle/Logs, Test-/Produktivtrennung. Weitergeleitete Links sind bewusst zugänglich.
+## F Statistik und UI
+0 Aktionen = kein Wert; Gewichtungsrenormalisierung; 0 und 100 Grenzen; negative Effizienz; Geblockt separat; Stichprobengrenzen; Pooling statt Mittelung; Rollenhinweis; taktische Kennzahlen nur gültiger Rally-Startkontext; fehlende Daten nicht nullsetzen; identische Live/Archiv/PDF/Link-Berechnung. Beispiel Angriff [3 Fehler,2 Geblockt,4 Schlecht,6 Gut,5 Perfekt] = 52.5%, nach 41 Gut = 67.62295%; Punktquote 25%→8.19672%, Effizienz 0. Dashboard verschieben/skalieren, Filter erhalten, iPad Live ohne Scrollen, iPhone vollständige Erfassung, PDF Seitenumbrüche.
+## Performanceziele (zu messen, keine Garantien)
+Spielerauswahl, lokale Bewertung, Undo <100 ms; Rotation <150 ms; Sync stabiles Netz <2 s; Einzelanalyse <500 ms; Turnier <2 s; Einzel-PDF <5 s; warmer Start <2 s. Repräsentative Daten und reale Geräte dokumentieren.
+## Release-Gate
+P0 Datenverlust/Sicherheit/falsche Statistik/nicht nutzbare Live-Erfassung; P1 schwerwiegende Kernfehler; P2 Nebenfunktion; P3 Optik. P0/P1 und jede fehlgeschlagene Pflichtprüfung blockieren. P2/P3 nur ausdrücklich akzeptiert. Keine fiktiven Produktivdaten/Platzhalter. Persönliche Freigabe, Tag, Release Notes, Rollbackplan.
+
+
+## Phase-01-Prüfbericht 29.11.2026
+- `npm run check` — bestanden: Oxlint; Vitest 2/2 (Outbox + Metadaten atomar, Rollback bei Folgefehler); TypeScript und Vite/PWA-Build.
+- `VITE_APP_ENV=test npm run build` — bestanden; Test-Manifest/App-ID erzeugt.
+- `npm audit --audit-level=moderate` — bestanden, 0 Schwachstellen nach Auflösung gepatchter Workbox-Abhängigkeiten.
+- `npm run test:e2e` — blockiert, Chromium nicht installiert. `npx playwright install chromium` scheiterte wiederholt durch HTTP 403 vom Browser-CDN.
+- Supabase-Migration/RLS und Rechte: nicht ausgeführt, weil kein Projekt oder CLI-/Datenbankzugang bereitgestellt wurde.
+- Safari/PWA auf realem iPad/iPhone, Desktop, Deploy, Offline-Neustart: nicht geprüft.
+
+Siehe vollständigen Phasenbericht `../reports/PHASE-01-REPORT.md`.
