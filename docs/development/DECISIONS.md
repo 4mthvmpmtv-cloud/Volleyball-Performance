@@ -1,4 +1,13 @@
 # Entscheidungen
+
+## 01.12.2026 · Arbeitsauftrag und Spezifikationsstände
+
+- Die technische Fertigstellung von Phase 01 ist beauftragt. GPT Work steuert und prüft; Codex übernimmt die Implementierung. Prüfbasis ist der aktuelle GitHub-Stand, für diesen Abgleich `3963386`.
+- Der Masterauftrag benennt V1.0, elf Phasen sowie den Fortbestand freigegebener Produktanforderungen. Zuvor wurden V2.0 und 17 iPad-Oberflächen freigegeben. Der [Quellenabgleich](../spec/README.md) nennt die Abweichungen. Zum Zeitpunkt des Abgleichs ist keine pauschale Rücknahme der 17 Freigaben dokumentiert.
+- Für den Übergang zu Phase 02 ist der vollständige Prüfbericht persönlich zu kontrollieren. Manuelle iPad-/iPhone-Gates einzeln dokumentieren. Technische Arbeit in der beauftragten Phase ohne Geräteabhängigkeit kann weiterlaufen.
+
+## Bisherige Entscheidungsstände
+
 Freigegeben: alle 16 Abschnitte gemäß MASTER-PROMPT. Spätere Änderungen: keine persönlichen Accounts (13), Vereinsverwaltungsschlüssel, individuelle Erfassercodes, unbegrenzte widerrufbare dynamische Berichtslinks ohne PIN; keine Videoanalyse (14); vollständige Branchstrategie, getrennte Testumgebung, persönliche Live-Freigabe (15); selbstständige Phasen, Bericht je Phase, Cleanup am Ende, vollständiger Kernumfang vor Release (16).
 
 ## Offen / vor betroffener Implementierung klären

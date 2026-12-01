@@ -1,4 +1,9 @@
-# Volleyball Performance – verbindliche Produktspezifikation
+# Volleyball Performance · Fachquellen und ursprüngliche Spezifikation
+
+Der aktuelle Arbeitsauftrag umfasst die technische Projektgrundlage. Für Quellen, Freigaberegister und fachliche Widersprüche gilt der [Spezifikationsindex](../spec/README.md). Codex implementiert die freigegebenen Arbeitspakete; GPT Work leitet das Projekt und prüft unabhängig. Die folgenden VP-Abschnitte dokumentieren die ursprüngliche Übergabe. Bei fachlichen Abweichungen ist vor betroffener Umsetzung die dokumentierte Auflösung oder Entscheidung des Projektinhabers einzuholen.
+
+## Ausgangsdokument vom 28.11.2026
+
 Stand: 28.11.2026 | Ziel: v1.0.0 | Repository: https://github.com/4mthvmpmtv-cloud/Volleyball-Performance
 
 Alle 16 Abschnitte sind konzeptionell freigegeben. Spätere Entscheidungen ersetzen frühere widersprüchliche Vorschläge. Technische Detailentscheidungen in DECISIONS.md sind ausdrücklich noch offen. Keine Videoanalyse, keine persönlichen Benutzerkonten. Keine Veröffentlichung ohne persönliche Freigabe.

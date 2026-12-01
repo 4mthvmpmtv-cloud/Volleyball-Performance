@@ -8,8 +8,14 @@ Diese Datei wurde bei der Übernahme angelegt. Eine frühere Datei unter diesem 
 
 - `main` und `develop` lagen bei der Übernahme auf `718fd29`. Der bestehende Phase-01-Branch `feature/phase-01-foundation` stand auf `adbb12e`. Weiterarbeit und Prüfung laufen im Entwurfs-PR nach `develop`. [GitHub PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1)
 - `0a4a769` ergänzt den serverseitigen Vereinszugang, persistente Gerätesitzungen und die additive Migration. `a6e4d90` ergänzt Vite-/PWA-Umgebungstrennung und Tests. [Phase-01-Bericht](../reports/PHASE-01-REPORT.md)
-- Die vorhandene Oberfläche zeigt den technischen Status. Die sieben ausdrücklich freigegebenen Ansichten sind Dashboard, Spielbetrieb, Spieleinrichtung, Live-Spiel, Auszeiten und Satzwechsel, Teamanalyse und Spieleranalyse. Die konkreten Layoutfreigaben liegen im separaten Chat. Der Checkout enthält das allgemeine Designsystem. Für eine spätere Implementierung die freigegebenen Vorlagen anfordern und versionieren. [Designsystem](../design/DESIGN-SYSTEM.md)
+- Alle 17 iPad-Oberflächen sind visuell freigegeben. Der App-Einstieg dient in Phase 01 der technischen Zustandsprüfung. [Designsystem](../design/DESIGN-SYSTEM.md)
 - Einstiegspunkte sind `api/session.ts`, `server/session.ts`, `server/supabase.ts`, `supabase/migrations/`, `supabase/tests/`, `src/core/database/` und `e2e/foundation.spec.ts`. Die serverseitige API und die Entwicklung ohne Backend schließen im Fehlerfall. [Betriebsanleitung](../testing/PHASE-01-TESTUMGEBUNG.md)
+
+## Aktueller Phase-01-Auftrag
+
+Die Projektleitung hat den gegenüber früheren Prüfungen erweiterten GitHub-Stand `3963386` auf dem Feature-Branch als Arbeitsbasis geprüft. Der lokale ältere Client-Commit `19eabfb` ist kein erforderlicher Nachtrag zum serverseitigen Sitzungsmodell. Den aktuellen PR-Head vor jeder Fortsetzung vergleichen.
+
+GPT Work verwaltet Anforderungen, koordiniert die Testinfrastruktur und prüft Codex-Ergebnisse unabhängig. Codex führt [P01-OFFLINE](../development/tasks/P01-OFFLINE.md), [P01-MIG](../development/tasks/P01-MIG.md) und [P01-INFRA](../development/tasks/P01-INFRA.md) gemäß Auftrag und Ist-Stand aus. Die gehostete Testdatenbank registriert `20261201135835_foundation` und `20261201135853_device_sessions`. Der vollständige Hosted-Nachweis umfasst zusätzlich die Vercel-API und zwei synthetische Vereine. Zur Geräteautorisierung N11 die bestehende 30-Tage-Sitzung und die verlangte Gerätefreigabe bis Widerruf getrennt bewerten.
 
 ## Fortsetzen
 

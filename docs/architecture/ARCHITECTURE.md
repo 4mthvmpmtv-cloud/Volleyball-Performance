@@ -1,4 +1,9 @@
 # Architektur
+
+## Aktualisierung vom 01.12.2026
+
+Der aktive Stand nutzt die Same-Origin-Session-API. Die Trennung von dauerhafter Gerätefreigabe und erneuerbarer Sitzung ist eine offene Sicherheitsentscheidung (N11).
+
 Verbindliche Produktregeln: ../requirements/MASTER-PROMPT.md. Vorgeschlagene Implementierungsstruktur:
 ```
 src/app

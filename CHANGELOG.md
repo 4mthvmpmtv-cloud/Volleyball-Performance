@@ -1,4 +1,9 @@
 # Changelog
+
+## Aktualisierung vom 01.12.2026
+
+Phase 01: Spezifikationsindex, Arbeitsaufträge, Hosted-Supabase-Nachweis und Tests für Wiederöffnung und Umgebungstrennung ergänzt.
+
 ## Unreleased – 28.11.2026
 - Konzeption und Übergabedokumentation erstellt. Keine implementierte oder veröffentlichte App-Version.
 

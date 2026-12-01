@@ -7,3 +7,9 @@ Vor der Arbeit README, [Übergabe](docs/handover/CODEX_HANDOVER.md), Master-Spez
 - Test und Produktion bei Domains, Projekten, Sitzungen, Daten und PWA trennen. Keine Veröffentlichung, kostenpflichtigen Dienste oder destruktiven Datenbankänderungen ohne Freigabe. Keine Secrets oder personenbezogenen Daten in GitHub, Browser-Bundles oder Testnachweise übernehmen.
 - Änderungen, Entscheidungen, Checklistenstatus, Fehler, Ursachen und offene Arbeiten im Repository dokumentieren. Pro Phase den geprüften Commit, Anforderungen, Befehle, tatsächliche Testergebnisse, offene Fehler und nächste Schritte berichten. Browserautomation und echte Gerätetests getrennt ausweisen. Reproduzierbare Nachweise beifügen, soweit möglich.
 - Fehlgeschlagene oder ausstehende Pflichtprüfungen und P0/P1-Fehler blockieren die Abnahme. P2/P3-Abweichungen brauchen eine ausdrückliche Ausnahme. Fehlende Zugänge konkret benennen und verfügbare lokale Arbeit fortsetzen.
+
+## Verantwortlichkeiten
+
+GPT Work führt die Anforderungen und Aufträge, koordiniert Migrationen ausschließlich im bestätigten Testprojekt, überprüft den tatsächlichen Diff und führt die unabhängige Qualitätsprüfung. Codex verantwortet Code, Migrationen, automatisierte Tests und technische Dokumentation im beauftragten Umfang. Nur ein Bearbeiter darf gleichzeitig denselben Code ändern. Bei einem unerwarteten Remote-Commit zuerst den Diff prüfen und die Arbeitspakete abgleichen.
+
+Die Aufträge für Phase 01 stehen unter [docs/development/tasks](docs/development/tasks/). Alle 17 iPad-Freigaben gelten als Gestaltungsgrundlage. Phase 02 beginnt nach persönlicher Freigabe. Physische iPad-/iPhone-Abnahmen getrennt vom technischen Status führen und unabhängige Arbeiten fortsetzen. Sicherheitsentscheidungen, Bewertungsänderungen, Kosten und Freigaben des Produktivbetriebs durch den Projektinhaber entscheiden lassen.

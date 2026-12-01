@@ -1,6 +1,20 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
-**Stand 01.12.2026 · Abnahme ausstehend**
+**Nachprüfung vom 01.12.2026 · Phase 01 in Entwicklung · persönliche Abnahme offen**
+
+| Gegenstand | Erhobener Befund |
+|---|---|
+| Basis | Feature-Branch auf 3963386, bestehender PR #1 nach develop. Die Ergänzungen betreffen die Projektunterlagen, zwei Dexie-Tests und die Angleichung der beiden Migrationsdateinamen an die gehostete Historie. Der frühere lokale Browserclient 19eabfb gehört nicht zum serverseitigen Zugangskonzept. |
+| Supabase-Testprojekt | Beide Migrationen angewandt und registriert: 20261201135835 foundation und 20261201135853 device_sessions. Die SQL-Inhalte stimmen mit der geprüften Branch-Basis überein. |
+| Tabellenrechte | organizations, organization_access und device_sessions erzwingen RLS. Katalogprüfung: anon, authenticated und service_role haben keine direkten SELECT/INSERT/UPDATE/DELETE-Rechte. Leseaufruf per Publishable Key auf jede der drei Tabellen ergab HTTP 401. |
+| Zwei synthetische Vereine | In zurückgerollter Transaktion zwei Sitzungen eröffnet. Fremder Schlüssel und vereinsfremder Widerruf wurden abgewiesen. Eigener Widerruf entzog den Zugriff, die zweite Sitzung blieb gültig. Ein erster Prüfversuch kombinierte Widerruf und Lesen in einem SQL-Ausdruck und lieferte einen Fehler. In getrennten Anweisungen bestanden alle Einzelprüfungen. |
+| Lokale Prüfung | npm run check und separater Testbuild erfolgreich. Sechs Vitest-Tests bestanden einschließlich Wiederöffnung und Speichertrennung. Drei PostgREST-Tests ohne lokalen Testserver übersprungen. npm audit meldete 0 Schwachstellen. Lokaler Playwright-Lauf konnte alle sieben Fälle wegen fehlender Chromium-Binärdatei nicht starten. Remote-CI separat anhand des jeweiligen Commits prüfen. |
+| Offene technische Freigaben | Vercel-Verbindung, private HTTPS-Testadresse, gehosteter API-Lebenszyklus und serverseitige Variablen. N11 erfordert dauerhafte, einzeln widerrufbare Geräteautorisierung. Bisher endet die einzige Sitzung nach 30 Tagen. Vorschlag zur Entscheidung: dauerhafte Gerätefreigabe von kurzlebigen, erneuerbaren Sitzungen trennen und bei Erneuerung Widerruf und Schlüsselgeneration prüfen. |
+| Manuelle Abnahme | Installation, Offline-Neustart und Sitzungsverhalten auf echtem iPad und iPhone stehen aus. Phase 02 wartet auf persönliche Freigabe. |
+
+Der folgende frühere Prüfstand bis Commit 3963386 bleibt als historischer Nachweis erhalten. Für den aktuellen Status gelten die Nachprüfung oben und der CI-Lauf auf dem neuesten PR-Head.
+
+**Früherer Prüfstand**
 **Branch** `feature/phase-01-foundation` · **Implementierungs-Commits** `0a4a769` und `a6e4d90`
 
 ## Übernommener Stand

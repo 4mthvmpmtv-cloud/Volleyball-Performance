@@ -10,6 +10,14 @@ Offline-first Volleyball-Spielstatistik, Turniere, Analysen und Berichte. Das Pr
 - Roadmap und Status: [ROADMAP.md](docs/development/ROADMAP.md), [PROJECT-STATUS.md](docs/development/PROJECT-STATUS.md)
 - Architektur und Datenmodell: [ARCHITECTURE.md](docs/architecture/ARCHITECTURE.md), [DATABASE.md](docs/architecture/DATABASE.md)
 
+## Phase 01
+
+GPT Work koordiniert und prüft. Codex bearbeitet die beauftragte Implementierung im bestehenden PR #1. Die 17 iPad-Ansichten sind visuell freigegeben. Der technische Abnahmestand steht im Phasenbericht.
+
+- [Architektur und Offline-Persistenz](docs/development/tasks/P01-OFFLINE.md)
+- [Datenbank und Sessions](docs/development/tasks/P01-MIG.md)
+- [Vercel-Testbetrieb und Abnahme](docs/development/tasks/P01-INFRA.md)
+
 ## Lokale Entwicklung
 
 Voraussetzung: Node.js 24 LTS und npm 11.

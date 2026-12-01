@@ -1,0 +1,14 @@
+# Einstellungen & Bedienkomfort
+
+**Bezug:** N, O, M20–22 · Designregelwerk V2.0
+
+Gruppierte Apple-Stil-Listen, Basis/Erweitert, automatische Speicherung mit Undo. Persönliche Geräteeinstellungen getrennt: Hell/Dunkel/System als Segmented Control, Vereinsfarben/Paletten/HEX, drei Glaseffektstufen, gespeicherte Dashboard-Vorlagen, Sprache Deutsch/Englisch manuell, Disziplin Kürzel/Piktogramm, Tastaturkürzel, reduzierte Animationen. Reset nur persönliche lokale Einstellungen, nie Spiel-/Vereinsdaten. App-Version und Verbindungsstatus, Installationsanleitung, zentraler Hilfebereich.
+
+Vereins-Dashboard und adaptive Anlage; Geräteverwaltung/Widerruf; zentrale Berichtsfreigabeübersicht. Gemeinsame fachliche Einstellungen geschützt: Mannschaftspositionsgewichte, Spielerüberschreibung, verbindliche Indexreferenz, Regelvorlagen. Persönliche Radar-Vergleichsvorauswahl getrennt und lokal (16 V1.2). Kein frei editierbarer Formeleditor; Mindestwert 5 fest, Fenster 3 Spiele bzw. 3 Ballwechsel. Entscheidung vor historischer Neuberechnung bei Softwareupdate.
+
+Ladezustand textlich, keine Skeleton-Pflicht; leere Bereiche einfacher Text; Erfolg außerhalb Live kurze Textmeldung, Fehler kleine schwebende Meldung. Nichtflüchtiger Sync-Status weiterhin bei ausstehenden Live-Aktionen. Suche aktualisiert während Eingabe. Abgestufte Bestätigungen (normales Spielende, zusätzlicher Schutz endgültige Löschung); Einrichtung verlassen immer bestätigen. Kleiner Updatehinweis, kein Introvideo. Keine zusätzlichen Gesten außerhalb Live.
+
+Abnahme: Einstellungsänderung/Undo, persistenter Gerätekontext, Sprache vollständig, Reset ohne Datenverlust, geschützte fachliche Änderungen, Kontrast bei eigenen Farben, Fehler-/Lade-/Leerzustände.
+
+## Einstellungen 16 V1.2
+Seitliche Kategorien, gruppierte Listen rechts; Allgemein, Erscheinungsbild, Hintergrundbilder, Layout & Bedienung, Live-Erfassung, Analyse, Berichte, Daten/Synchronisation, Hilfe/Installation, Erweitert. Rechts Live-Vorschau für Gestaltung/Bedienung. Hintergrundbildbibliothek mit 3 fotografischen Standardmotiven (siehe 01), eigene Bilder, Aktivierung, Abdunklung, Unschärfe, Bildposition, Entfernen; lokale Offline-Bildspeicherung und Komprimierung als technische Lösung vorgesehen. Dateiformate und Limits (JPG/PNG/WebP ≤10 MB im Demo) noch zu validieren, HEIC/iOS Import berücksichtigen. Keine Cloud-Übertragung eigener Bilder als Default. Bei Entfernen einer Bildreferenz in Vorlagen sinnvoller Fallback, Originaldatei bleibt unverändert. Gerätelayoutvorlagen einschließlich Hintergrundwahl. Reset mit Bestätigung, keine Vereins-/Spiel-/Sync-Daten löschen. Glaseffekt, Farbe und Hintergrund dürfen Bewertungsfarben nicht verändern. Rotationsgeschwindigkeit 400 ms oder aus, kein unfreigegebener Regler. Authentische Systemmodus-Reaktion und vollständige Tastaturfunktion noch testen.

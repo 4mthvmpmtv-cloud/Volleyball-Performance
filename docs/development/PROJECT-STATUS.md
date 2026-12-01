@@ -1,5 +1,10 @@
 # Projektstatus
 
+## Aktualisierung vom 01.12.2026
+
+Phase 01 ist in Entwicklung. Zwei Migrationen sind im Supabase-Testprojekt registriert. RLS, Browser-Leseverbote, Vereinsgrenzen und Widerruf wurden dort überprüft. Vercel-Preview, Geräteberechtigung N11 und persönliche Geräteprüfung stehen offen. Maßgebliche Nachweise im [Prüfbericht](../reports/PHASE-01-REPORT.md).
+
+
 Stand 01.12.2026. Phase 01 ist auf dem Feature-Branch in Arbeit. Der Ausgangsstand `adbb12e` enthielt bereits Vite/React, PWA-Shell, Dexie-Transaktion, eine gesperrte Supabase-Migration und grüne GitHub-CI. `main` und `develop` stehen auf `718fd29`. [Entwurfs-PR nach develop](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1)
 
 Die aktuelle Implementierung ergänzt den serverseitigen Vereinszugang, persistente Gerätesitzungen, gezielten Widerruf, lokale SQL-/REST-Prüfungen und einen Offline-Wiederanlauf der App-Shell. Chromium 156, PostgreSQL 17.12 und PostgREST 16.6 standen lokal für die automatisierten Prüfungen zur Verfügung. Die Prüfungen und ihre Grenzen sind im Phasenbericht beschrieben. [Phase-01-Prüfbericht](../reports/PHASE-01-REPORT.md)

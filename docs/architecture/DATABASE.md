@@ -1,4 +1,9 @@
 # Logisches Datenmodell (Entwurf, keine ausgeführte Migration)
+
+## Aktualisierung vom 01.12.2026
+
+Die im Testprojekt registrierten Versionen lauten 20261201135835 und 20261201135853. Beide Dateien sind inhaltlich unverändert zum Stand 3963386. Die Tabelle device_sessions und beide Vereinstabellen erzwingen RLS. Die Browserrollen haben keine direkten Tabellenrechte.
+
 Alle IDs UUID, Zeitstempel UTC, Vereinsgrenze durch FK/Constraints und serverseitige Autorisierung. Historische Zuordnungen erhalten.
 
 | Entität | Wesentliche Felder / Beziehungen |

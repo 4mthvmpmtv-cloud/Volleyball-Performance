@@ -1,5 +1,21 @@
 # Master-Checkliste
-Alle Einträge offen; erst nach Implementierung und nachgewiesenem Test abhaken. Jede Zeile ist eine Anforderungsgruppe; Agent ergänzt atomare Unter-IDs vor Umsetzung.
+Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gilt der [Spezifikationsindex](../spec/README.md). Ein Haken in einer Unteranforderung steht für den dort benannten Einzelbeleg. Der aktuelle Phasenbericht fasst unabhängige Nachprüfungen und offene Gates zusammen.
+
+## Steuerungsstand Phase 01 am Eingang des Masterauftrags
+
+Ausgangscommit `3963386` auf `feature/phase-01-foundation`, [PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1). Die Tabelle hält den Startbefund fest. Der [Phasenbericht](../reports/PHASE-01-REPORT.md) führt spätere Prüfungen und Änderungen fort.
+
+| Anforderung | Einstufung | Beleg und offene Prüfung |
+|---|---|---|
+| Stack und Schichtentrennung (VP-01-001/002) | Implementiert | Vite/React/TypeScript, separates API-/Server-Modul, Dexie-Zugriff. Fachberechnungen folgen ab den vorgesehenen Fachphasen. |
+| PWA/Offline-Sockel (VP-01-004, QA12 Teilumfang) | Automatisiert getestet | Transaktion/Rollback und Offline-Shell im bestehenden Testumfang. Vollspiel-Retry und Mehrgeräteabgleich stehen aus. |
+| Vereinszugang (VP-01-007, N11/N12, QA14 Teilumfang) | Implementiert; lokale/CI-Teilprüfungen vorhanden | Server-RPC, Generationsprüfung und Widerruf. Das Bestehen einer 30-Tage-Sitzung deckt die dauerhaft widerrufbare Geräteautorisierung nur teilweise ab. |
+| Datenbankgrenzen (VP-01-008, VP-02-009, QA14 Teilumfang) | Automatisiert getestet, Umfang lokale/CI-Datenbank | Drei RLS-Tabellen, Privilegien und Zwei-Vereins-Fälle. Hosted-Beleg separat im Phasenbericht. |
+| Testhosting (VP-15-002, QA32 Teilumfang) | In Entwicklung | Vercel-Handler/Konfiguration vorhanden. Private Preview, eigener Origin und tatsächlicher Verweis auf die Testdatenbank benötigen einen Betriebsnachweis. |
+| Geräteprüfung (VP-16-005) | Manuelle Geräteprüfung ausstehend | Reales iPad quer und iPhone hochkant mit OS, Browser, Commit und Ergebnis protokollieren. |
+| Phase 02 und Fachfunktionen | Nicht begonnen im aktuellen Auftrag | 17 iPad-Designfreigaben als Referenzen registriert. Produktivfreigabe separat. |
+
+**Statusmodell:** Nicht begonnen → In Entwicklung → Implementiert → Automatisiert getestet → Technisch abgeschlossen → Vollständig abgenommen. „Manuelle Geräteprüfung ausstehend“ kann parallel zum technischen Stand gelten. „Technisch abgeschlossen“ erfordert Nachweise für die vereinbarten technischen Gates; „Vollständig abgenommen“ erfordert zusätzlich die persönliche Abnahme.
 
 ## Implementierungsstand Phase 01 (01.12.2026)
 Die großen Anforderungsgruppen bleiben offen, bis alle Unteranforderungen geprüft sind. Teilfortschritte: React/TypeScript/Vite/PWA-Projekt, IndexedDB-Transaktion, statische Offline-App-Shell, envabhängige App-/DB-Kennung, serverseitig gesperrter SQL-Sockel sowie CI-Workflow angelegt. Zwei lokale Datenbanktests, Lint, TypeScript-Build und npm-Audit bestanden.

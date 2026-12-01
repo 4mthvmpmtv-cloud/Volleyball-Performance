@@ -1,0 +1,16 @@
+# Analyse & Performance-Oberflächen
+
+**Bezug:** G, C, P06–10 · Designregelwerk V2.0
+
+Team und Spieler bleiben fachliche Analysebereiche; freigegebene direkte Unterreiter Team, Spieler, Rotation/Aufstellung und Court-Tracking in der Analyse. Bento Grid; Filter für Satz, Spiel, Turnier, Wettbewerb, Saison, freie Zeiträume. Team: Gesamtperformance und fünf Disziplinkarten; Disziplin-Drilldown mit Qualitätsverteilung, Anzahl und Spielertabelle. Stärken/Schwächen farblich (Schwellen noch festlegen); Warnung bei weniger als 5 Aktionen, Hinweis bei fehlenden Disziplinen. Spielverlauf: Punkte, Differenz, Performance und markierte Ereignisse.
+
+Spieler: Spielerkarten, Netzdiagramm mit zwei überlagerten Profilen, eigene bisherige Leistung als Standard; persönlicher Index nach P05. Vergleiche mit eigener Leistung, Mannschaft, Position oder zweitem ausgewählten Objekt, sofern vergleichbar; keine willkürliche Rangliste bei kleiner Datenbasis. Rollierender Durchschnitt 3 Spiele.
+
+Rotation: sechs Rotationen über Spielfeldansicht; Annahme-Punktquote = gewonnene Ballwechsel bei gegnerischem Aufschlag / solche Ballwechsel; Aufschlag-Punktquote = gewonnene Ballwechsel bei eigenem Aufschlag / solche Ballwechsel. Prozentwerte; Aufschlagfehler eingeschlossen. Nenner 0 = nicht verfügbar. Aufstellungsanalyse separat nach tatsächlicher Spielerkombination; Gesamtperformance je Kombination, Datenbasis sichtbar. Auszeiten/Wechsel: 3 Ballwechsel vorher/nachher, keine kausale Behauptung. Ballwechselhistorie als Zeitleiste, Korrekturen nachvollziehbar.
+
+Court-Tracking 09 V1.1: Punkte standardmäßig, Heatmap und Zonen umschaltbar; 6 Zonen pro Hälfte, rot eigene/grün gegnerische Hälfte. Kombiniert in gemeinsame Orientierung normieren; getrennt je Satz in Startperspektive, Seitenwechsel innerhalb eines Satzes nachvollziehbar (Segmentdarstellung noch zu entscheiden). Auszonen aus allen sichtbaren Trackingstatistiken ausschließen, Rohdaten behalten. Rechte Zonenübersicht, unten Satztabelle oder Mini-Heatmaps. Filter Spieler/Disziplin/Bewertung/Angriffstechnik nur bei tatsächlich verknüpften Daten; keine erfundene Zuordnung. Keine Heatmap ohne Trackingdaten. Keine künstliche Zusammenführung unterschiedlicher Koordinatenbedeutungen.
+
+Abnahme: gleiche Rohdaten liefern in Dashboard, Analyse, Archiv und PDF gleiche Werte; alle Filter wirken konsistent; archivierte Spiele vollständig analysierbar; kein Live-Editor statt Analyse öffnen.
+
+## Rotationsdetail 08 V1.2
+R1 = Startaufstellung des jeweiligen Satzes, R2 nach erster Vorwärtsrotation usw. Nicht Zuspielerposition als Bezug. Ereignisse vor dem Ballwechsel-Ende der tatsächlichen Aufstellung, Rotation und Aufschlagseite zuordnen. Über mehrere Spiele aggregierte relative Rotationen sind nicht zwangsläufig identische Spielergruppen; Referenzaufstellung aus gewähltem Satz ausdrücklich als solche markieren. Aufstellungsanalyse gruppiert exakt dieselben sechs Spieler-IDs unabhängig von Positionen; Wechsel können neue Kombination bilden oder zu alter zurückführen. Diagramme für beide Punktquoten, Detail und Satzliste; fehlende Daten —, geringe Basis sichtbar. Fachlich weiterhin vorgesehen: Performance je Aufstellung, 3/3-Auszeit-/Wechselvergleich und Ballwechselzeitleiste; diese waren nicht vollständig im Prototyp umgesetzt.

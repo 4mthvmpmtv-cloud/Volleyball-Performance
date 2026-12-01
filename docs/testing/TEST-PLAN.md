@@ -1,4 +1,9 @@
 # Testplan
+
+## Aktualisierung vom 01.12.2026
+
+Der aktuelle Prüfumfang und die tatsächlich ausgeführten Tests stehen im [Phase-01-Bericht](../reports/PHASE-01-REPORT.md).
+
 Automatisiert: TypeScript, ESLint, Vitest Unit/Integration, Statistikreferenzen, DB/RLS und Serverrechte, Playwright, Produktionsbuild, Abhängigkeits-/Sicherheitsprüfung. Reale Safari/PWA-Tests iPad Querformat und iPhone Hochformat zusätzlich, Desktop. Ergebnisse mit Umgebung, Commit, Befehlen, Pass/Fail/Blocked und Nachweis dokumentieren.
 
 ## A Ligaspiel

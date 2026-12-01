@@ -1,0 +1,16 @@
+# PDF, Berichte & Freigaben
+
+**Bezug:** L, H18, I12, P12–13 · Designregelwerk V2.0
+
+Sportmagazin-Stil, dynamische Typografie und große Kennzahlen, A4 Hochformat, Light/Dark/Druckmodus wählbar. Minimalistischer Kopf (Titel, Datum), Standardbericht. Mannschaftsbericht erste Seite Teamperformance, Spielerkarten mit Leistungsprofil, Spielverlauf. Einzelspielerbericht für Einzelspiel kompakt einseitig, überlagertes Netzdiagramm zur eigenen Referenz, passende Übungsempfehlung. Absolute Performance und persönlichen Index eindeutig beschriften. Turnierbericht: Leistungsentwicklung; Spieler-Tagesbericht einzelne Abschnitte je Spiel, Übersichtsseite plus Folgeseiten bei Platzbedarf. Universal Spiel-/Turnier-/Zeitraum-/Wettbewerbsauswahl; kompakter Exportdialog. Jeden Spielerbericht einzeln erzeugen, mehrere Spiele in einem Bericht sind erlaubt; keine Sammelerstellung als Pflichtfunktion.
+
+## Dateinamen
+L21 für Spielbericht Datum/Mannschaft/Gegner; P13 für persönliche/Mehrspielberichte Datum/Mannschaft/Spieler bzw. Turnier. Beispiel (Namenskonvention vorgeschlagen): 2026-11-29_Herren1_TeamA.pdf; 2026-11-29_Herren1_Max-Mueller.pdf; 2026-11-29_Herren1_Wintercup.pdf. Bei Spieler-Turnierbericht beide Namen ergänzen, bei freiem Zeitraum geeignete Datumsbezeichnung; Kollisionen und Sonderzeichen behandeln.
+
+## Teilen & Datenstand
+Download, natives System-Teilen soweit unterstützt (z. B. AirDrop auf geeignetem Apple-Gerät), Online-Link zu statischer PDF-Ansicht. Kein Spielerlogin/PIN, grundsätzlich unbefristet, widerrufbar; Zugriff auf exakt freigegebenen Bericht beschränken. Nicht dauerhaft als PDF-Datei in der App speichern, bei Abruf aus aktuellen freigegebenen Daten neu generieren. Bereits heruntergeladene/verschickte Dateien unveränderlich. Erstellungsdatum und Datenstand nachvollziehbar; Online-Abruf nach Korrektur aktuell. Zentrale Freigabeliste. Freigabewiderruf verhindert künftigen Abruf, nicht Zugriff auf bereits kopierte PDFs.
+
+Abnahme: A4-Layout, Netzdiagramm und Labels lesbar, keine abgeschnittenen Inhalte, einseitiger Einzelspielbericht, mehrere Turnierspiele sauber umbrechen, drei Farbmodi, iPhone Teilen/Download, Link ohne Login und nach Widerruf gesperrt. Kein personenbezogener Bericht öffentlich indexierbar.
+
+## Präzisierung 15 V1.0
+Konfiguration links, A4-Vorschau rechts mit Seitenblättern und Zoom, unten Dateiname/Seitenzahl/Speichern/Teilen. Typ Mannschaft oder einzelner Spieler; Umfang Einzelspiel, Turnier, Saison, Wettbewerb, freier Zeitraum oder freie Spielauswahl; Mehrfachauswahl. Berichtsthema unabhängig von App. Mannschaftsseite 1 Performance/Ergebnisse, Folgeseiten Spielerprofile, taktische Auswertung und Tracking soweit vorhanden. Einzelspiel möglichst eine Seite, Mehrspiel persönliche Übersicht und zusätzliche Spielseiten bei Platzbedarf; keine abgeschnittenen Inhalte. Dateinamen mit ISO-Datum, Mannschaft, ggf. Spieler und Gegner/Turnier, z. B. `2026-11-29_Herren-1_Max_Wintercup.pdf`. Endgültige Datumsregel/Kollisionen offen. App-Hintergrundbilder nicht automatisch in PDF übernehmen. Berichte enthalten keine Daten anderer Spieler außer bei ausdrücklich freigegebenem Mannschaftsbericht; Linkumfang fixieren, Neugenerierung aus aktuellen berechtigten Daten. Fehlende Daten kennzeichnen, keine Demo-Heatmaps. Vorschau war HTML, kein validierter PDF-Renderer.
