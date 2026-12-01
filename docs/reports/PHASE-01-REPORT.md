@@ -32,6 +32,8 @@
 
 Die erste erweiterte Offline-Prüfung zeigte, dass der Service Worker die zuerst geöffnete Seite nach Installation noch nicht kontrollierte. `clientsClaim` behebt den Fehler. Ein lokaler Zombieprozess hinterließ außerdem eine Vite-Lockdatei. Playwright verwendet seitdem für seinen streng festgelegten Testport die separate Preview-Instanz mit `--bypass-lock`. Der Wiederholungslauf war erfolgreich.
 
+Die erste Remote-CI wurde wegen einer Workflow-Auswertung vor dem Start der Jobs abgewiesen. Die dynamische PostgreSQL-Portzuordnung stand auf Job-Ebene. Commit `4b600cc` wertet sie in den betroffenen Schritten aus. Danach liefen `verify` und `database` in GitHub Actions auf Push und Pull Request erfolgreich. [Fehlversuch](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/46654639140) · [Grüner PR-Lauf](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/46654846725) · [Grüner Push-Lauf](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/46654837456)
+
 ## Sicherheitsstatus und Restrisiken
 
 Die drei Tabellen und die Session-API wurden im lokalen Testprofil geprüft. Übertragbarkeit der Ergebnisse auf Vercel, Supabase-Gateway und Safari/PWA ist in der Zielumgebung zu verifizieren. Verlust eines gemeinsamen Verwaltungsschlüssels erfordert Rotation. Lokal gespeicherte personenbezogene Daten und die verschlüsselte Behandlung ausstehender Ereignisse erfordern die vorgesehenen Folgearbeiten und Datenschutzentscheidungen. Ein Gerät ohne Netz erfährt einen serverseitigen Widerruf erst beim nächsten Onlinekontakt. Die erforderliche lokale Sperrung und Wiederanlaufregeln für spätere Daten sind dokumentiert. [Sicherheitskonzept](../architecture/ACCESS-AND-OFFLINE.md)
