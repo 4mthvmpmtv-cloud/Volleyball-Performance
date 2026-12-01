@@ -1,15 +1,43 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Activity, CloudOff, Database, ShieldCheck, Volleyball } from 'lucide-react'
 
+import { readSessionStatus } from './core/session/sessionStatus'
+
 function App() {
   const [isOnline, setIsOnline] = useState(navigator.onLine)
 
+  const [sessionStatus, setSessionStatus] = useState<Awaited<ReturnType<typeof readSessionStatus>>>('unavailable')
+
   useEffect(() => {
-    const online = () => setIsOnline(true)
-    const offline = () => setIsOnline(false)
+    let check: AbortController | undefined
+
+    function online() {
+      setIsOnline(true)
+      check?.abort()
+      const current = new AbortController()
+      check = current
+      void readSessionStatus(current.signal).then((status) => {
+        if (!current.signal.aborted) setSessionStatus(status)
+      })
+    }
+
+    function offline() {
+      check?.abort()
+      setSessionStatus('unavailable')
+      setIsOnline(false)
+    }
+
+    function focus() {
+      if (navigator.onLine) online()
+    }
+
+    focus()
+    window.addEventListener('focus', focus)
     window.addEventListener('online', online)
     window.addEventListener('offline', offline)
     return () => {
+      check?.abort()
+      window.removeEventListener('focus', focus)
       window.removeEventListener('online', online)
       window.removeEventListener('offline', offline)
     }
@@ -17,7 +45,7 @@ function App() {
 
   return (
     <main className="min-h-dvh px-5 py-8 text-white sm:px-10 lg:px-16">
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between">
+      <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-3">
         <a className="flex items-center gap-3" href="/" aria-label="Volleyball Performance Startseite">
           <span className="grid size-11 place-items-center rounded-2xl border border-white/10 bg-white/[0.07] text-emerald-300">
             <Volleyball aria-hidden="true" size={24} />
@@ -48,7 +76,7 @@ function App() {
         <div className="grid gap-3">
           <StatusCard icon={<Database size={19} />} title="Lokale Datengrundlage" detail="IndexedDB-Grundlage mit transaktionalem Ereignis- und Outbox-Speicher" />
           <StatusCard icon={<CloudOff size={19} />} title="Offline-first" detail="App-Shell wird für den Offline-Start lokal bereitgestellt" />
-          <StatusCard icon={<ShieldCheck size={19} />} title="Geschützter Vereinszugang" detail="Noch nicht verbunden · Serverprojekt und Zugriffsprüfung folgen" />
+          <StatusCard icon={<ShieldCheck size={19} />} title="Geschützter Vereinszugang" detail={{ signedIn: 'Gerät online freigegeben', signedOut: 'Gerät ohne gültige Freigabe', unavailable: 'Gerätefreigabe derzeit nicht prüfbar' }[sessionStatus]} />
         </div>
       </section>
       <footer className="mx-auto flex w-full max-w-6xl items-center justify-between border-t border-white/10 pt-5 text-xs text-slate-500">

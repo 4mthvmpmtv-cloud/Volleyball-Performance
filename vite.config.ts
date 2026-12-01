@@ -1,10 +1,18 @@
 import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig(({ mode }) => {
-  const environment = process.env.VITE_APP_ENV ?? (mode === 'production' ? 'production' : 'test')
+  const env = loadEnv(mode, process.cwd(), 'VITE_')
+  const environment = env.VITE_APP_ENV ?? (mode === 'production' && !process.env.VERCEL_ENV ? 'production' : 'test')
+  if (environment !== 'production' && environment !== 'test') {
+    throw new Error('VITE_APP_ENV must be production or test')
+  }
+  if (process.env.VERCEL_ENV === 'preview' && environment !== 'test') {
+    throw new Error('Vercel Preview requires VITE_APP_ENV=test')
+  }
   const isProduction = environment === 'production'
   const appName = isProduction ? 'Volleyball Performance' : 'Volleyball Performance Test'
   const appId = isProduction ? '/volleyball-performance/' : '/volleyball-performance-test/'
@@ -38,7 +46,9 @@ export default defineConfig(({ mode }) => {
           ],
         },
         workbox: {
+          clientsClaim: true,
           navigateFallback: '/index.html',
+          navigateFallbackDenylist: [/^\/api(?:\/|\?|$)/],
           globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
           runtimeCaching: [],
         },
