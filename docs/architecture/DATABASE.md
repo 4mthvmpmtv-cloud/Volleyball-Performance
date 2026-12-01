@@ -30,3 +30,8 @@ Alle IDs UUID, Zeitstempel UTC, Vereinsgrenze durch FK/Constraints und serversei
 | deleted_items | scope, deletion date, restore metadata |
 
 No personal users/memberships or video tables. Actual SQL, RLS, indexes, composite tenant FKs, transaction boundaries and retention policy require implementation and tests. Preserve event IDs for idempotency; assignment epochs and controller revision prevent stale writes from silently overriding state. Data deletion must also consider backups, caches and audit retention. Store secrets only as secure hashes; never expose through report queries.
+
+
+## Implementierungsstand Phase 01
+
+Die Migrationen enthalten `organizations`, `organization_access` und `device_sessions`. Ein zusammengesetzter Fremdschlüssel bindet Sitzungen an einen Zugangsschlüssel desselben Vereins. Die Session-RPCs folgen der Schlüsselgeneration und dem Ablauf- und Widerrufsstatus. Für alle drei Tabellen ist RLS erzwungen, und API-Rollen haben keine Tabellenprivilegien. [Migrationen](../../supabase/migrations/)

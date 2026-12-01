@@ -4,6 +4,7 @@ Offline-first Volleyball-Spielstatistik, Turniere, Analysen und Berichte. Das Pr
 
 ## Einstieg
 
+- Technischer Übergabestand und nächste Schritte: [CODEX_HANDOVER.md](docs/handover/CODEX_HANDOVER.md)
 - Verbindliche Arbeitsregeln: [AGENTS.md](AGENTS.md)
 - Fachliche Spezifikation: [MASTER-PROMPT.md](docs/requirements/MASTER-PROMPT.md)
 - Roadmap und Status: [ROADMAP.md](docs/development/ROADMAP.md), [PROJECT-STATUS.md](docs/development/PROJECT-STATUS.md)
@@ -23,6 +24,6 @@ Die lokale Oberfläche enthält noch keine Spielerverwaltung oder Live-Erfassung
 
 ## Umgebungen und Daten
 
-`VITE_APP_ENV` trennt Test- und Produktivkennung. `.env.example` enthält nur leere Platzhalter. Es gibt keine Supabase-Projekt-URL, Schlüssel oder echten Spieler- und Spieldaten im Repository. Die Supabase-Migration ist ein sicher gesperrtes Grundgerüst und noch nicht auf einem Projekt ausgeführt.
+`VITE_APP_ENV` bestimmt die Test- bzw. Produktivkennung für Manifest und lokalen Speicher. Der Vercel-Handler verbindet `/api/session` serverseitig mit Supabase. Getrennte Origins und Projekte werden über die jeweilige Infrastruktur konfiguriert. Für lokale Fortschrittskontrolle, Vercel und Supabase gelten die Schritte der [Testumgebung](docs/testing/PHASE-01-TESTUMGEBUNG.md).
 
-Es existiert keine automatische Veröffentlichung. `main` bleibt der freigegebene Produktivstand; Änderungen laufen über `feature/*`, `fix/*` oder `hotfix/*` nach `develop`.
+Pull Requests für Phasen gehen nach `develop`. `main` ist für persönlich freigegebene Versionen reserviert. [Phase-01-Prüfbericht](docs/reports/PHASE-01-REPORT.md)

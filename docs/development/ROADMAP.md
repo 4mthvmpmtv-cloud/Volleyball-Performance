@@ -1,9 +1,9 @@
 # Roadmap v1.0.0
-Phasen selbstständig sequenziell, Prüfbericht nach jeder Phase. Stand 29.11.2026: Phase 01 teilweise umgesetzt; Abnahme wegen fehlendem Supabase-Testprojekt, Hosting und blockiertem Browserdownload offen. Abnahme: zugehörige Checklist-IDs umgesetzt, Pflichtprüfungen grün, keine Regression, Dokumentation aktualisiert, Test-App bereitgestellt soweit Infrastruktur vorhanden. Keine Live-Freigabe vor Phase 11 und persönlicher Zustimmung.
+Phasen sequenziell mit Prüfbericht pro Phase. Stand 01.12.2026 ist Phase 01 lokal geprüft. Private Vercel-Testumgebung, gehostetes Supabase-Projekt und physische Geräteprüfungen stehen aus. Phase 02 setzt die persönliche Abnahme von Phase 01 voraus. Eine Live-Freigabe erfolgt frühestens nach Phase 11 und persönlicher Zustimmung.
 
 | Phase | Lieferumfang | Abnahme |
 |---|---|---|
-| 01 | Repo und Dokumentation übernommen; Stack, PWA, lokale Dexie-Transaktion, gesperrte DB-Migration und CI-Grundlage umgesetzt. Vereinszugang, Migrationstest und Testumgebung blockiert. | Lokale Prüfungen grün; Cloud-RLS, Testdeployment und Browserprüfung fehlen — Phase offen |
+| 01 | Repo, Grundstack, PWA, Dexie, Migrationen, serverseitiger Vereinszugang und automatisierte Prüfungen | Lokale API-, RLS- und PWA-Prüfungen bestanden. Hosted- und Geräteabnahme offen. |
 | 02 | Designsystem, Navigation, responsive Shell | Light/Dark, Touch, iPad/iPhone/Desktop |
 | 03 | Vereine, Teams, Kader, Saisons, Gegner, Messwerte | Historie, CSV, Duplikate, Gastspieler |
 | 04 | Spiele, Turniere, Regeln, Aufstellung | Setup, Schnellstart, Mixed, Satzwechsel |

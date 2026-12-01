@@ -7,7 +7,7 @@ Freigegeben: alle 16 Abschnitte gemäß MASTER-PROMPT. Spätere Änderungen: kei
 - Schwellen für regelbasierte Erkenntnisse, Mindeststichprobe für Gesamt-Rangliste; vorhandene Kategoriegrenze 10 und Stichprobenlabels sind heuristisch.
 - Doppeltipp 300 ms und Vor-/Nachfenster 5 Ballwechsel sind vorgeschlagene Startwerte, Gerätetest bzw. Konfiguration.
 - Papierkorbfrist (30 Tage war Vorschlag, nicht freigegeben), Audit-/Backup-Retention, Rechtsgrundlage und Jugenddatenschutz.
-- Konkrete Hosting-URLs, Supabase-Projekte, Kosten, Schlüsselbereitstellung/Rotation, serverseitige Sitzungsarchitektur, Recovery und Offline-Rechteentzug. Keine persönlichen Accounts wieder einführen.
+- Konkrete Hosting-URLs, Supabase-Projekte, Schlüsselbereitstellung, Recovery sowie Aufbewahrung und Bearbeitung ungesendeter Daten bei Offline-Rechteentzug.
 - Dashboard-Personalisierung ohne Benutzerkonto: geräte-/zugangsbezogen; geräteübergreifende Präferenzzuordnung noch klären.
 - Endgültige PDF-Layouts, iPad-Modell/Viewport und echte Gerätetests.
 - Präzise Regeln für Zeitspiele, Sonderwechsel und Scorekorrektur mit historischen Rally-Kontexten; nicht stillschweigend raten.
@@ -25,3 +25,9 @@ Freigegeben: alle 16 Abschnitte gemäß MASTER-PROMPT. Spätere Änderungen: kei
 - Keine Kostenpflicht oder Hostinganbieter festgelegt. Fehlende Projekt-URL/Zugänge blockieren die Cloudteile von Phase 01.
 
 - ESLint 9 wird als geforderter Linter verwendet. TypeScript wurde für die unterstützte `typescript-eslint`-Peer-Range auf 5.9 festgelegt; TypeScript 7 wird derzeit vom ausgewählten Parser nicht unterstützt.
+
+## Technische Festlegungen aus Phase 01 (01.12.2026)
+
+- Same-Origin-Vercel-API und opaque Browser-Sitzung mit 30 Tagen absoluter Laufzeit. Schlüssel und Sitzungstoken aus 32 Zufallsbytes, serverseitig gehasht, Widerruf je Geräte-ID oder Schlüsselgeneration. Die technische Laufzeitwahl übernimmt keine personenbezogenen Konten und ändert keinen Offline-Spielablauf. [Sitzungsarchitektur](../architecture/ACCESS-AND-OFFLINE.md)
+- Aktuelle Tabellen bleiben für Browserrollen gesperrt. Gezielte Server-RPCs prüfen den Verein anhand der Sitzung. Die additive Migration wurde in einem isolierten PostgreSQL-17-Testsystem geprüft. Das Supabase-Projekt und das feste Vercel-Testziel müssen bereitgestellt werden. [Testumgebung](../testing/PHASE-01-TESTUMGEBUNG.md)
+- Phase 02 beginnt erst nach persönlicher Abnahme von Phase 01. Konkrete Designfreigaben aus dem separaten Chat werden vor der Implementierung der jeweiligen Oberfläche als Projektunterlage benötigt. [Übergabe](../handover/CODEX_HANDOVER.md)

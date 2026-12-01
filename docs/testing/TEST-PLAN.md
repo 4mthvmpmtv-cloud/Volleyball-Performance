@@ -19,7 +19,7 @@ Spielerauswahl, lokale Bewertung, Undo <100 ms; Rotation <150 ms; Sync stabiles 
 P0 Datenverlust/Sicherheit/falsche Statistik/nicht nutzbare Live-Erfassung; P1 schwerwiegende Kernfehler; P2 Nebenfunktion; P3 Optik. P0/P1 und jede fehlgeschlagene Pflichtprüfung blockieren. P2/P3 nur ausdrücklich akzeptiert. Keine fiktiven Produktivdaten/Platzhalter. Persönliche Freigabe, Tag, Release Notes, Rollbackplan.
 
 
-## Phase-01-Prüfbericht 29.11.2026
+## Historischer Prüfstand 29.11.2026
 - `npm run check` — bestanden: ESLint; Vitest 2/2 (Outbox + Metadaten atomar, Rollback bei Folgefehler); TypeScript 5.9 und Vite/PWA-Build.
 - `VITE_APP_ENV=test npm run build` — bestanden; Test-Manifest/App-ID erzeugt.
 - `npm audit --audit-level=moderate` — bestanden, 0 Schwachstellen nach Auflösung gepatchter Workbox-Abhängigkeiten.
@@ -28,3 +28,7 @@ P0 Datenverlust/Sicherheit/falsche Statistik/nicht nutzbare Live-Erfassung; P1 s
 - Safari/PWA auf realem iPad/iPhone, Desktop, Deploy, Offline-Neustart: nicht geprüft.
 
 Siehe vollständigen Phasenbericht `../reports/PHASE-01-REPORT.md`.
+
+## Aktueller Prüfstand 01.12.2026
+
+Der Prüfbericht dokumentiert Chromium-PWA, PostgreSQL, PostgREST und die offenen Prüfungen. Die folgenden Anleitungen beschreiben den gehosteten Testlauf und die physische Geräteprüfung. [Prüfbericht](../reports/PHASE-01-REPORT.md) · [Testumgebung](PHASE-01-TESTUMGEBUNG.md) · [Gerätetests](PHASE-01-GERAETETESTS.md)

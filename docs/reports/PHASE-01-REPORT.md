@@ -1,47 +1,41 @@
-# Prüfbericht — Phase 01: Repository und Offline-Grundlage
+# Phase 01 · Prüf- und Abnahmebericht
 
-**Datum:** 29.11.2026
-**Branch:** `feature/phase-01-foundation`
-**Implementierungs-Commit:** `faa200326aa11221a18d7710fef5dfb9f6cd4379`
-**Status:** Teilweise umgesetzt, Abnahme blockiert
-**CI-Commit:** `8e80ea59703ad03ee7e4b8ac5517a79dae2eae18` — vollständiger Workflow erfolgreich
-**Produktivfreigabe:** Nicht erteilt
+**Stand 01.12.2026 · Abnahme ausstehend**
+**Branch** `feature/phase-01-foundation` · **Implementierungs-Commits** `0a4a769` und `a6e4d90`
 
-## Repository und Dokumentation
+## Übernommener Stand
 
-Das Repository enthielt auf `main` nur eine 24-Byte-README; es gab keine Appdateien und keine weiteren Branches. Commitbasis: `718fd29c15384ea20de7f902a66df2babedded89`. Alle Dokumente aus dem ZIP wurden in ihren Ordnern übernommen. Die vorhandene README wurde mit der Übergabe-README zusammengeführt. `develop` und `feature/phase-01-foundation` wurden angelegt. `main` wurde nicht verändert.
+`main` und `develop` standen auf `718fd29`. Fünf Folgecommits im Feature-Branch bis `adbb12e` umfassten Dokumentation, React/TypeScript/Vite, PWA, IndexedDB, eine anfänglich gesperrte Datenbankmigration und CI. PR #1 ist der einzige Pull Request, ein Entwurf nach `develop`. Für `adbb12e` bestanden Push- und PR-CI mit den Runs `46235669503` und `46235673428`. In GitHub war kein Deployment erfasst. [Vorheriger PR-Lauf](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/46235673428)
 
-## Umsetzung
+## Umgesetzte Anforderungen
 
-- React/TypeScript/Vite-Anwendung mit Tailwind, Lucide, Zustand, Dexie, Supabase JS, Recharts, React PDF, Vitest, Playwright und ESLint eingerichtet; Lockfile und Skripte vorhanden.
-- PWA-Manifest und statische App-Shell mit installierbarer Offlinegrundlage erstellt. Service Worker precached nur Buildassets und verwendet keine API-Runtime-Caches. Updates werden nicht ungefragt übernommen.
-- `VITE_APP_ENV` unterscheidet Test-/Produktivlabel, App-ID und lokale DB-Kennung. Getrennte Hosting-Origin und Cloudprojekte sind noch nicht eingerichtet.
-- Dexie-Sockel speichert Outbox-Ereignis und Metadaten atomar. Test für Erfolg und vollständigen Rollback vorhanden.
-- Supabase-SQL-Grundlage erstellt: Organisation/Zugangsschlüssel-Hash; `FORCE ROW LEVEL SECURITY` und keine Clientrechte. Migration wurde nicht ausgeführt. Es gibt keinen unsicheren Client-Schlüsselzugang.
-- CI-Workflow prüft Lint, Unit-Tests, Testbuild und npm-Audit. GitHub Actions führt Lint, Unit-Tests, Build, Playwright und npm-Audit aus; vollständiger Remote-Lauf auf dem Feature-Branch erfolgreich.
-- Vollständige Projektdokumente mit Status, Entscheidungen, Checkliste und Prüfbericht eingepflegt.
+- Kontofreier Vereinszugang mit serverseitiger Schlüsselverifikation, dauerhaft gespeichertem Cookie mit 30 Tagen Gültigkeit und gezieltem Online-Widerruf je Gerätesitzung. Der Browser nutzt den Same-Origin-Endpunkt. Ein Wiederanmelden im selben Kontext widerruft den vorherigen Token. [Sitzungsarchitektur](../architecture/ACCESS-AND-OFFLINE.md)
+- Additive Gerätesitzungsmigration mit zusammengesetztem Vereins-Fremdschlüssel. Erzwungene RLS gilt für alle drei vorhandenen Tabellen. Service-RPCs erzwingen Vereinsgrenze, Ablauf und Schlüsselgeneration. Browserrollen erhalten keine Tabellen- oder RPC-Rechte. [SQL-Migrationen](../../supabase/migrations/)
+- Build lädt die Vite-Umgebungsdateien ein und sperrt eine Produktionskennung in Vercel Preview. Die PWA übernimmt ihre Shell beim ersten Start und schließt API-Navigation vom Shell-Fallback aus. Der Vereinsstatus wird bei Wiederverbindung neu geprüft.
+- Technische Bestandsoberfläche responsiv geprüft. Aus dem separaten Design-Chat fehlen die detaillierten Freigabevorlagen. Die sieben freigegebenen Ansichten wurden für spätere Umsetzung im Handover erfasst. [Übergabe](../handover/CODEX_HANDOVER.md)
 
-## Prüfungen
+## Ausgeführte Prüfungen
 
-| Prüfung | Ergebnis | Nachweis/Begrenzung |
-|---|---|---|
-| `npm run lint` | Bestanden | ESLint ohne Befunde |
-| `npm run test` | Bestanden | 2/2 Vitest-Tests: Transaktion und Rollback |
-| `npm run build` | Bestanden | TypeScript + Vite/PWA; lokaler Default-Build |
-| `VITE_APP_ENV=test npm run build` | Bestanden | Testkennung/Manifest im Build |
-| `npm audit --audit-level=moderate` | Bestanden | 0 Schwachstellen nach Dependency-Overrides; erneut geprüft |
-| `npm run test:e2e` lokal | Blockiert | Kein Browserbinary; CDN-Download scheitert mit HTTP 403 |
-| GitHub Actions CI (Lint, Unit, Build, Playwright, Audit) | Bestanden | Run `46235546043` auf Commit `8e80ea59703ad03ee7e4b8ac5517a79dae2eae18` |
-| Supabase Migration/RLS | Blockiert | Kein Supabase-Testprojekt oder Zugang bereitgestellt |
-| iPad/iPhone/Desktop-PWA | Nicht geprüft | Keine echten Geräte-/Browserprüfung durchgeführt |
-| Testdeployment | Blockiert | Hosting und Test-URL nicht vorhanden |
+| Prüfung | Ergebnis | Nachweis |
+| --- | --- | --- |
+| ESLint, TypeScript, Unit und Produktions-Build | Bestanden | `npm run check`. Vier Vitest-Tests für IndexedDB-Atomarität/Rollback und fehlersichere API-Konfiguration. |
+| Test-Build und Umgebungsgrenzen | Bestanden | `VITE_APP_ENV=test npm run build`. Eigenes Manifest. `VERCEL_ENV=preview VITE_APP_ENV=production` wurde abgewiesen. |
+| Bundle-Inspektion | Bestanden | In `dist` nach einer synthetisch gesetzten Secret-Marke sowie nach `service_role` und `open_club_session` gesucht. Keine Übereinstimmung. |
+| DB-Migration, RLS und Rechte | Bestanden | Beide Dateien auf frischem PostgreSQL 17.12 eingespielt. SQL-Prüfung deckt RLS/ACLs, fremden Vereins-Fremdschlüssel, Ablauf, Schlüsselgeneration und Widerruf des Verwaltungsschlüssels ab. |
+| REST-Integration | 3 von 3 bestanden | Echtes lokales PostgREST 16.6 und PostgreSQL 17.12 mit Supabase SDK. Direkte Lese-/Schreibzugriffe und RPC-Aufrufe für `anon` und `authenticated` abgewiesen. Vereinsgrenze, getrennte Geräte, Wiederanmeldung, Widerruf, Abmeldung, fremde Origin und ungültige Requests geprüft. |
+| Playwright Chromium und PWA | 7 von 7 bestanden | Chromium 156. Shell im Offline-Browserkontext erneut geöffnet, API-Pfade vom Cache und vom Navigationsfallback ausgeschlossen. Statuswechsel nach Reconnect mit simulierter Serverantwort geprüft. |
+| Responsive Darstellung | Bestanden | Vier Chromium-Viewports im Playwright-Lauf 1180×820, 390×844, 320×568 und 1440×900. Keine horizontale Überbreite der vorhandenen Shell. |
+| Abhängigkeitsaudit | Bestanden | `npm audit --audit-level=moderate` meldete 0 bekannte Schwachstellen. |
+| Gehostete Supabase- und Vercel-Integration | Offen | Testprojekt, feste private HTTPS-URL, geschützte Runtime-Konfiguration und Deployment-Zugriff fehlen. |
+| Physisches iPad und iPhone | Offen | Testanleitung mit Installation, Session-Persistenz, Offline-Kaltstart, Rotation, Update und Widerruf liegt vor. [Gerätetests](../testing/PHASE-01-GERAETETESTS.md) |
+| Spiel-Synchronisation, lokale personenbezogene Daten, Berichtslinks | Spätere Phasen | Der vorhandene Dexie-Sockel schreibt lokal atomar. Fachliche Synchronisation, lokale Verschlüsselung, Erfasserslots und Berichtsfreigabe sind gemäß Roadmap offen. [Roadmap](../development/ROADMAP.md) |
 
-## Anforderungen und Risiken
+Die erste erweiterte Offline-Prüfung zeigte, dass der Service Worker die zuerst geöffnete Seite nach Installation noch nicht kontrollierte. `clientsClaim` behebt den Fehler. Ein lokaler Zombieprozess hinterließ außerdem eine Vite-Lockdatei. Playwright verwendet seitdem für seinen streng festgelegten Testport die separate Preview-Instanz mit `--bypass-lock`. Der Wiederholungslauf war erfolgreich.
 
-Erreicht sind Repository-/Dokumentationsimport, Branchbasis, Projekt- und PWA-Build, minimale lokale Transaktion, sicher gesperrter DB-Sockel und CI-Konfiguration. Die gesamte Phase ist **nicht abgenommen**, da Vereinszugang, ausführbare Datenbankmigration, RLS-/Tenant-Tests, separates Hosting und echte iPad-/iPhone-Geräteprüfungen noch fehlen. Der Browser-Smoke-Test besteht in GitHub Actions.
+## Sicherheitsstatus und Restrisiken
 
-Wesentlicher offener Architekturpunkt: Ein Vereinsverwaltungsschlüssel und Erfassercodes ohne persönliche Konten müssen serverseitige, widerrufbare Sitzungen und RLS ermöglichen, zugleich bleibt Offlinezugriff nach lokaler Freigabe bis zum nächsten Onlinekontakt bestehen. Kein Verfahren wurde geraten oder als sicher ausgegeben. Der SQL-Sockel gewährt deswegen aktuell keinem Browser Rechte.
+Die drei Tabellen und die Session-API wurden im lokalen Testprofil geprüft. Übertragbarkeit der Ergebnisse auf Vercel, Supabase-Gateway und Safari/PWA ist in der Zielumgebung zu verifizieren. Verlust eines gemeinsamen Verwaltungsschlüssels erfordert Rotation. Lokal gespeicherte personenbezogene Daten und die verschlüsselte Behandlung ausstehender Ereignisse erfordern die vorgesehenen Folgearbeiten und Datenschutzentscheidungen. Ein Gerät ohne Netz erfährt einen serverseitigen Widerruf erst beim nächsten Onlinekontakt. Die erforderliche lokale Sperrung und Wiederanlaufregeln für spätere Daten sind dokumentiert. [Sicherheitskonzept](../architecture/ACCESS-AND-OFFLINE.md)
 
-## Nächster Schritt
+## Entscheidung zur Abnahme
 
-Testprojekt und getrennte Test-URL bereitstellen. Servergeheimnisse ausschließlich in geschützte Server-/CI-Secrets eintragen. Danach serverseitige Zugangsausgabe und RLS implementieren, Migration und E-Test ausführen und Phase 01 mit Browserprüfung abschließen. Bis dahin bleibt `main` unverändert und es erfolgt kein Deployment.
+**Phase 01 noch nicht abnehmen.** Die Implementierung und lokalen technischen Prüfungen sind als Entwurf in PR #1 zusammengeführt. Für den Abschluss das isolierte Supabase-Testprojekt und die feste private Vercel-Testadresse bereitstellen. Test- und Produktionszugänge getrennt halten. Hosted- und Geräteprüfungen samt Ergebnissen und Testadresse ergänzen. Phase 02 setzt die ausdrückliche persönliche Abnahme voraus. [PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1) · [Testumgebung](../testing/PHASE-01-TESTUMGEBUNG.md) · [Aktuelle CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/workflows/ci.yml?query=branch%3Afeature%2Fphase-01-foundation)

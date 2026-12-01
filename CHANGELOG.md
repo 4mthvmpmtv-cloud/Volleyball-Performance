@@ -8,3 +8,10 @@
 - Phase 01 bleibt bis zur Cloud-/Browser-/Geräteprüfung offen; keine Veröffentlichung.
 
 - Lint-Setup auf das in der Spezifikation geforderte ESLint umgestellt; TypeScript auf kompatible 5.9-Version gesetzt.
+
+## Unreleased – 01.12.2026
+
+- Phase 01 um serverseitige Vereinsfreigabe, persistente Gerätesitzungen und gezielten Widerruf erweitert.
+- Rechte und Vereinsgrenzen mit PostgreSQL und PostgREST geprüft. CI um SQL-, API- und Browserabdeckung erweitert.
+- Test-Builds von Produktionskennungen getrennt. Offline-Start und erneute Statusprüfung nach Wiederverbindung geprüft.
+- Übernahme, Testumgebung und manuelle Prüfungen für iPad und iPhone dokumentiert.

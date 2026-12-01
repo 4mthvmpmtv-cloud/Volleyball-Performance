@@ -1,0 +1,29 @@
+# Vereinszugang und lokaler Datenschutz
+
+## In Phase 01 umgesetzt
+
+Der Browser spricht mit `/api/session` auf der eingestellten HTTPS-Origin. Der Vercel-Handler verarbeitet den Verwaltungsschlüssel und gibt einen zufälligen Sitzungstoken mit 256 Bit aus. Das Cookie ist persistent, Host-gebunden, `Secure`, `HttpOnly` und `SameSite=Strict`. Der Browser speichert den Token außerhalb der JavaScript-API. Die feste Gültigkeit beträgt 30 Tage. Der Vereinsschlüssel verbleibt nach der einmaligen Eingabe außerhalb des lokalen Speichers der App.
+
+Supabase speichert SHA-256-Hashes für die starken Zufallsschlüssel und Sitzungstoken. Die bestehende Oberfläche ruft ausschließlich den Sitzungsstatus ab. Freigabe und Widerruf sind über die API testbar. Die Datenbank-RPC berechnet die Vereinsgrenze aus dem gültigen Token, der Schlüsselgeneration und dem Widerrufsstatus. Nur der serverseitige Supabase-Client darf Session-RPCs ausführen. Für sämtliche drei vorhandenen Tabellen gilt erzwungene RLS. API-Rollen, einschließlich `service_role`, haben für diese Tabellen keine direkten Rechte. Der Schlüssel für `service_role` bleibt ein privilegiertes Servergeheimnis und besitzt im Gesamtprojekt weitergehende Fähigkeiten.
+
+Eine Anmeldung im selben Browserkontext ersetzt die alte Sitzung atomar. Andere aktive Gerätesitzungen bleiben bestehen. Die API kann über dieselbe Vereinsgrenze eine andere Geräte-ID widerrufen oder die aktuelle Sitzung abmelden. Eine Erhöhung der Schlüsselgeneration sperrt alle Sitzungen der alten Generation. Den zugehörigen Schlüssel bei Verlust sperren und durch einen neuen Zufallsschlüssel ersetzen. Eine Gerätefreigabe entspricht in Phase 01 einem Browserkontext bzw. dessen vertrauenswürdigem Cookie. Der Token bleibt mit Besitz des Cookies bis Ablauf oder Widerruf nutzbar. Es gibt keine Konten und keine Bindung an Hardware-Identität.
+
+Web-App und API sind verbunden, sobald die Zielumgebung konfiguriert ist. Der Service Worker speichert nur statische Shell-Dateien und behandelt `/api` nicht als Shell-Navigation. Das App-Statusfeld prüft die Sitzung bei Start, erneutem Fokus und Wiederverbindung. Offline zeigt es eine ausstehende Berechtigungsprüfung. Der bestehende IndexedDB-Sockel ist für synthetische technische Tests vorgesehen.
+
+## Konzept für Phase 06
+
+1. Autorisierte Bereitstellung vor dem Offline-Einsatz erfordert eine gültige Rolle. Lokale Daten nach Umgebung, Verein und Gerätefreigabe trennen und pro Rolle auf den benötigten Ausschnitt begrenzen. Vereinswechsel, Abmeldung und Wiederverbindung müssen Sperrung und Bereinigung an allen offenen App-Instanzen derselben Origin auslösen.
+2. Personenbezogene lokale Nutzdaten und Outbox vor Einführung fachlicher Daten verschlüsseln. Als technische Grundlage AES-GCM mit jeweils neuer Nonce und getrennten Schlüsseln je lokaler Bereitstellung prüfen. Die Schlüssel müssen offline zugänglich bleiben. Ein nicht exportierbarer Web-Crypto-Schlüssel schützt nur begrenzt, weil Schadcode derselben Origin ihn verwenden kann. Gerätesperre, OS-Speicherschutz, XSS-Schutz und die Trennung von Test- und Produktivdaten bleiben Voraussetzungen. Ein bereits entsperrtes oder kompromittiertes Gerät kann offline auf bereitgestellte Daten zugreifen. Schlüsselablage und Wiederherstellung vor dem Einsatz auf echten Geräten verifizieren.
+3. Vor dem ersten Lesen neuer Serverdaten oder Senden der Outbox nach Wiederverbindung Sitzungsstatus, Gerätegeneration und Slotrechte validieren. Die eigentliche Serveroperation muss dieselben Rechte atomar prüfen. Eindeutige Ereignis-IDs sichern Wiederholungen ab. Realtime dient als Hinweis für Delta-Abrufe.
+4. Bei bestätigtem Widerruf die lokale Freigabe sperren und das zugehörige Cache-Material bereinigen. Server und reguläre Synchronisation lehnen die alte Generation ab. Offene Offline-Ereignisse benötigen einen separat autorisierten Prüfweg. Ob verschlüsselte ungesendete Ereignisse vorübergehend lokal gesichert werden dürfen, hängt von der noch offenen Retention- und Datenschutzentscheidung ab. Den Prüfweg und die Löschfrist vor der Umsetzung festlegen. Ein temporärer Verbindungsfehler ist kein Widerruf.
+5. Ein serverseitiger Widerruf erreicht ein Offline-Gerät erst beim nächsten Onlinekontakt. Die begrenzte Online-Sitzung ersetzt kein erzwungenes Offline-Zeitlimit. Ein solches Zeitlimit würde den Einsatz während eines laufenden Turniers beeinflussen und benötigt eine freigegebene Anforderung.
+
+## Konzept für Phase 09
+
+Berichtstoken aus mindestens 32 Zufallsbytes erstellen und serverseitig nur als Hash speichern. Jede Freigabe hat genau einen Vereins- und Berichtsumfang, die freigegebenen Abschnitte und einen Widerrufsstatus. Der Link bleibt gemäß Anforderung bis zum Widerruf gültig und benötigt keine PIN. Der separate Berichtsendpunkt prüft den Token, gibt ausschließlich die ausgewählten Berichtsdaten aus und bietet keine Verwaltungsaktionen. In Einzelberichten bleiben fremde personenbezogene Daten ausgeschlossen.
+
+Token im URL-Fragment an die Berichtseite übergeben. Die Seite sendet den Token zur Prüfung über HTTPS im Request-Body an den Berichtsendpunkt. Zugriffe begrenzen und Token, Inhalte und Cookie-Werte aus Logs und Referrern fernhalten. Berichtsdaten mit `no-store`, `noindex` und `no-referrer` ausliefern und vom Service Worker ausschließen. Bereits heruntergeladene Kopien bleiben nach einem Widerruf beim Empfänger.
+
+## Risiken vor einem Echtbetrieb
+
+Der gemeinsam genutzte Verwaltungsschlüssel muss bei Verlust rotiert werden. Der Login hat eine Eingabegrößenbegrenzung und verlangt einen 256-Bit-Schlüssel. Rate-Limits gegen Ressourcenmissbrauch, Alarmierung, Verwaltung der Geräte-IDs, Sitzungsdaten-Retention und konkrete Bereitstellung des Testzugangs bleiben offen. Vor der Verarbeitung realer Spieler- und Jugenddaten sind Rechtsgrundlage, Verantwortlichkeit, Löschfristen und Umgang mit Geräteverlust festzulegen. [Offene Entscheidungen](../development/DECISIONS.md)
