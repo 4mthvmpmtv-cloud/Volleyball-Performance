@@ -49,7 +49,6 @@ jobs:
       PGHOST: 127.0.0.1
       PGUSER: postgres
       PGDATABASE: volleyball_test
-      PGPORT: ${{ job.services.postgres.ports[5432] }}
       TEST_POSTGREST_URL: http://127.0.0.1:3100
       TEST_POSTGREST_JWT_SECRET: disposable-local-integration-signing-key
     steps:
@@ -60,6 +59,8 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Apply migrations and check PostgreSQL permissions
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
         run: |
           psql -v ON_ERROR_STOP=1 -f supabase/tests/bootstrap.sql
           for migration in supabase/migrations/*.sql; do
@@ -68,6 +69,7 @@ jobs:
           psql -v ON_ERROR_STOP=1 -f supabase/tests/fixtures.sql -f supabase/tests/permissions.sql
       - name: Check HTTP permissions and device lifecycle through PostgREST
         env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
           PGRST_DB_ANON_ROLE: anon
           PGRST_DB_SCHEMAS: public
           PGRST_SERVER_HOST: 127.0.0.1
