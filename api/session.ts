@@ -1,5 +1,5 @@
-import { createSessionHandler, sessionResponse } from '../server/session.ts'
-import { configureSessionStore } from '../server/supabase.ts'
+import { createSessionHandler, sessionResponse } from '../server/session.js'
+import { configureSessionStore } from '../server/supabase.js'
 
 export default {
   async fetch(request: Request) {
