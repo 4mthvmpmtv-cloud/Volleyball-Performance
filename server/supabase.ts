@@ -26,13 +26,22 @@ export function configureSessionStore(environment: NodeJS.ProcessEnv) {
 
 export function createSupabaseSessionStore(client: SupabaseClient): SessionStore {
   return {
-    async open(organizationId, keyHash, tokenHash, previousTokenHash) {
-      const { data, error } = await client.rpc('open_club_session', {
+    async authorize(organizationId, keyHash, proofHash, tokenHash, previousTokenHash) {
+      const { data, error } = await client.rpc('authorize_club_device', {
         p_org: organizationId,
         p_key_hash: keyHash,
+        p_proof_hash: proofHash,
         p_token_hash: tokenHash,
         p_previous_token_hash: previousTokenHash,
       }).maybeSingle().overrideTypes<OpenSession | null, { merge: false }>()
+      if (error) throw error
+      return data
+    },
+    async renew(proofHash, tokenHash) {
+      const { data, error } = await client.rpc('renew_club_session', {
+        p_proof_hash: proofHash,
+        p_token_hash: tokenHash,
+      }).maybeSingle().overrideTypes<ClubSession | null, { merge: false }>()
       if (error) throw error
       return data
     },

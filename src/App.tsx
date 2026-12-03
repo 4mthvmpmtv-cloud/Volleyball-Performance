@@ -1,7 +1,7 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { Activity, CloudOff, Database, ShieldCheck, Volleyball } from 'lucide-react'
 
-import { readSessionStatus } from './core/session/sessionStatus'
+import { cancelSessionCheck, readSessionStatus } from './core/session/sessionStatus'
 
 function App() {
   const [isOnline, setIsOnline] = useState(navigator.onLine)
@@ -16,12 +16,13 @@ function App() {
       check?.abort()
       const current = new AbortController()
       check = current
-      void readSessionStatus(current.signal).then((status) => {
+      void readSessionStatus().then((status) => {
         if (!current.signal.aborted) setSessionStatus(status)
       })
     }
 
     function offline() {
+      cancelSessionCheck()
       check?.abort()
       setSessionStatus('unavailable')
       setIsOnline(false)
@@ -31,12 +32,18 @@ function App() {
       if (navigator.onLine) online()
     }
 
+    function visible() {
+      if (document.visibilityState === 'visible') focus()
+    }
+
     focus()
+    document.addEventListener('visibilitychange', visible)
     window.addEventListener('focus', focus)
     window.addEventListener('online', online)
     window.addEventListener('offline', offline)
     return () => {
       check?.abort()
+      document.removeEventListener('visibilitychange', visible)
       window.removeEventListener('focus', focus)
       window.removeEventListener('online', online)
       window.removeEventListener('offline', offline)

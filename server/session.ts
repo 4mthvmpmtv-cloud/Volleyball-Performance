@@ -4,12 +4,15 @@ export type OpenSession = { device_id: string; expires_at: string }
 export type ClubSession = OpenSession & { organization_id: string }
 
 export interface SessionStore {
-  open(organizationId: string, keyHash: string, tokenHash: string, previousTokenHash: string | null): Promise<OpenSession | null>
+  authorize(organizationId: string, keyHash: string, proofHash: string, tokenHash: string, previousTokenHash: string | null): Promise<OpenSession | null>
+  renew(proofHash: string, tokenHash: string): Promise<ClubSession | null>
   read(tokenHash: string): Promise<ClubSession | null>
   revoke(tokenHash: string, deviceId: string | null): Promise<boolean>
 }
 
-const cookieName = '__Host-vp_session'
+const sessionCookie = '__Host-vp_session'
+const deviceCookie = '__Host-vp_device'
+const deviceCookieMaxAge = 400 * 24 * 60 * 60
 const cookieAttributes = 'Path=/; Secure; HttpOnly; SameSite=Strict'
 const tokenPattern = /^[A-Za-z0-9_-]{43}$/
 const uuidPattern = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
@@ -18,7 +21,7 @@ function hash(value: string) {
   return createHash('sha256').update(value).digest('hex')
 }
 
-export function sessionResponse(status: number, body: unknown = null, cookie?: string) {
+export function sessionResponse(status: number, body: unknown = null, cookies: string[] = []) {
   const headers = new Headers({
     'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff',
@@ -26,19 +29,30 @@ export function sessionResponse(status: number, body: unknown = null, cookie?: s
     'Referrer-Policy': 'no-referrer',
   })
 
-  if (cookie) headers.set('Set-Cookie', cookie)
+  for (const cookie of cookies) headers.append('Set-Cookie', cookie)
   if (status === 405) headers.set('Allow', 'GET, POST, DELETE')
 
   return body === null ? new Response(null, { status, headers }) : Response.json(body, { status, headers })
 }
 
-function readTokenHash(request: Request) {
+function readCookie(request: Request, cookieName: string) {
   const cookies = request.headers.get('cookie')?.split(';') ?? []
   const candidates = cookies.map((cookie) => cookie.trim()).filter((cookie) => cookie.startsWith(cookieName + '='))
   if (candidates.length !== 1) return null
 
   const token = candidates[0].slice(cookieName.length + 1)
-  return tokenPattern.test(token) ? hash(token) : null
+  return tokenPattern.test(token) ? token : null
+}
+
+function sessionPayload(session: ClubSession) {
+  return { deviceId: session.device_id, organizationId: session.organization_id, expiresAt: session.expires_at }
+}
+
+function issuedCookies(session: OpenSession, token: string, proof: string) {
+  return [
+    `${sessionCookie}=${token}; ${cookieAttributes}; Expires=${new Date(session.expires_at).toUTCString()}`,
+    `${deviceCookie}=${proof}; ${cookieAttributes}; Max-Age=${deviceCookieMaxAge}`,
+  ]
 }
 
 async function readGrant(request: Request) {
@@ -92,37 +106,49 @@ export function createSessionHandler(store: SessionStore, appOrigin: string) {
     }
 
     try {
+      const currentToken = readCookie(request, sessionCookie)
+      const currentHash = currentToken === null ? null : hash(currentToken)
+
       if (method === 'POST') {
+        if (requestUrl.searchParams.get('renew') === '1') {
+          const proof = readCookie(request, deviceCookie)
+          if (!proof) return sessionResponse(401)
+
+          const token = randomBytes(32).toString('base64url')
+          const session = await store.renew(hash(proof), hash(token))
+          return session
+            ? sessionResponse(200, sessionPayload(session), issuedCookies(session, token, proof))
+            : sessionResponse(401)
+        }
+
         const grant = await readGrant(request)
         if (!grant) return sessionResponse(400)
 
         const token = randomBytes(32).toString('base64url')
-        const session = await store.open(grant.organizationId, hash(grant.accessKey), hash(token), readTokenHash(request))
+        const proof = randomBytes(32).toString('base64url')
+        const session = await store.authorize(grant.organizationId, hash(grant.accessKey), hash(proof), hash(token), currentHash)
         if (!session) return sessionResponse(401)
 
         return sessionResponse(201, {
           deviceId: session.device_id,
           expiresAt: session.expires_at,
-        }, `${cookieName}=${token}; ${cookieAttributes}; Expires=${new Date(session.expires_at).toUTCString()}`)
+        }, issuedCookies(session, token, proof))
       }
 
-      const tokenHash = readTokenHash(request)
-      if (!tokenHash) return sessionResponse(401)
+      if (!currentHash) return sessionResponse(401)
 
       if (method === 'GET') {
-        const session = await store.read(tokenHash)
-        if (!session) return sessionResponse(401)
-        return sessionResponse(200, {
-          deviceId: session.device_id,
-          organizationId: session.organization_id,
-          expiresAt: session.expires_at,
-        })
+        const session = await store.read(currentHash)
+        return session ? sessionResponse(200, sessionPayload(session)) : sessionResponse(401)
       }
 
       const target = requestUrl.searchParams.get('deviceId')
       if (target !== null && !uuidPattern.test(target)) return sessionResponse(400)
-      if (!await store.revoke(tokenHash, target)) return sessionResponse(403)
-      return sessionResponse(204, null, target === null ? `${cookieName}=; ${cookieAttributes}; Max-Age=0` : undefined)
+      if (!await store.revoke(currentHash, target)) return sessionResponse(403)
+      const cookies = target === null
+        ? [sessionCookie, deviceCookie].map((name) => `${name}=; ${cookieAttributes}; Max-Age=0`)
+        : []
+      return sessionResponse(204, null, cookies)
     } catch {
       return sessionResponse(503)
     }
