@@ -56,7 +56,7 @@ for (const viewport of [
 
 test('rechecks the device grant on reconnect', async ({ context, page }) => {
   let revoked = false
-  await page.route('/api/session', async (route) => {
+  await page.route('**/api/session*', async (route) => {
     await route.fulfill(revoked ? { status: 401 } : {
       json: {
         organizationId: 'test-org',

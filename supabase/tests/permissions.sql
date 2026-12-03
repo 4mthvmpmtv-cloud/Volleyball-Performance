@@ -6,7 +6,7 @@ declare
   relation text;
   table_oid regclass;
 begin
-  foreach relation in array array['organizations', 'organization_access', 'device_sessions'] loop
+  foreach relation in array array['organizations', 'organization_access', 'device_sessions', 'club_devices'] loop
     table_oid := ('public.' || relation)::regclass;
     if not exists (select from pg_class where oid = table_oid and relrowsecurity and relforcerowsecurity) then
       raise exception 'Missing forced RLS: %', relation;
@@ -21,7 +21,9 @@ begin
   foreach role_name in array array['anon', 'authenticated'] loop
     if has_function_privilege(role_name, 'public.open_club_session(uuid,text,text,text)', 'EXECUTE')
        or has_function_privilege(role_name, 'public.read_club_session(text)', 'EXECUTE')
-       or has_function_privilege(role_name, 'public.revoke_club_device(text,uuid)', 'EXECUTE') then
+       or has_function_privilege(role_name, 'public.revoke_club_device(text,uuid)', 'EXECUTE')
+       or has_function_privilege(role_name, 'public.authorize_club_device(uuid,text,text,text,text)', 'EXECUTE')
+       or has_function_privilege(role_name, 'public.renew_club_session(text,text)', 'EXECUTE') then
       raise exception 'Unexpected session RPC privilege for %', role_name;
     end if;
   end loop;

@@ -2,6 +2,7 @@
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import api from '../api/session.ts'
+import { createSessionHandler } from './session.ts'
 import { configureSessionStore } from './supabase.ts'
 
 afterEach(() => vi.unstubAllEnvs())
@@ -25,5 +26,23 @@ describe('server-only session configuration', () => {
     expect(configureSessionStore({ ...configuration, APP_ORIGIN: 'http://app.example.test' })).toBe(null)
     expect(configureSessionStore({ ...configuration, SUPABASE_URL: 'https://database.example.test/rest/v1' })).toBe(null)
     expect(configureSessionStore(configuration)?.appOrigin).toBe(configuration.APP_ORIGIN)
+  })
+})
+
+describe('failed renewal', () => {
+  it('returns 503 without clearing either cookie on database failure', async () => {
+    const origin = 'https://app.example.test'
+    const handle = createSessionHandler({
+      authorize: async () => null,
+      read: async () => null,
+      renew: async () => { throw new Error('test database unavailable') },
+      revoke: async () => false,
+    }, origin)
+    const result = await handle(new Request(origin + '/api/session?renew=1', {
+      method: 'POST',
+      headers: { origin, cookie: '__Host-vp_device=' + 'P'.repeat(43) },
+    }))
+    expect(result.status).toBe(503)
+    expect(result.headers.getSetCookie()).toEqual([])
   })
 })

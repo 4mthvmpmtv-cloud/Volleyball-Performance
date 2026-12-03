@@ -15,8 +15,10 @@ export default defineConfig({
     { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
   ],
   webServer: {
-    command: 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
+    command: process.env.TEST_POSTGREST_URL
+      ? 'node tests/support/sessionPreview.ts'
+      : 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
     port: 4173,
-    reuseExistingServer: !process.env.CI,
+    reuseExistingServer: !process.env.CI && !process.env.TEST_POSTGREST_URL,
   },
 })
