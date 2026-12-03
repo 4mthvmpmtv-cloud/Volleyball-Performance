@@ -36,6 +36,8 @@ Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öf
 
 **Schritt 5 bestanden · 03.12.2026.** Der Projektinhaber bestätigte den vollständigen Geräteneustart auf iPhone und iPad. Nach dem Online-Start über das Home-Symbol waren beide Web-Apps ohne erneute Schlüsseleingabe autorisiert. Jede zeigte weiterhin ihre bisherige Geräte-ID.
 
+**Schritt 6 bestanden · 03.12.2026.** In der installierten iPhone-PWA bestätigte der Projektinhaber die manuelle Sitzungserneuerung. Die Erfolgsmeldung erschien, der angezeigte Ablaufzeitpunkt rückte vor und Geräte-ID sowie Testverein blieben gleich. Die automatische Erneuerung nach tatsächlichem Ablauf wird separat in Schritt 7 geprüft.
+
 ## N11 mit dem Prüfbereich abnehmen
 
 Öffne die installierte Test-PWA auf beiden Geräten und tippe **N11-Prüfbereich öffnen**. Bei Aufforderung zuerst mit deinem berechtigten Vercel-Konto anmelden. Die Vereinszugänge A und B stehen in deiner privat bereitgestellten Datei. Nutze für A zunächst auf beiden Geräten immer dieselbe installierte PWA. [Geschützter Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
