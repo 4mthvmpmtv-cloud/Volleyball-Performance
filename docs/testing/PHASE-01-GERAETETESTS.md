@@ -24,6 +24,10 @@ Im geprüften Branch-Stand `2c50f84` startet `src/main.tsx` die Service-Worker-R
 
 Für die Ursachenprüfung beim nächsten reproduzierbaren Kaltstart iPadOS-Version, Test-Origin und Build erfassen. Nach dem Online-Start die Service-Worker-Kontrolle prüfen. Beim anschließenden Start im Flugmodus den Zeitpunkt des Hinweises relativ zur Anzeige der App festhalten und im Safari Web Inspector Navigation, Service-Worker-Update und Sitzungsanfrage zeitlich zuordnen. Die weitere Entwicklung kann während dieser Prüfung fortgesetzt werden.
 
+## N11 im Browser · 03.12.2026
+
+Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öffnen lässt. Auf dem iPad zeigt der Browser für Testverein A eine aktive Gerätefreigabe und die erfolgreiche manuelle Sitzungserneuerung. Die N11-Erstautorisierung in der installierten iPhone-PWA und der Vergleich beider Geräte-IDs bleiben offen.
+
 ## N11 mit dem Prüfbereich abnehmen
 
 Öffne die installierte Test-PWA auf beiden Geräten und tippe **N11-Prüfbereich öffnen**. Bei Aufforderung zuerst mit deinem berechtigten Vercel-Konto anmelden. Die Vereinszugänge A und B stehen in deiner privat bereitgestellten Datei. Nutze für A zunächst auf beiden Geräten immer dieselbe installierte PWA. [Geschützter Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
