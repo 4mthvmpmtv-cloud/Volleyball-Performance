@@ -2,7 +2,7 @@
 
 ## Stand nach der Geräteabnahme
 
-Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die synthetischen Testvereine wurden bereinigt. Der unabhängige authentifizierte HTTP-Nachweis bleibt offen. PR #1 bleibt im Entwurf. [Abschlussprüfung](../reports/PHASE-01-REPORT.md)
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die synthetischen Testvereine wurden bereinigt. Die unabhängige HTTP-Abschlussprüfung auf der geschützten Branch-Vorschau (Commit `4417ed6`) ist bestanden. Beide kurzlebigen Testvereine sind bereinigt, der temporäre Vercel-Freigabelink ist widerrufen. Phase 01 liegt zur persönlichen Abnahme vor. PR #1 bleibt im Entwurf. [Abschlussprüfung](../reports/PHASE-01-REPORT.md)
 
 ## Abnahmevorbereitung am 03.12.2026
 

@@ -5,16 +5,16 @@
 - [x] Zwei dauerhafte synthetische Testvereine samt aktiven Schlüsselverifiern im Testprojekt eingerichtet und die vereinsgebundenen RPCs in einer zurückgerollten Transaktion geprüft.
 - [x] Manuelle N11-Prüfung einschließlich PWA-Update und Offline-Kaltstart auf iPhone und iPad. Nachweisverlust in Chrome am PC bestätigt.
 - [x] Temporäre Prüffunktionen zurückgebaut, Produktionsbundle geprüft und beide Testvereine einschließlich aller zugehörigen Berechtigungen bereinigt.
-- [ ] Vollständige unabhängige gehostete HTTP-Prüfung einschließlich tatsächlicher Cookie-Header. [Prüfanleitung](../testing/PHASE-01-GERAETETESTS.md)
+- [x] Vollständige unabhängige gehostete HTTP-Prüfung einschließlich tatsächlicher Cookie-Header. [Prüfanleitung](../testing/PHASE-01-GERAETETESTS.md)
 
 Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gilt der [Spezifikationsindex](../spec/README.md). Ein Haken in einer Unteranforderung steht für den dort benannten Einzelbeleg. Der aktuelle Phasenbericht fasst unabhängige Nachprüfungen und offene Gates zusammen.
 
 ## Nachprüfung vom 03.12.2026
 
 - [x] VP-15-002, Teilnachweis: private Branch-Vorschau, Startseite 200 und Session-API ohne Sitzung 401. [Prüfbericht](../reports/PHASE-01-REPORT.md)
-- [ ] VP-01-007b / VP-02-009b: vollständiger Sitzungslebenszyklus mit zwei synthetischen Vereinen über Vercel und Supabase.
+- [x] VP-01-007b / VP-02-009b: vollständiger Sitzungslebenszyklus mit zwei synthetischen Vereinen über Vercel und Supabase.
 - [x] N11 / VP-01-007a — Dauerhafte Gerätefreigabe und 24-Stunden-Sitzungen nach Freigabe implementiert. Lokale SQL- und REST-Tests einschließlich simuliertem Tag 31, Widerruf und Schlüsselrotation bestanden. [P01-N11](../development/tasks/P01-N11.md)
-- [ ] N11 / VP-01-007b / VP-02-009b — Gehosteten N11-Lebenszyklus über die geschützte Vercel-Testadresse und das bestätigte Supabase-Testprojekt unabhängig prüfen.
+- [x] N11 / VP-01-007b / VP-02-009b — Gehosteten N11-Lebenszyklus über die geschützte Vercel-Testadresse und das bestätigte Supabase-Testprojekt unabhängig prüfen.
 - [x] VP-16-005 · Physische PWA-Grundtests v0.1.0 am 03.12.2026: iPhone 7/7 und iPad 7/7. [Sieben Einzelbefunde je Gerät](../testing/PHASE-01-GERAETETESTS.md)
 - [x] VP-16-005 · Weiterführende Geräteprüfung: dauerhafte Geräteautorisierung N11, Sitzungserneuerung und Einzelwiderruf.
 - [ ] Nicht blockierende iPad-Auffälligkeit: Ursache des Systemhinweises beim Offline-Start prüfen.
