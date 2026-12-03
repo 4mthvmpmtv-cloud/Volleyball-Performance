@@ -6,7 +6,7 @@ import { localPostgrestClient } from './localPostgrest.ts'
 
 // Test-only adapter for the same Web Request handler used by Vercel.
 const origin = 'http://127.0.0.1:4173'
-const handle = createSessionHandler(createSupabaseSessionStore(localPostgrestClient()), origin, true)
+const handle = createSessionHandler(createSupabaseSessionStore(localPostgrestClient()), origin)
 
 await preview({
   preview: { host: '127.0.0.1', port: 4173, strictPort: true },

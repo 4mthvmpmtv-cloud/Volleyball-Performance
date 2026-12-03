@@ -65,14 +65,6 @@ function App() {
         </span>
       </header>
 
-      {__N11_ENABLED__ && location.origin === __N11_ORIGIN__ && (
-        <div className="mx-auto mt-4 flex max-w-6xl">
-          <a className="inline-flex min-h-11 items-center rounded-xl bg-emerald-300 px-4 font-medium text-slate-950" href="/?n11=1">
-            N11-Prüfbereich öffnen
-          </a>
-        </div>
-      )}
-
       <section className="mx-auto grid min-h-[calc(100dvh-7rem)] w-full max-w-6xl content-center gap-12 py-14 lg:grid-cols-[1.2fr_0.8fr] lg:items-center">
         <div>
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-3 py-1.5 text-xs font-medium tracking-wide text-emerald-200">

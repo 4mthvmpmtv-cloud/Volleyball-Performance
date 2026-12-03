@@ -1,36 +1,11 @@
 // @vitest-environment node
 
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { allowN11DeviceList, n11BuildOrigin, n11PreviewOrigin } from '../config/n11-preview.ts'
 import api from '../api/session.ts'
 import { createSessionHandler } from './session.ts'
 import { configureSessionStore } from './supabase.ts'
 
 afterEach(() => vi.unstubAllEnvs())
-
-describe('temporary acceptance isolation', () => {
-  const preview = {
-    VERCEL_ENV: 'preview',
-    VERCEL_GIT_COMMIT_REF: 'feature/phase-01-foundation',
-    VERCEL_BRANCH_URL: new URL(n11PreviewOrigin).host,
-    APP_ORIGIN: n11PreviewOrigin,
-    SUPABASE_URL: 'https://cpwnbzumbysoaxvcbcoo.supabase.co',
-  }
-  it('includes the UI only in the designated test build', () => {
-    expect(n11BuildOrigin(preview, 'test')).toBe(n11PreviewOrigin)
-    expect(n11BuildOrigin(preview, 'production')).toBe('')
-    expect(n11BuildOrigin({ ...preview, VERCEL_ENV: 'production' }, 'test')).toBe('')
-    expect(n11BuildOrigin({ ...preview, VERCEL_GIT_COMMIT_REF: 'different-branch' }, 'test')).toBe('')
-    expect(n11BuildOrigin({ ...preview, VERCEL_BRANCH_URL: 'other.example.test' }, 'test')).toBe('')
-    expect(n11BuildOrigin({}, 'test')).toBe('')
-  })
-  it('enables the list only on the protected preview and its test database', () => {
-    expect(allowN11DeviceList(preview)).toBe(true)
-    expect(allowN11DeviceList({ ...preview, VERCEL_ENV: 'production' })).toBe(false)
-    expect(allowN11DeviceList({ ...preview, APP_ORIGIN: 'https://other.example.test' })).toBe(false)
-    expect(allowN11DeviceList({ ...preview, SUPABASE_URL: 'https://other.example.test' })).toBe(false)
-  })
-})
 
 describe('server-only session configuration', () => {
   it('fails closed without credentials and prevents caching the result', async () => {
@@ -54,13 +29,29 @@ describe('server-only session configuration', () => {
   })
 })
 
+it('returns 404 for the retired device list without reading session data', async () => {
+  const origin = 'https://app.example.test'
+  const read = vi.fn(async () => null)
+  const handle = createSessionHandler({
+    authorize: async () => null,
+    renew: async () => null,
+    read,
+    revoke: async () => false,
+  }, origin)
+  const result = await handle(new Request(origin + '/api/session?devices=1', {
+    headers: { cookie: '__Host-vp_session=' + 'A'.repeat(43) },
+  }))
+  expect(result.status).toBe(404)
+  expect(await result.text()).toBe('')
+  expect(read).not.toHaveBeenCalled()
+})
+
 describe('failed renewal', () => {
   it('returns 503 without clearing either cookie on database failure', async () => {
     const origin = 'https://app.example.test'
     const handle = createSessionHandler({
       authorize: async () => null,
       read: async () => null,
-      listDevices: async () => null,
       renew: async () => { throw new Error('test database unavailable') },
       revoke: async () => false,
     }, origin)
