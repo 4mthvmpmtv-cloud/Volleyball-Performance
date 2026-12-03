@@ -32,6 +32,8 @@ Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öf
 
 **Schritt 3 bestanden (persönliche Geräteprüfung).** iPhone und iPad zeigen unterschiedliche eigene Geräte-IDs. Der Projektinhaber bestätigt die Anzeige beider IDs in der Geräteübersicht auf beiden Geräten. Auch Safari und die installierte Web-App hatten bei seinem Test getrennte IDs. Eine ID bezeichnet hier die Freigabe im jeweiligen Browser- oder App-Kontext. Neustart, Ablauf und Widerruf sind gesonderte Prüfungen.
 
+**Schritt 4 bestanden · 03.12.2026.** Nach vollständigem Schließen im App-Umschalter und erneutem Start über das Home-Symbol zeigten die installierten PWAs auf iPhone und iPad weiterhin „Autorisiert“. Beide behielten ihre jeweilige Geräte-ID. Eine erneute Schlüsseleingabe war auf keinem der beiden Geräte erforderlich.
+
 ## N11 mit dem Prüfbereich abnehmen
 
 Öffne die installierte Test-PWA auf beiden Geräten und tippe **N11-Prüfbereich öffnen**. Bei Aufforderung zuerst mit deinem berechtigten Vercel-Konto anmelden. Die Vereinszugänge A und B stehen in deiner privat bereitgestellten Datei. Nutze für A zunächst auf beiden Geräten immer dieselbe installierte PWA. [Geschützter Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
