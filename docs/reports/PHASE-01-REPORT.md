@@ -1,5 +1,16 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
+## Abnahmevorbereitung am 03.12.2026
+
+Geprüfter App-Stand `d3cc1fb` auf `feature/phase-01-foundation`, [PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1) nach develop. [GitHub-CI erfolgreich](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47079761998). Vercel meldete READY für denselben Commit. Der anonyme Aufruf des Prüfbereichs ergab HTTP 302. Die vier erwarteten Migrationen sind im bestätigten Supabase-Testprojekt registriert.
+
+Die zwei synthetischen Testvereine wurden mit getrennten IDs und unabhängigen zufälligen 256-Bit-Verwaltungsschlüsseln eingerichtet. Zwei aktive SHA-256-Verifier wurden nach dem Schreiben bestätigt. Die Schlüsselübergabe erfolgt privat. Die Testvereine bleiben bis zur dokumentierten manuellen Abnahme bestehen.
+
+Eine zurückgerollte Transaktion unter der regulären RPC-Rolle im Testprojekt bestätigte für die neuen Vereine: gültige Autorisierung beider Vereine, Ablehnung eines falschen Schlüssels und einer unbekannten Vereins-ID, unterschiedliche Geräte-IDs, 24-Stunden-Frist, stabile Geräte-ID und Vereinsbindung bei Erneuerung, getrennte Gerätelisten, Ablehnung des vereinsfremden Widerrufs, Einzelwiderruf, Ablehnung weiterer Nutzung und Erneuerung des widerrufenen Geräts sowie eigene Abmeldung. Die synthetischen Prüfgeräte wurden durch den Rollback nicht dauerhaft angelegt.
+
+Die automatische Freigabeprüfung konnte das Öffnen der Vercel-Vorschau im Testbrowser wegen ihres Nutzungslimits nicht genehmigen. Ein authentifizierter HTTP-Durchlauf über Vercel, die dort tatsächlich gesetzten Cookies und die automatische Sitzungserneuerung auf physischen Geräten bleiben für diesen Lauf offen. In Vercel waren die vier erwarteten Preview-Variablennamen vorhanden, der Serverschlüssel als Sensitive. Es wurden keine Variablenwerte entschlüsselt.
+
+
 
 ## Temporärer N11-Prüfbereich · 03.12.2026
 

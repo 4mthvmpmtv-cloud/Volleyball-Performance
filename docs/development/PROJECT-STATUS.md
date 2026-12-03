@@ -1,5 +1,10 @@
 # Projektstatus
 
+## Abnahmevorbereitung am 03.12.2026
+
+Die beiden synthetischen Testvereine sind bereit. Der Projektinhaber führt die 17 Schritte auf iPhone und iPad durch. GPT Work wertet die Ergebnisse unabhängig aus und beauftragt Codex bei Fehlern. Vollständige gehostete API-Prüfung und persönliche Abnahme stehen aus. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+
 
 
 ## Stand nach dem temporären N11-Prüfbereich

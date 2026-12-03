@@ -1,5 +1,10 @@
 # Changelog
 
+## Abnahmevorbereitung am 03.12.2026
+
+Zwei getrennte Testvereine für die manuelle N11-Abnahme eingerichtet. Die 17 physischen Schritte mit erwarteter Anzeige, Fehlerkriterien und zeitabhängigen Prüfungen sind im [Geräteprotokoll](docs/testing/PHASE-01-GERAETETESTS.md) dokumentiert.
+
+
 ## Aktualisierung vom 01.12.2026
 
 Phase 01: Spezifikationsindex, Arbeitsaufträge, Hosted-Supabase-Nachweis und Tests für Wiederöffnung und Umgebungstrennung ergänzt.

@@ -1,4 +1,10 @@
 # Master-Checkliste
+
+## Abnahmevorbereitung am 03.12.2026
+
+- [x] Zwei dauerhafte synthetische Testvereine samt aktiven Schlüsselverifiern im Testprojekt eingerichtet und die vereinsgebundenen RPCs in einer zurückgerollten Transaktion geprüft.
+- [ ] Vollständige gehostete HTTP-Prüfung, manuelle N11-Geräteabnahme und anschließende Bereinigung. [Prüfanleitung](../testing/PHASE-01-GERAETETESTS.md)
+
 Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gilt der [Spezifikationsindex](../spec/README.md). Ein Haken in einer Unteranforderung steht für den dort benannten Einzelbeleg. Der aktuelle Phasenbericht fasst unabhängige Nachprüfungen und offene Gates zusammen.
 
 ## Nachprüfung vom 03.12.2026

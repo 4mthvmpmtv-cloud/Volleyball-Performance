@@ -1,5 +1,10 @@
 # Phase 01 in der Testumgebung prüfen
 
+## Abnahmevorbereitung am 03.12.2026
+
+Beide dauerhaften synthetischen Vereine und ihre separaten aktiven Verifier wurden im bestehenden Testprojekt bestätigt. Der Prüfbericht dokumentiert die erfolgreiche RPC-Prüfung und den offenen HTTP-Nachweis. Die vier registrierten Migrationen wurden beim Einrichten der Vereine unverändert übernommen. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+
 ## Benötigte Zugänge
 
 | Infrastruktur | Erforderlich für die Prüfung |
