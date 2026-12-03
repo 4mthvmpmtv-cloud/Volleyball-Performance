@@ -4,7 +4,8 @@
 
 - [x] Zwei dauerhafte synthetische Testvereine samt aktiven Schlüsselverifiern im Testprojekt eingerichtet und die vereinsgebundenen RPCs in einer zurückgerollten Transaktion geprüft.
 - [x] Manuelle N11-Prüfung einschließlich PWA-Update und Offline-Kaltstart auf iPhone und iPad. Nachweisverlust in Chrome am PC bestätigt.
-- [ ] Vollständige unabhängige gehostete HTTP-Prüfung und anschließende Bereinigung. [Prüfanleitung](../testing/PHASE-01-GERAETETESTS.md)
+- [x] Temporäre Prüffunktionen zurückgebaut, Produktionsbundle geprüft und beide Testvereine einschließlich aller zugehörigen Berechtigungen bereinigt.
+- [ ] Vollständige unabhängige gehostete HTTP-Prüfung einschließlich tatsächlicher Cookie-Header. [Prüfanleitung](../testing/PHASE-01-GERAETETESTS.md)
 
 Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gilt der [Spezifikationsindex](../spec/README.md). Ein Haken in einer Unteranforderung steht für den dort benannten Einzelbeleg. Der aktuelle Phasenbericht fasst unabhängige Nachprüfungen und offene Gates zusammen.
 
@@ -284,7 +285,7 @@ Die großen Anforderungsgruppen bleiben offen, bis alle Unteranforderungen gepr�
 - [ ] VP-16-002 — Priorität Sicherheit/Korrektheit, Bediengeschwindigkeit, Analysequalität, Optik.
 - [ ] VP-16-003 — Erste Live-Version erst nach vollständigem Kernumfang und persönlicher Freigabe.
 - [ ] VP-16-004 — P0/P1 blockieren, P2/P3 nur ausdrücklich akzeptiert; fehlgeschlagene Pflichtprüfungen blockieren immer.
-- [ ] VP-16-005 — Reale iPad/iPhone-PWA-Tests zusätzlich zu Browserautomation.
+- [x] VP-16-005 — Reale iPad/iPhone-PWA-Tests zusätzlich zu Browserautomation.
 - [ ] VP-16-006 — Keine Platzhalter oder fiktiven Produktivdaten.
 - [ ] VP-16-007 — Offene technische Entscheidungen dokumentieren, keine stillen Abweichungen.
 - [ ] VP-16-008 — Siehe TEST-PLAN.md.

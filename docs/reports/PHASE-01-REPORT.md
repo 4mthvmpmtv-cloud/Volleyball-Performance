@@ -1,5 +1,25 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
+## Abschlussprüfung vom 03.12.2026
+
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`.
+
+| Bereich | Ergebnis |
+| --- | --- |
+| Projektgrundlage | React/TypeScript/Vite-PWA, lokale Dexie-Transaktionen und Wiederanlauf, serverseitiger Vereinszugang mit dauerhafter Gerätefreigabe, kurzlebigen Sitzungen und Einzelwiderruf sind implementiert. |
+| Physische Abnahme | 14/14 PWA-Grundprüfungen bestanden. Die 17 Schritte der manuellen N11-Prüfung sind abgeschlossen. Zuordnung von Geräten, Browsern und Befunden siehe [Geräteprotokoll](../testing/PHASE-01-GERAETETESTS.md). Der bekannte iPad-Systemhinweis blockierte den Offline-Kaltstart nicht. Seine genaue Ursache ist offen. |
+| Code und Produktionstestbuild | Temporäre Oberfläche, Buildkennzeichnung, Listenadapter und Vorschaukonfiguration entfernt. Regulärer Vereinszugang und Widerruf bestehen fort. Test auf verbliebene Prüfassets im Produktionsbuild bestanden. |
+| Datenbank | Fünf Migrationen im Testprojekt registriert. Version `20261203211000` entfernt ausschließlich die Listen-RPC. Für die beiden genehmigten Testvereine ergab die Kontrollabfrage nach der Bereinigung 0 Vereine, 0 Schlüsselverifier, 0 Geräte und 0 Sitzungen. Die Listenfunktion ist im Katalog abwesend. |
+| Regression | ESLint, TypeScript, Builds, 16 Unit-Tests, 4 REST-Integrationstests, 9 Chromium-Playwright-Tests und SQL-Prüfungen bestanden. Frischer PostgreSQL 17.12 mit PostgREST 16.6. Abhängigkeitsaudit ohne Befund. |
+| GitHub Actions | Beide Jobs `verify` und `database` auf dem Rückbau-Commit `d7c2c9a` erfolgreich. |
+| Gehosteter Dienst | Vercel meldete READY für `d7c2c9a`. Im geschützten HTTP-Test vor dem Rückbau lieferte die reguläre API ohne Vereinssitzung 401 und `Cache-Control: private, no-store`. Ohne Vercel-Anmeldung erfolgte eine Weiterleitung (302). Erfolgreiche Geräteabläufe wurden über die gehostete Oberfläche manuell geprüft. |
+| Offener unabhängiger Nachweis | Erfolgreiches HTTP-POST mit Prüfung der tatsächlichen Set-Cookie-Header sowie vollständige authentifizierte HTTP-Regression und gehosteter 404-Nachweis nach Rückbau sind offen. Der Vercel-Lesezugang erlaubt nur GET. Die automatische Freigabeprüfung lehnte eine temporäre, weitergebbare Vercel-Freigabe ab. |
+| Freigabestand | Geräteprüfung abgeschlossen. Für die vollständige technische Abnahme benötigt die Projektleitung einen autorisierten, privaten HTTP-Testzugang zur Vorschau und kurzlebige synthetische Prüfdaten. Danach entscheidet der Projektinhaber über Phase 01 und den Beginn von Phase 02. |
+
+[Geschützte Test-App](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app) · [PR #1 nach develop](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1) · [CI zum Rückbau](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47203757221)
+
+Die folgenden Abschnitte dokumentieren den zeitlichen Verlauf.
+
 ## Abnahmevorbereitung am 03.12.2026
 
 Geprüfter App-Stand `d3cc1fb` auf `feature/phase-01-foundation`, [PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1) nach develop. [GitHub-CI erfolgreich](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47079761998). Vercel meldete READY für denselben Commit. Der anonyme Aufruf des Prüfbereichs ergab HTTP 302. Die vier erwarteten Migrationen sind im bestätigten Supabase-Testprojekt registriert.

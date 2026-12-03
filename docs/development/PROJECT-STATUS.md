@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Stand nach der Geräteabnahme
+
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die synthetischen Testvereine wurden bereinigt. Der unabhängige authentifizierte HTTP-Nachweis bleibt offen. PR #1 bleibt im Entwurf. [Abschlussprüfung](../reports/PHASE-01-REPORT.md)
+
 ## Abnahmevorbereitung am 03.12.2026
 
 Die beiden synthetischen Testvereine sind bereit. Der Projektinhaber führt die 17 Schritte auf iPhone und iPad durch. GPT Work wertet die Ergebnisse unabhängig aus und beauftragt Codex bei Fehlern. Vollständige gehostete API-Prüfung und persönliche Abnahme stehen aus. [Prüfbericht](../reports/PHASE-01-REPORT.md)

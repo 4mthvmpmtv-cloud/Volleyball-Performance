@@ -1,5 +1,9 @@
 # Phase 01 in der Testumgebung prüfen
 
+## Abschlussstand am 03.12.2026
+
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die Testvereine A und B und ihre Nachweise sind bereinigt. Die Listen-RPC wurde mit Migration `20261203211000` entfernt. Historische Zugangsanleitungen sind außer Betrieb. Offene HTTP-Prüfungen und Zuständigkeiten stehen im [Prüfbericht](../../docs/reports/PHASE-01-REPORT.md).
+
 ## Abnahmevorbereitung am 03.12.2026
 
 Beide dauerhaften synthetischen Vereine und ihre separaten aktiven Verifier wurden im bestehenden Testprojekt bestätigt. Der Prüfbericht dokumentiert die erfolgreiche RPC-Prüfung und den offenen HTTP-Nachweis. Die vier registrierten Migrationen wurden beim Einrichten der Vereine unverändert übernommen. [Prüfbericht](../reports/PHASE-01-REPORT.md)

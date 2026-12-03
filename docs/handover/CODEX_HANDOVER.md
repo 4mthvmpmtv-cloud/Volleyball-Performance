@@ -1,5 +1,9 @@
 # Codex-Übergabe
 
+## Abschlussstand am 03.12.2026
+
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die Testvereine A und B und ihre Nachweise sind bereinigt. Die Listen-RPC wurde mit Migration `20261203211000` entfernt. Historische Zugangsanleitungen sind außer Betrieb. Offene HTTP-Prüfungen und Zuständigkeiten stehen im [Prüfbericht](../../docs/reports/PHASE-01-REPORT.md).
+
 **Stand 03.12.2026 · Phase 01 in Arbeit · Abnahme ausstehend**
 
 Diese Datei wurde bei der Übernahme angelegt. Eine frühere Datei unter diesem Pfad war in keinem der vorhandenen Git-Branches oder Commits enthalten. Der frühere Projektimport nennt das ursprüngliche ZIP-Übergabepaket. [Ursprünglicher Startauftrag](../../GPT-WORK-STARTPROMPT.md)
