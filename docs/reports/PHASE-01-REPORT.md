@@ -1,16 +1,10 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
-## Physische iPhone-Teilprüfung am 03.12.2026
+## Physische PWA-Grundtests auf iPhone und iPad
 
-Der Projektinhaber hat die PWA v0.1.0 auf einem physischen iPhone getestet und folgende Ergebnisse bestätigt:
+Der Projektinhaber hat am 03.12.2026 die sieben grundlegenden PWA-Prüfpunkte auf beiden physischen Geräten bestätigt: iPhone **7/7**, iPad **7/7**. Geprüft wurde Version **v0.1.0**. Die Einzelbefunde stehen im [Geräteprotokoll](../testing/PHASE-01-GERAETETESTS.md). Auf dem iPhone wurde zusätzlich die korrekte Anzeige der im Flugmodus ausstehenden Geräteprüfung bestätigt.
 
-- Installation auf dem Home-Bildschirm erfolgreich.
-- Start vom Home-Bildschirm mit eigenständiger App-Darstellung bestätigt.
-- Die Oberfläche war im Flugmodus verfügbar.
-- Die App erkannte den Offline-Zustand automatisch.
-- Im Flugmodus zeigte die App die Gerätefreigabe als derzeit nicht prüfbar an.
-
-Ein Offline-Kaltstart nach vollständigem Beenden, die tatsächliche Online-Gerätefreigabe, Sitzungspersistenz, Widerruf, Rotation, Update und die iPad-Prüfung bleiben offen. Der getesteten App-Version wurde kein Commit zugeordnet.
+Beim Offline-Start auf dem iPad fordert ein Systemhinweis dazu auf, den Flugmodus auszuschalten oder WLAN zu verwenden. Die Oberfläche bleibt offline verfügbar. Die Auffälligkeit ist nicht blockierend. Die Ursache ist offen. Die Prüfungen der dauerhaften Geräteautorisierung N11, des Gerätewiderrufs, der Sitzungserneuerung und der gehosteten API-Integration bleiben offen.
 
 ## Übergabe an GPT Work nach N11 am 03.12.2026
 
@@ -39,7 +33,7 @@ Die persönliche Freigabe von N11 ist dokumentiert. Die Geräteautorisierung ble
 
 - **Supabase.** Die authentifizierte Lesekontrolle im bestätigten Testprojekt zeigte genau die beiden registrierten Altversionen. Die neue additive Migration wird nach Koordination mit GPT Work eingespielt. Produktivdaten bleiben außerhalb des Auftrags. [Migrationsanleitung](../testing/PHASE-01-TESTUMGEBUNG.md)
 - **Vercel.** Der Git-gebaute N11-Stand `4fa9f52` ist im Testprojekt `volleyball-performance-test` als READY bestätigt. Der anonyme Aufruf ergab HTTP 302 und der Browser zeigte die Vercel-Anmeldung. Der authentifizierte End-to-End-Test benötigt ein berechtigtes Vercel-Konto und die registrierte N11-Migration. Die Bereitstellungsprüfung bestätigt den Build, während die Session-Laufzeitprüfung weiterhin offen ist. [Geschützte Testadresse](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app)
-- **Physische Geräte.** Die iPhone-Teilprüfung ist oben dokumentiert. Die übrigen iPhone-Prüfpunkte und die iPad-Prüfung stehen aus. [Manuelle Anleitung](../testing/PHASE-01-GERAETETESTS.md)
+- **Physische Geräte.** Die Grundtests beider Geräte sind oben dokumentiert. Die weiterführenden Sitzungs-, Widerrufs- und Updateprüfungen stehen aus. [Manuelle Anleitung](../testing/PHASE-01-GERAETETESTS.md)
 
 **Einschätzung.** N11 ist für die unabhängige technische Prüfung bereit. Phase 01 kann erst nach positivem Hosted-Nachweis, physischer Geräteprüfung und persönlicher Abnahme abgeschlossen werden. Ein kopierter Gerätenachweis erlaubt bis zum Widerruf die Erneuerung. Browser-Speicherverlust erfordert eine neue Freigabe. Die App erkennt Widerrufe eines offline befindlichen Geräts beim nächsten Onlinekontakt. [Sicherheitskonzept](../architecture/ACCESS-AND-OFFLINE.md)
 

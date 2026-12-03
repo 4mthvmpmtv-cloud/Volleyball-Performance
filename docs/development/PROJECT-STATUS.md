@@ -3,7 +3,7 @@
 
 ## Stand nach N11 am 03.12.2026
 
-Der Projektinhaber hat N11 freigegeben. Dauerhafte Vereins-Gerätefreigaben, technisch kurzlebige Sitzungen, Rotation und Einzelwiderruf sind implementiert und lokal geprüft. Das bestätigte Testprojekt hat die zwei früheren Migrationen registriert. Die gehostete N11-Migration und der autorisierte API-Lebenszyklus auf der geschützten Vercel-Testadresse sind mit GPT Work zu koordinieren. Die physische iPad- und iPhone-Prüfung sowie die persönliche Abnahme stehen aus. [N11-Prüfbericht](../reports/PHASE-01-REPORT.md)
+Der Projektinhaber hat N11 freigegeben. Dauerhafte Vereins-Gerätefreigaben, technisch kurzlebige Sitzungen, Rotation und Einzelwiderruf sind implementiert und lokal geprüft. Das bestätigte Testprojekt hat die zwei früheren Migrationen registriert. Die gehostete N11-Migration und der autorisierte API-Lebenszyklus auf der geschützten Vercel-Testadresse sind mit GPT Work zu koordinieren. Der Projektinhaber hat am 03.12.2026 die sieben grundlegenden PWA-Prüfpunkte auf beiden physischen Geräten bestätigt: iPhone **7/7**, iPad **7/7**. Geprüft wurde Version **v0.1.0**. Die Prüfungen der dauerhaften Geräteautorisierung N11, des Gerätewiderrufs, der Sitzungserneuerung und der gehosteten API-Integration bleiben offen. Die persönliche Phasenabnahme steht aus. Codex prüft den nicht blockierenden Systemhinweis auf dem iPad. [N11-Prüfbericht](../reports/PHASE-01-REPORT.md)
 
 ## Stand vom 03.12.2026
 
