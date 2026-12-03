@@ -1,5 +1,19 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
+## Stand vom 03.12.2026
+
+Phase 01 ist in Entwicklung. Der geprüfte App-Commit ist `cca62c6` auf `feature/phase-01-foundation`. [CI erfolgreich](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/46927206951) · [Entwurfs-PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1)
+
+| Prüfung | Ergebnis |
+|---|---|
+| Private Vercel-Testumgebung | Branch-Vorschau bereitgestellt. Anonymer Aufruf am 03.12. ergab HTTP 302. [Testadresse](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app) |
+| Session-API | Am 02.12. lieferte die autorisiert aufgerufene Testadresse für die Startseite 200 und für GET /api/session ohne Vereinssitzung 401 mit private, no-store. Der vorherige Konfigurationsfehler 503 trat bei diesem Aufruf nicht mehr auf. |
+| Gehosteter Vereinszugang | Der 401-Test endet vor dem Datenbankaufruf. Anmeldung, Cookie, Mandantentrennung und Widerruf über Vercel mit zwei Testvereinen sind offen. Die Erstellung eines temporären Freigabelinks für diese Prüfung wurde bei der Berechtigungsprüfung abgelehnt. Die unten dokumentierte Supabase-Transaktionsprüfung ist ein separater Nachweis. |
+| Geräteautorisierung N11 | [Codex-Auftrag zur Sicherheitsentscheidung](../development/tasks/P01-N11.md) auf dem Feature-Branch. Umsetzung und zugehörige Tests nach persönlicher Entscheidung. |
+| Manuelle Abnahme | Physische iPad-/iPhone-Prüfungen offen. |
+
+## Historische Nachprüfung
+
 **Nachprüfung vom 01.12.2026 · Phase 01 in Entwicklung · persönliche Abnahme offen**
 
 | Gegenstand | Erhobener Befund |

@@ -1,6 +1,13 @@
 # Master-Checkliste
 Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gilt der [Spezifikationsindex](../spec/README.md). Ein Haken in einer Unteranforderung steht für den dort benannten Einzelbeleg. Der aktuelle Phasenbericht fasst unabhängige Nachprüfungen und offene Gates zusammen.
 
+## Nachprüfung vom 03.12.2026
+
+- [x] VP-15-002, Teilnachweis: private Branch-Vorschau, Startseite 200 und Session-API ohne Sitzung 401. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+- [ ] VP-01-007b / VP-02-009b: vollständiger Sitzungslebenszyklus mit zwei synthetischen Vereinen über Vercel und Supabase.
+- [ ] N11: Entscheidung über [P01-N11](../development/tasks/P01-N11.md), Umsetzung und unabhängiger Nachweis über Tag 30 hinaus.
+- [ ] Physische Safari-/PWA-Prüfungen auf iPad und iPhone.
+
 ## Steuerungsstand Phase 01 am Eingang des Masterauftrags
 
 Ausgangscommit `3963386` auf `feature/phase-01-foundation`, [PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1). Die Tabelle hält den Startbefund fest. Der [Phasenbericht](../reports/PHASE-01-REPORT.md) führt spätere Prüfungen und Änderungen fort.

@@ -1,6 +1,10 @@
 # Projektstatus
 
-## Aktualisierung vom 01.12.2026
+## Stand vom 03.12.2026
+
+Phase 01 ist in Entwicklung. Die geschützte Vercel-Vorschau ist erreichbar. Der App-Stand `cca62c6` hat eine erfolgreiche CI. Offen sind der vollständige gehostete Vereinszugang, die persönliche Entscheidung über [P01-N11](tasks/P01-N11.md) mit anschließender Umsetzung und die Geräteprüfungen. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+## Verlauf vom 01.12.2026
 
 Phase 01 ist in Entwicklung. Zwei Migrationen sind im Supabase-Testprojekt registriert. RLS, Browser-Leseverbote, Vereinsgrenzen und Widerruf wurden dort überprüft. Vercel-Preview, Geräteberechtigung N11 und persönliche Geräteprüfung stehen offen. Maßgebliche Nachweise im [Prüfbericht](../reports/PHASE-01-REPORT.md).
 
