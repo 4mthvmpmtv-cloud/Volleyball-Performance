@@ -46,6 +46,8 @@ Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öf
 
 **Schritte 11 und 12 bestanden · 03.12.2026.** Der Projektinhaber bestätigte den Widerruf der erneut autorisierten iPhone-Web-App im Flugmodus über den iPad-Browser. Die neue iPhone-ID verschwand aus der Vereinsliste. Nach Wiederverbindung und Rückkehr in den Vordergrund zeigte die iPhone-Web-App automatisch „Keine gültige Freigabe“ an.
 
+**Schritt 13 bestanden · 03.12.2026.** Nach erneuter Freigabe mit Testverein A zeigte die iPhone-Web-App „Autorisiert“. Der iPad-Browser zeigte nach der Statusprüfung die neue iPhone-Geräte-ID. Die zuvor widerrufene ID blieb aus der Liste entfernt.
+
 ## N11 mit dem Prüfbereich abnehmen
 
 Öffne die installierte Test-PWA auf beiden Geräten und tippe **N11-Prüfbereich öffnen**. Bei Aufforderung zuerst mit deinem berechtigten Vercel-Konto anmelden. Die Vereinszugänge A und B stehen in deiner privat bereitgestellten Datei. Nutze für A zunächst auf beiden Geräten immer dieselbe installierte PWA. [Geschützter Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
