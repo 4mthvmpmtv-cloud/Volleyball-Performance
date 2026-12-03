@@ -52,6 +52,8 @@ Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öf
 
 **Schritt 15 bestanden.** Der Projektinhaber bestätigte die eigene Abmeldung in der iPhone-Web-App von Testverein A. Nach dem erneuten Öffnen hatte das iPhone keine gültige Freigabe und keine Geräteliste. Das iPad blieb für A autorisiert und zeigte die abgemeldete iPhone-ID nicht mehr an.
 
+**Schritt 16 bestanden · PC, Chrome.** Der Projektinhaber bestätigte den Test mit Verein B. Nach dem Schließen aller Inkognitofenster und dem Öffnen einer neuen Inkognitositzung fehlte die Gerätefreigabe. Nach erneuter Autorisierung erhielt der Browser eine andere Geräte-ID. Der Nachweis gilt für Chrome am PC.
+
 ## N11 mit dem Prüfbereich abnehmen
 
 Öffne die installierte Test-PWA auf beiden Geräten und tippe **N11-Prüfbereich öffnen**. Bei Aufforderung zuerst mit deinem berechtigten Vercel-Konto anmelden. Die Vereinszugänge A und B stehen in deiner privat bereitgestellten Datei. Nutze für A zunächst auf beiden Geräten immer dieselbe installierte PWA. [Geschützter Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
