@@ -15,6 +15,10 @@ export default defineConfig(({ mode }) => {
     throw new Error('Vercel Preview requires VITE_APP_ENV=test')
   }
   const n11Origin = n11BuildOrigin(process.env, environment)
+  const version = process.env.npm_package_version ?? '0.1.0'
+  const previewRevision = n11Origin && process.env.VERCEL_ENV === 'preview'
+    ? process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7)
+    : undefined
   const isProduction = environment === 'production'
   const appName = isProduction ? 'Volleyball Performance' : 'Volleyball Performance Test'
   const appId = isProduction ? '/volleyball-performance/' : '/volleyball-performance-test/'
@@ -25,7 +29,7 @@ export default defineConfig(({ mode }) => {
       __N11_ORIGIN__: JSON.stringify(n11Origin),
       __APP_ENV__: JSON.stringify(environment),
       'import.meta.env.VITE_APP_ENV': JSON.stringify(environment),
-      __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '0.1.0'),
+      __APP_VERSION__: JSON.stringify(previewRevision ? `${version}+${previewRevision}` : version),
     },
     plugins: [
       react(),
