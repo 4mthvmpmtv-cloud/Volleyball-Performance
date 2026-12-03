@@ -3,6 +3,7 @@ import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { loadEnv } from 'vite'
 import { defineConfig } from 'vitest/config'
+import { n11BuildOrigin } from './config/n11-preview.ts'
 
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_')
@@ -13,12 +14,15 @@ export default defineConfig(({ mode }) => {
   if (process.env.VERCEL_ENV === 'preview' && environment !== 'test') {
     throw new Error('Vercel Preview requires VITE_APP_ENV=test')
   }
+  const n11Origin = n11BuildOrigin(process.env, environment)
   const isProduction = environment === 'production'
   const appName = isProduction ? 'Volleyball Performance' : 'Volleyball Performance Test'
   const appId = isProduction ? '/volleyball-performance/' : '/volleyball-performance-test/'
 
   return {
     define: {
+      __N11_ENABLED__: JSON.stringify(Boolean(n11Origin)),
+      __N11_ORIGIN__: JSON.stringify(n11Origin),
       __APP_ENV__: JSON.stringify(environment),
       'import.meta.env.VITE_APP_ENV': JSON.stringify(environment),
       __APP_VERSION__: JSON.stringify(process.env.npm_package_version ?? '0.1.0'),

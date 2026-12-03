@@ -1,0 +1,148 @@
+.n11 {
+  color: #eef4f3;
+  width: min(100%, 64rem);
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 2rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.n11-heading a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #a7f3d0;
+}
+
+.n11 h1 {
+  margin: .25rem 0 0;
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 650;
+  letter-spacing: -.025em;
+}
+
+.n11 h2 {
+  margin: 0 0 1rem;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+.n11-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: 1.25rem;
+}
+
+.n11-card {
+  min-width: 0;
+  background: #151d25;
+  border: 1px solid #33424e;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border-radius: 1rem;
+}
+
+.n11 form {
+  display: grid;
+  gap: .5rem;
+}
+
+.n11 label {
+  font-weight: 550;
+}
+
+.n11 input {
+  background: #0e151d;
+  border: 1px solid #566775;
+  border-radius: .55rem;
+  font-size: 1rem;
+  min-height: 48px;
+  min-width: 0;
+  padding: .5rem .75rem;
+  margin-bottom: .5rem;
+}
+
+.n11 button {
+  min-height: 44px;
+  padding: .5rem .8rem;
+  color: #eef4f3;
+  border-radius: .55rem;
+  border: 1px solid #566775;
+  background: #202c37;
+  font-weight: 550;
+}
+
+.n11 button:disabled {
+  opacity: .55;
+}
+
+.n11 :is(a, input, button):focus-visible {
+  outline: 2px solid #a7f3d0;
+  outline-offset: 3px;
+}
+
+.n11 .n11-primary {
+  background: #a7f3d0;
+  color: #10251c;
+  border-color: #a7f3d0;
+  justify-self: start;
+}
+
+.n11 .n11-danger {
+  color: #ffd1d1;
+  border-color: #98616a;
+}
+
+.n11 dl {
+  margin-bottom: 1rem;
+}
+
+.n11 dt,
+.n11 small {
+  color: #bcc9d5;
+  font-size: .875rem;
+}
+
+.n11 dd {
+  margin: .15rem 0 .7rem;
+}
+
+.n11 code {
+  font-size: .875rem;
+  overflow-wrap: anywhere;
+}
+
+.n11-notice {
+  padding: .8rem 1rem;
+  background: #154131;
+  border-radius: .7rem;
+}
+
+.n11-notice[role="alert"] {
+  background: #572d35;
+}
+
+.n11-device-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.n11-device-list li {
+  border-top: 1px solid #33424e;
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: .65rem 0;
+}
+
+.n11-device-list small {
+  display: block;
+}
+
+.n11-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}

@@ -22,10 +22,12 @@ function sessionRequest(method: 'POST' | 'GET' | 'DELETE', options: {
   deviceId?: string
   body?: unknown
   renew?: boolean
+  list?: boolean
 } = {}) {
   const url = new URL('/api/session', appOrigin)
   if (options.deviceId) url.searchParams.set('deviceId', options.deviceId)
   if (options.renew) url.searchParams.set('renew', '1')
+  if (options.list) url.searchParams.set('devices', '1')
   const headers = new Headers()
   if (options.origin !== null) headers.set('origin', options.origin ?? appOrigin)
   if (options.cookie) headers.set('cookie', options.cookie)
@@ -51,6 +53,7 @@ testCase('club access over PostgREST with PostgreSQL migrations', () => {
 
     for (const [name, body] of [
       ['read_club_session', { p_token_hash: 'a'.repeat(64) }],
+      ['list_club_devices', { p_token_hash: 'a'.repeat(64) }],
       ['renew_club_session', { p_proof_hash: 'a'.repeat(64), p_token_hash: 'b'.repeat(64) }],
       ['authorize_club_device', {
         p_org: organizations.a, p_key_hash: 'a'.repeat(64), p_proof_hash: 'b'.repeat(64),
@@ -171,6 +174,40 @@ testCase('club access over PostgREST with PostgreSQL migrations', () => {
       expect((await handle(sessionRequest('GET', { cookie }))).status).toBe(401)
     }
     expect((await handle(sessionRequest('POST', { cookie: proof, renew: true }))).status).toBe(401)
+  })
+
+  it('lists only active devices of the authenticated club in the acceptance preview', async () => {
+    const store = createSupabaseSessionStore(localPostgrestClient())
+    const handle = createSessionHandler(store, appOrigin, true)
+    const disabled = createSessionHandler(store, appOrigin)
+    async function grant(organizationId: string, accessKey: string) {
+      const response = await handle(sessionRequest('POST', { body: { organizationId, accessKey } }))
+      expect(response.status).toBe(201)
+      const { deviceId } = await response.json() as { deviceId: string }
+      return { deviceId, cookie: readCookie(response, sessionCookie), proof: readCookie(response, proofCookie) }
+    }
+    const a = await grant(organizations.a, 'A'.repeat(43))
+    const b = await grant(organizations.b, 'B'.repeat(43))
+    const otherA = await grant(organizations.a, 'A'.repeat(43))
+    const listing = () => handle(sessionRequest('GET', { cookie: a.cookie, list: true }))
+
+    expect((await disabled(sessionRequest('GET', { cookie: a.cookie, list: true }))).status).toBe(404)
+    expect((await handle(sessionRequest('GET', { list: true }))).status).toBe(401)
+    expect((await handle(sessionRequest('GET', { cookie: a.proof, list: true }))).status).toBe(401)
+    const response = await listing()
+    expect(response.status).toBe(200)
+    expect(response.headers.get('Cache-Control')).toBe('private, no-store')
+    expect(response.headers.getSetCookie()).toEqual([])
+    const data = await response.json() as { devices: string[] }
+    expect(data).toEqual({
+      deviceId: a.deviceId, organizationId: organizations.a, expiresAt: expect.any(String),
+      devices: expect.arrayContaining([a.deviceId, otherA.deviceId]),
+    })
+    expect(data.devices).not.toContain(b.deviceId)
+    expect((await handle(sessionRequest('DELETE', { cookie: a.cookie, deviceId: otherA.deviceId }))).status).toBe(204)
+    const updated = await (await listing()).json() as { devices: string[] }
+    expect(updated.devices).not.toContain(otherA.deviceId)
+    expect((await handle(sessionRequest('GET', { cookie: otherA.cookie, list: true }))).status).toBe(401)
   })
 
 })

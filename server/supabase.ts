@@ -1,5 +1,5 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js'
-import type { ClubSession, OpenSession, SessionStore } from './session.ts'
+import type { ClubDeviceList, ClubSession, OpenSession, SessionStore } from './session.ts'
 
 function httpsOrigin(value: string | undefined) {
   if (!value) return null
@@ -47,6 +47,13 @@ export function createSupabaseSessionStore(client: SupabaseClient): SessionStore
     },
     async read(tokenHash) {
       const { data, error } = await client.rpc('read_club_session', { p_token_hash: tokenHash }).maybeSingle().overrideTypes<ClubSession | null, { merge: false }>()
+      if (error) throw error
+      return data
+    },
+    async listDevices(tokenHash) {
+      const { data, error } = await client.rpc('list_club_devices', {
+        p_token_hash: tokenHash,
+      }).maybeSingle().overrideTypes<ClubDeviceList | null, { merge: false }>()
       if (error) throw error
       return data
     },

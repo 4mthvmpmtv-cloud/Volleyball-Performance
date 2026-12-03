@@ -23,7 +23,8 @@ begin
        or has_function_privilege(role_name, 'public.read_club_session(text)', 'EXECUTE')
        or has_function_privilege(role_name, 'public.revoke_club_device(text,uuid)', 'EXECUTE')
        or has_function_privilege(role_name, 'public.authorize_club_device(uuid,text,text,text,text)', 'EXECUTE')
-       or has_function_privilege(role_name, 'public.renew_club_session(text,text)', 'EXECUTE') then
+       or has_function_privilege(role_name, 'public.renew_club_session(text,text)', 'EXECUTE')
+       or has_function_privilege(role_name, 'public.list_club_devices(text)', 'EXECUTE') then
       raise exception 'Unexpected session RPC privilege for %', role_name;
     end if;
   end loop;

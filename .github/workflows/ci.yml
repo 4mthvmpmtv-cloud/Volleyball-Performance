@@ -25,6 +25,13 @@ jobs:
       - run: npm run build
       - name: Build production configuration
         run: VITE_APP_ENV=production npm run build -- --outDir /tmp/volleyball-production-build
+      - name: Exclude the N11 panel from production assets
+        run: |
+          build=/tmp/volleyball-production-build
+          test -z "$(find "$build" -iname '*n11*')"
+          if grep -rFq -e 'N11-Prüfbereich' -e '/api/session?devices=1' "$build"; then
+            exit 1
+          fi
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
       - run: npm audit --audit-level=moderate
@@ -81,4 +88,4 @@ jobs:
           trap 'kill "$!"; cat /tmp/volleyball-postgrest.log' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$TEST_POSTGREST_URL/" -o /dev/null
           npm run test -- server/session.rest.test.ts
-          npm run test:e2e -- e2e/device-session.spec.ts
+          npm run test:e2e -- e2e/device-session.spec.ts e2e/n11-acceptance.spec.ts

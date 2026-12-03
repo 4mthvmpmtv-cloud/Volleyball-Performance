@@ -2,11 +2,13 @@ import { createHash, randomBytes } from 'node:crypto'
 
 export type OpenSession = { device_id: string; expires_at: string }
 export type ClubSession = OpenSession & { organization_id: string }
+export type ClubDeviceList = ClubSession & { devices: string[] }
 
 export interface SessionStore {
   authorize(organizationId: string, keyHash: string, proofHash: string, tokenHash: string, previousTokenHash: string | null): Promise<OpenSession | null>
   renew(proofHash: string, tokenHash: string): Promise<ClubSession | null>
   read(tokenHash: string): Promise<ClubSession | null>
+  listDevices(tokenHash: string): Promise<ClubDeviceList | null>
   revoke(tokenHash: string, deviceId: string | null): Promise<boolean>
 }
 
@@ -91,7 +93,7 @@ async function readGrant(request: Request) {
   }
 }
 
-export function createSessionHandler(store: SessionStore, appOrigin: string) {
+export function createSessionHandler(store: SessionStore, appOrigin: string, allowDeviceList = false) {
   return async (request: Request): Promise<Response> => {
     const { method } = request
     const requestUrl = new URL(request.url)
@@ -104,6 +106,9 @@ export function createSessionHandler(store: SessionStore, appOrigin: string) {
         (method !== 'GET' && request.headers.get('origin') !== appOrigin)) {
       return sessionResponse(403)
     }
+
+    const listDevices = method === 'GET' && requestUrl.searchParams.get('devices') === '1'
+    if (listDevices && !allowDeviceList) return sessionResponse(404)
 
     try {
       const currentToken = readCookie(request, sessionCookie)
@@ -136,6 +141,13 @@ export function createSessionHandler(store: SessionStore, appOrigin: string) {
       }
 
       if (!currentHash) return sessionResponse(401)
+
+      if (listDevices) {
+        const session = await store.listDevices(currentHash)
+        return session
+          ? sessionResponse(200, { ...sessionPayload(session), devices: session.devices })
+          : sessionResponse(401)
+      }
 
       if (method === 'GET') {
         const session = await store.read(currentHash)
