@@ -26,7 +26,11 @@ Für die Ursachenprüfung beim nächsten reproduzierbaren Kaltstart iPadOS-Versi
 
 ## N11 im Browser · 03.12.2026
 
-Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öffnen lässt. Auf dem iPad zeigt der Browser für Testverein A eine aktive Gerätefreigabe und die erfolgreiche manuelle Sitzungserneuerung. Die N11-Erstautorisierung in der installierten iPhone-PWA und der Vergleich beider Geräte-IDs bleiben offen.
+Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öffnen lässt. Auf dem iPad zeigt der Browser für Testverein A eine aktive Gerätefreigabe und die erfolgreiche manuelle Sitzungserneuerung. Der anschließende Gerätevergleich ist unten dokumentiert.
+
+## N11-Gerätevergleich · 03.12.2026
+
+**Schritt 3 bestanden (persönliche Geräteprüfung).** iPhone und iPad zeigen unterschiedliche eigene Geräte-IDs. Der Projektinhaber bestätigt die Anzeige beider IDs in der Geräteübersicht auf beiden Geräten. Auch Safari und die installierte Web-App hatten bei seinem Test getrennte IDs. Eine ID bezeichnet hier die Freigabe im jeweiligen Browser- oder App-Kontext. Neustart, Ablauf und Widerruf sind gesonderte Prüfungen.
 
 ## N11 mit dem Prüfbereich abnehmen
 
