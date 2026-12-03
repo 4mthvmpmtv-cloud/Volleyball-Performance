@@ -7,7 +7,14 @@ Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gil
 - [ ] VP-01-007b / VP-02-009b: vollständiger Sitzungslebenszyklus mit zwei synthetischen Vereinen über Vercel und Supabase.
 - [x] N11 / VP-01-007a — Dauerhafte Gerätefreigabe und 24-Stunden-Sitzungen nach Freigabe implementiert. Lokale SQL- und REST-Tests einschließlich simuliertem Tag 31, Widerruf und Schlüsselrotation bestanden. [P01-N11](../development/tasks/P01-N11.md)
 - [ ] N11 / VP-01-007b / VP-02-009b — Gehosteten N11-Lebenszyklus über die geschützte Vercel-Testadresse und das bestätigte Supabase-Testprojekt unabhängig prüfen.
-- [ ] Physische Safari-/PWA-Prüfungen auf iPad und iPhone.
+- [ ] VP-16-005 · Physische Safari-/PWA-Gesamtprüfung. Teilprüfung durch den Projektinhaber am 03.12.2026 auf dem iPhone, PWA v0.1.0. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+  - [x] Installation auf dem Home-Bildschirm erfolgreich.
+  - [x] Start vom Home-Bildschirm mit eigenständiger App-Darstellung bestätigt.
+  - [x] Die Oberfläche war im Flugmodus verfügbar.
+  - [x] Die App erkannte den Offline-Zustand automatisch.
+  - [x] Im Flugmodus zeigte die App die Gerätefreigabe als derzeit nicht prüfbar an.
+  - [ ] Weitere iPhone-Prüfungen gemäß Geräteprüfplan.
+  - [ ] Physische iPad-Prüfung.
 
 ## Historischer Steuerungsstand am Eingang des Masterauftrags
 
