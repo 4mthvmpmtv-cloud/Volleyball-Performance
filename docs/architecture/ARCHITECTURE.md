@@ -18,3 +18,5 @@ UI → Domain-Kommandos → lokale transaktionale Speicherung (Dexie) → Outbox
 
 
 Der konkrete Phase-01-Zugriff über Vercel und Supabase sowie die späteren Schritte für Offline-Speicher und Berichte sind dokumentiert. [Vereinszugang und lokaler Datenschutz](ACCESS-AND-OFFLINE.md)
+
+N11 trennt Vereins-Gerätefreigabe und technische Sitzung. Der Vercel-Handler prüft die Same-Origin-Requests und bindet Supabase über eng begrenzte RPCs an. Der Browser erneuert ablaufende Sitzungen bei Start, Fokus und Wiederverbindung. [Vereinszugang und lokaler Datenschutz](ACCESS-AND-OFFLINE.md)

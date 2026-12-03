@@ -1,6 +1,36 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
-## Stand vom 03.12.2026
+## Übergabe an GPT Work nach N11 am 03.12.2026
+
+**Stand** · Basis `77d38dd2c48d72e6fce7a46465c1462d0596cadf` · Implementierung `722536b` · Tests und CI-Konfiguration `3f0f29e` · `feature/phase-01-foundation`. [Entwurfs-PR #1 nach develop](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1)
+
+Die persönliche Freigabe von N11 ist dokumentiert. Die Geräteautorisierung bleibt serverseitig bis zum Widerruf oder bis zum Schlüsselwechsel gültig. Ein separater Gerätenachweis erneuert Sitzungen von 24 Stunden, ohne die Geräte-ID oder den Verein zu ändern. Individueller Widerruf und Logout entziehen sämtlichen Sitzungen des betroffenen Geräts die Berechtigung. Zwei vorhandene Migrationen und historische Sitzungen samt Originalfrist blieben erhalten. N11 deckt VP-01-007a, VP-01-008a, VP-02-009a, V2-T02/T03 und die zugehörigen Vereins-, Geräte- und Zugriffsteile von QA14 und QA34 ab. Spielcodes und Punkteschreiber bleiben ihrer Fachphase zugeordnet. [Entscheidungsregister](../spec/v2.0/docs/16-DECISION-REGISTER.md) · [Auftrag P01-N11](../development/tasks/P01-N11.md)
+
+| Geänderte Dateien | Inhalt |
+| --- | --- |
+| `supabase/migrations/20261203075720_club_device_authorization.sql` | Additive Gerätefreigabe, erzwungene RLS, Mandanten-FKs, eingeschränkte RPCs und atomare Ordnung für Erneuerung und Widerruf. |
+| `server/session.ts`, `server/supabase.ts` | Separate gehashte Nachweise, getrennte hostgebundene Cookies, Status, Origin-Prüfung, gezielter Widerruf und fehlerfester Backendzugriff. |
+| `src/core/session/sessionStatus.ts`, `src/App.tsx` | Stille Erneuerung und erneute Statusprüfung, Bündelung paralleler Checks, Web Locks für Tabs und eigener Status für Offline- bzw. Serverfehler. |
+| `supabase/tests/`, `server/session*.test.ts`, `src/core/session/sessionStatus.test.ts`, `e2e/`, `tests/support/`, `.github/workflows/ci.yml`, `playwright.config.ts`, `tsconfig.node.json` | Reproduzierbare alte und neue SQL-, REST-, Browser- sowie Unit-Prüfungen. |
+| `docs/` und `CHANGELOG.md` | Freigabe, Architektur, Datenmodell, Sicherheit, Anforderungen, Status, Testanleitungen und Übergabe. |
+
+| Ausgeführte Prüfung | Ergebnis |
+| --- | --- |
+| ESLint, TypeScript, Test- und Produktions-Build | Bestanden mit `npm run lint`, `npx tsc -b` und beiden `VITE_APP_ENV`-Varianten. |
+| Unit- und REST-Suite | 19/19 bestanden mit echter lokaler PostgREST-16.6-Instanz auf PostgreSQL 17.12. Davon 15 Unit- und 4 REST-Fälle. Negativfälle für direkte Tabellen-/RPC-Zugriffe, Origin, falsche Nachweise, fremden Verein, Widerruf, Rotation und Backend-Ausfall sind enthalten. |
+| SQL-Migration und Berechtigungen | Bestanden mit `bash supabase/tests/run-migrations.sh`. Eine vor N11 angelegte Altsitzung blieb gültig und behielt die Frist. Die SQL-Prüfung simulierte Tag 31 durch Zurückdatieren. Nachweis, Geräte-ID und Verein blieben gültig, die ursprüngliche technische Sitzung war abgelaufen. Schlüsselrotation sperrte die alte Generation. |
+| Playwright Chromium | 9/9 lokal bestanden. Zwei N11-Fälle liefen über den Web-Request-Handler bis PostgreSQL. Geprüft wurden Cookies, parallele Tabs, simulierter Session-Ablauf, eine verlorene Erneuerungsantwort, Offline-Neustart und Widerruf beim Reconnect. |
+| Audit und CI | `npm audit --audit-level=moderate` meldete 0 bekannte Schwachstellen. Die PR-Checks enthalten beide CI-Jobs auf dem Ergebnis-Commit. [Aktuelle PR-Checks](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1/checks) |
+
+### Gehostete und manuelle Abnahme
+
+- **Supabase.** Die authentifizierte Lesekontrolle im bestätigten Testprojekt zeigte genau die beiden registrierten Altversionen. Die neue additive Migration wird nach Koordination mit GPT Work eingespielt. Produktivdaten bleiben außerhalb des Auftrags. [Migrationsanleitung](../testing/PHASE-01-TESTUMGEBUNG.md)
+- **Vercel.** Das bestehende Testprojekt und die geschützte Branch-Preview wurden identifiziert. Ein anonymer Check erhielt HTTP 302. Der authentifizierte N11-Lebenszyklus setzt die registrierte N11-Migration und einen erlaubten Zugriff auf die Vercel-Preview voraus. [Geschützte Testadresse](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app)
+- **Physische Geräte.** Safari/PWA-Tests auf iPad und iPhone stehen einschließlich Cookie-Persistenz, Installation, Rotation, Offline-Neustart und Widerruf aus. [Manuelle Anleitung](../testing/PHASE-01-GERAETETESTS.md)
+
+**Einschätzung.** N11 ist für die unabhängige technische Prüfung bereit. Phase 01 kann erst nach positivem Hosted-Nachweis, physischer Geräteprüfung und persönlicher Abnahme abgeschlossen werden. Ein kopierter Gerätenachweis erlaubt bis zum Widerruf die Erneuerung. Browser-Speicherverlust erfordert eine neue Freigabe. Die App erkennt Widerrufe eines offline befindlichen Geräts beim nächsten Onlinekontakt. [Sicherheitskonzept](../architecture/ACCESS-AND-OFFLINE.md)
+
+## Historischer Stand vor N11 vom 03.12.2026
 
 Phase 01 ist in Entwicklung. Der geprüfte App-Commit ist `cca62c6` auf `feature/phase-01-foundation`. [CI erfolgreich](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/46927206951) · [Entwurfs-PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1)
 

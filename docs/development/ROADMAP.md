@@ -4,7 +4,7 @@ Phase 01 ist in Entwicklung. Die Quellenfassungen enthalten jeweils einen zehnst
 
 | Phase | Lieferumfang | Abnahme |
 |---|---|---|
-| 01 | Repo, Grundstack, PWA, Dexie, Migrationen, serverseitiger Vereinszugang und automatisierte Prüfungen | Lokale API-, RLS- und PWA-Prüfungen bestanden. Hosted- und Geräteabnahme offen. |
+| 01 | Repo, Grundstack, PWA, Dexie, Migrationen, serverseitiger Vereinszugang und automatisierte Prüfungen | N11 lokal einschließlich Tag 31, API, RLS und PWA geprüft. Gehostete Integration, physische Geräteprüfung und persönliche Abnahme offen. |
 | 02 | Designsystem, Navigation, responsive Shell | Light/Dark, Touch, iPad/iPhone/Desktop |
 | 03 | Vereine, Teams, Kader, Saisons, Gegner, Messwerte | Historie, Kaderwechsel und bestätigte Gastspielerregeln |
 | 04 | Spiele, Turniere, Regeln, Aufstellung | Setup, Schnellstart, Mixed, Satzwechsel |

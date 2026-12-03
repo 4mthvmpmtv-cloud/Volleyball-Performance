@@ -328,7 +328,7 @@ Aktiver Stand V2.0. Alle ursprünglichen IDs und Variantennummern sind erhalten;
 | N08 | 2 | Deutsch/Englisch manuell umschalten |
 | N09 | 3 | Vereins-Dashboard |
 | N10 | 5 | Adaptive Vereinsanlage |
-| N11 | 4 | Geräteautorisierung dauerhaft bis Widerruf |
+| N11 | 4 | Geräteautorisierung dauerhaft bis Widerruf. Technisches Verfahren am 03.12.2026 durch den Projektinhaber freigegeben. [P01-N11](../../../development/tasks/P01-N11.md) |
 | N12 | 4 | Geräteübersicht mit einzelnem Widerruf |
 | N13 | 5 | Spielcode, QR-Code, Einladungslink |
 | N14 | 4 | Beitritt zunächst schreibgeschützt, Erfassung separat freigeben |

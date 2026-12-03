@@ -5,10 +5,11 @@ Die VP-IDs stammen aus der ursprünglichen Übergabe. Für den Arbeitsumfang gil
 
 - [x] VP-15-002, Teilnachweis: private Branch-Vorschau, Startseite 200 und Session-API ohne Sitzung 401. [Prüfbericht](../reports/PHASE-01-REPORT.md)
 - [ ] VP-01-007b / VP-02-009b: vollständiger Sitzungslebenszyklus mit zwei synthetischen Vereinen über Vercel und Supabase.
-- [ ] N11: Entscheidung über [P01-N11](../development/tasks/P01-N11.md), Umsetzung und unabhängiger Nachweis über Tag 30 hinaus.
+- [x] N11 / VP-01-007a — Dauerhafte Gerätefreigabe und 24-Stunden-Sitzungen nach Freigabe implementiert. Lokale SQL- und REST-Tests einschließlich simuliertem Tag 31, Widerruf und Schlüsselrotation bestanden. [P01-N11](../development/tasks/P01-N11.md)
+- [ ] N11 / VP-01-007b / VP-02-009b — Gehosteten N11-Lebenszyklus über die geschützte Vercel-Testadresse und das bestätigte Supabase-Testprojekt unabhängig prüfen.
 - [ ] Physische Safari-/PWA-Prüfungen auf iPad und iPhone.
 
-## Steuerungsstand Phase 01 am Eingang des Masterauftrags
+## Historischer Steuerungsstand am Eingang des Masterauftrags
 
 Ausgangscommit `3963386` auf `feature/phase-01-foundation`, [PR #1](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1). Die Tabelle hält den Startbefund fest. Der [Phasenbericht](../reports/PHASE-01-REPORT.md) führt spätere Prüfungen und Änderungen fort.
 

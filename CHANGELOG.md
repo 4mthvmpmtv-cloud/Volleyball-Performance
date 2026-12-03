@@ -20,3 +20,6 @@ Phase 01: Spezifikationsindex, Arbeitsaufträge, Hosted-Supabase-Nachweis und Te
 - Rechte und Vereinsgrenzen mit PostgreSQL und PostgREST geprüft. CI um SQL-, API- und Browserabdeckung erweitert.
 - Test-Builds von Produktionskennungen getrennt. Offline-Start und erneute Statusprüfung nach Wiederverbindung geprüft.
 - Übernahme, Testumgebung und manuelle Prüfungen für iPad und iPhone dokumentiert.
+
+- N11 nach persönlicher Freigabe umgesetzt. Stabile Vereins-Gerätefreigabe bis Widerruf, separate 24-Stunden-Sitzungen und stille Erneuerung über einen gehashten Gerätenachweis.
+- Neue additive Supabase-Migration erhält Altsitzungen und prüft Vereinsgrenze sowie Schlüsselgeneration. SQL-, REST- und Browserabdeckung für Tag 31, parallele Erneuerung, Widerruf und Offline-Wiederverbindung ergänzt.

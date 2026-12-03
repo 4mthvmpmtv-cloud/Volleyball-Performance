@@ -1,6 +1,6 @@
 # Codex-Übergabe
 
-**Stand 01.12.2026 · Phase 01 in Arbeit · Abnahme ausstehend**
+**Stand 03.12.2026 · Phase 01 in Arbeit · Abnahme ausstehend**
 
 Diese Datei wurde bei der Übernahme angelegt. Eine frühere Datei unter diesem Pfad war in keinem der vorhandenen Git-Branches oder Commits enthalten. Der frühere Projektimport nennt das ursprüngliche ZIP-Übergabepaket. [Ursprünglicher Startauftrag](../../GPT-WORK-STARTPROMPT.md)
 
@@ -13,9 +13,9 @@ Diese Datei wurde bei der Übernahme angelegt. Eine frühere Datei unter diesem 
 
 ## Aktueller Phase-01-Auftrag
 
-Die Projektleitung hat den gegenüber früheren Prüfungen erweiterten GitHub-Stand `3963386` auf dem Feature-Branch als Arbeitsbasis geprüft. Der lokale ältere Client-Commit `19eabfb` ist kein erforderlicher Nachtrag zum serverseitigen Sitzungsmodell. Den aktuellen PR-Head vor jeder Fortsetzung vergleichen.
+Die Basis der N11-Umsetzung war der geprüfte Remote-Head `77d38dd` auf dem Feature-Branch. Der lokale ältere Client-Commit `19eabfb` ist kein erforderlicher Nachtrag zum serverseitigen Sitzungsmodell. Den aktuellen PR-Head vor jeder Fortsetzung vergleichen.
 
-GPT Work verwaltet Anforderungen, koordiniert die Testinfrastruktur und prüft Codex-Ergebnisse unabhängig. Codex führt [P01-OFFLINE](../development/tasks/P01-OFFLINE.md), [P01-MIG](../development/tasks/P01-MIG.md) und [P01-INFRA](../development/tasks/P01-INFRA.md) gemäß Auftrag und Ist-Stand aus. Die gehostete Testdatenbank registriert `20261201135835_foundation` und `20261201135853_device_sessions`. Der vollständige Hosted-Nachweis umfasst zusätzlich die Vercel-API und zwei synthetische Vereine. Zur Geräteautorisierung N11 die bestehende 30-Tage-Sitzung und die verlangte Gerätefreigabe bis Widerruf getrennt bewerten.
+GPT Work verwaltet Anforderungen, koordiniert die Testinfrastruktur und prüft Codex-Ergebnisse unabhängig. Codex führt [P01-OFFLINE](../development/tasks/P01-OFFLINE.md), [P01-MIG](../development/tasks/P01-MIG.md) und [P01-INFRA](../development/tasks/P01-INFRA.md) gemäß Auftrag und Ist-Stand aus. Die gehostete Testdatenbank registriert `20261201135835_foundation` und `20261201135853_device_sessions`. Der vollständige Hosted-Nachweis umfasst zusätzlich die Vercel-API und zwei synthetische Vereine. N11 ist freigegeben, implementiert und lokal geprüft. GPT Work koordiniert das Einspielen der neuen Migration `20261203075720` und verifiziert den gehosteten Lebenszyklus. [N11-Prüfbericht](../reports/PHASE-01-REPORT.md)
 
 ## Fortsetzen
 

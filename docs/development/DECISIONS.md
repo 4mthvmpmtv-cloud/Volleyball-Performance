@@ -35,8 +35,12 @@ Freigegeben: alle 16 Abschnitte gemäß MASTER-PROMPT. Spätere Änderungen: kei
 
 - ESLint 9 wird als geforderter Linter verwendet. TypeScript wurde für die unterstützte `typescript-eslint`-Peer-Range auf 5.9 festgelegt; TypeScript 7 wird derzeit vom ausgewählten Parser nicht unterstützt.
 
-## Technische Festlegungen aus Phase 01 (01.12.2026)
+## Historische technische Festlegungen aus Phase 01 (01.12.2026)
 
 - Same-Origin-Vercel-API und opaque Browser-Sitzung mit 30 Tagen absoluter Laufzeit. Schlüssel und Sitzungstoken aus 32 Zufallsbytes, serverseitig gehasht, Widerruf je Geräte-ID oder Schlüsselgeneration. Die technische Laufzeitwahl übernimmt keine personenbezogenen Konten und ändert keinen Offline-Spielablauf. [Sitzungsarchitektur](../architecture/ACCESS-AND-OFFLINE.md)
 - Aktuelle Tabellen bleiben für Browserrollen gesperrt. Gezielte Server-RPCs prüfen den Verein anhand der Sitzung. Die additive Migration wurde in einem isolierten PostgreSQL-17-Testsystem geprüft. Das Supabase-Projekt und das feste Vercel-Testziel müssen bereitgestellt werden. [Testumgebung](../testing/PHASE-01-TESTUMGEBUNG.md)
 - Phase 02 beginnt erst nach persönlicher Abnahme von Phase 01. Konkrete Designfreigaben aus dem separaten Chat werden vor der Implementierung der jeweiligen Oberfläche als Projektunterlage benötigt. [Übergabe](../handover/CODEX_HANDOVER.md)
+
+## Freigabe N11 vom 03.12.2026
+
+Der Projektinhaber hat die dauerhafte und widerrufbare Vereins-Gerätefreigabe, den separaten 256-Bit-Gerätenachweis, technische Sitzungen von 24 Stunden und die erneute Freigabe mit Verwaltungsschlüssel bei Verlust des Nachweises ausdrücklich bestätigt. Bestehende Sitzungen behalten ihre bisherige Frist. Die festgelegte technische Umsetzung verwendet ein bei Erneuerung aufgefrischtes Nachweis-Cookie von bis zu 400 Tagen. Die Abnahme von Phase 01 bleibt eine eigene Entscheidung. [Entscheidungsregister](../spec/v2.0/docs/16-DECISION-REGISTER.md) · [P01-N11](tasks/P01-N11.md)

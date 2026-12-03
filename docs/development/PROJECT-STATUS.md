@@ -1,5 +1,10 @@
 # Projektstatus
 
+
+## Stand nach N11 am 03.12.2026
+
+Der Projektinhaber hat N11 freigegeben. Dauerhafte Vereins-Gerätefreigaben, technisch kurzlebige Sitzungen, Rotation und Einzelwiderruf sind implementiert und lokal geprüft. Das bestätigte Testprojekt hat die zwei früheren Migrationen registriert. Die gehostete N11-Migration und der autorisierte API-Lebenszyklus auf der geschützten Vercel-Testadresse sind mit GPT Work zu koordinieren. Die physische iPad- und iPhone-Prüfung sowie die persönliche Abnahme stehen aus. [N11-Prüfbericht](../reports/PHASE-01-REPORT.md)
+
 ## Stand vom 03.12.2026
 
 Phase 01 ist in Entwicklung. Die geschützte Vercel-Vorschau ist erreichbar. Der App-Stand `cca62c6` hat eine erfolgreiche CI. Offen sind der vollständige gehostete Vereinszugang, die persönliche Entscheidung über [P01-N11](tasks/P01-N11.md) mit anschließender Umsetzung und die Geräteprüfungen. [Prüfbericht](../reports/PHASE-01-REPORT.md)

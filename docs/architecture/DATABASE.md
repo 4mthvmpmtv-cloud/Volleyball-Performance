@@ -39,4 +39,6 @@ No personal users/memberships or video tables. Actual SQL, RLS, indexes, composi
 
 ## Implementierungsstand Phase 01
 
-Die Migrationen enthalten `organizations`, `organization_access` und `device_sessions`. Ein zusammengesetzter Fremdschlüssel bindet Sitzungen an einen Zugangsschlüssel desselben Vereins. Die Session-RPCs folgen der Schlüsselgeneration und dem Ablauf- und Widerrufsstatus. Für alle drei Tabellen ist RLS erzwungen, und API-Rollen haben keine Tabellenprivilegien. [Migrationen](../../supabase/migrations/)
+Die Migration `20261203075720_club_device_authorization.sql` ergänzt `club_devices` mit stabiler Geräte-ID, Vereins-ID, Schlüssel-ID, Schlüsselgeneration, Hash des Gerätenachweises sowie Erstellungs- und Widerrufszeit. Ein kombinierter Fremdschlüssel bindet die Autorisierung an denselben Verein wie den Verwaltungsschlüssel. `device_sessions.device_id` ist für historische Sitzungen optional. Ein zweiter zusammengesetzter Fremdschlüssel bindet neue Sitzungen an Gerät, Verein, Schlüssel und Generation. Bestehende Datensätze werden bei der Migration weder geändert noch umgewandelt.
+
+Für `organizations`, `organization_access`, `club_devices` und `device_sessions` gilt erzwungene RLS. API-Rollen besitzen keine direkten Tabellenrechte. Die neuen RPCs zur Autorisierung und Erneuerung sind ausschließlich für die Serverrolle freigegeben. Die vorhandenen Status- und Widerrufs-RPCs unterstützen beide Sitzungsarten. Alte Migrationen und registrierte Versionen bleiben als Historie erhalten. [Migrationen](../../supabase/migrations/)

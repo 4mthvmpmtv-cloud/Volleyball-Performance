@@ -37,3 +37,7 @@ Siehe vollständigen Phasenbericht `../reports/PHASE-01-REPORT.md`.
 ## Aktueller Prüfstand 01.12.2026
 
 Der Prüfbericht dokumentiert Chromium-PWA, PostgreSQL, PostgREST und die offenen Prüfungen. Die folgenden Anleitungen beschreiben den gehosteten Testlauf und die physische Geräteprüfung. [Prüfbericht](../reports/PHASE-01-REPORT.md) · [Testumgebung](PHASE-01-TESTUMGEBUNG.md) · [Gerätetests](PHASE-01-GERAETETESTS.md)
+
+## N11 in Phase 01
+
+Vor der Migration eine gültige Altsitzung mit bisheriger Frist anlegen. Danach RLS und Direktzugriffsverbote für alle vier Tabellen sowie neue RPCs prüfen. Tag 31 mit zurückdatierten Datenbanksätzen simulieren und stabile Geräte-ID sowie unveränderten Verein nachweisen. Schlüsselrotation und Einzelwiderruf sperren frühere bzw. betroffene Freigaben. Der REST-Test startet Erneuerung und Widerruf gleichzeitig und prüft anschließend alle ausgestellten Sitzungen. Playwright testet echte Browser-Cookies gegen den lokalen API-Handler und PostgREST, einschließlich paralleler Tabs, simulierter Sitzungs-Cookie-Abläufe, verlorener Erneuerungsantwort und Offline-Neustart. Hosted- und physische Tests erhalten getrennte Ergebnisse. [Testumgebung](PHASE-01-TESTUMGEBUNG.md) · [Physische Gerätetests](PHASE-01-GERAETETESTS.md)
