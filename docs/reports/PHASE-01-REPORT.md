@@ -1,5 +1,14 @@
 # Phase 01 · Prüf- und Abnahmebericht
 
+
+## Temporärer N11-Prüfbereich · 03.12.2026
+
+Der Prüfbereich in der geschützten Branch-Preview bietet Autorisierung per synthetischem Vereinsschlüssel, eigene Geräte-ID, Autorisierungsstatus, technische Sitzungsfrist, Erneuerung, Liste aktiver Geräte, Einzelwiderruf und Abmeldung. Der Verein für die Liste wird serverseitig aus der gültigen Sitzung ermittelt. Es werden nur Geräte-IDs und Sitzungsmetadaten ausgegeben. Der Bereich und seine Assets fehlen nachweislich im Produktionsbuild. [Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
+
+Die zwei ausdrücklich genehmigten additiven Migrationen liegen im Supabase-Testprojekt `cpwnbzumbysoaxvcbcoo` in den registrierten Versionen `20261203094609` und `20261203094617`. Die beiden früheren Versionen sind unverändert. Der gehostete SQL-Test mit rückgerollten Fixtures für zwei Vereine bestätigte erzwungene RLS, RPC-Berechtigungen, Vereinsisolation und abgewiesenen Zugriff nach Abmeldung.
+
+Lokal bestanden 17 Unit-Tests, 5 REST-Integrationstests und 10 Chromium-Playwright-Tests. Der neue Browserfall deckt Schlüsselablehnung, Freigabe, Erneuerung, Geräteanzeige, Widerruf nach Offline-Wechsel und eigene Abmeldung auf Phone- und Tablet-Viewports ab. Die physischen N11-Prüfungen werden auf iPad und iPhone anhand der Anleitung durchgeführt. Historische Nachweise folgen separat. [Manueller Prüfplan](../testing/PHASE-01-GERAETETESTS.md)
+
 ## Physische PWA-Grundtests auf iPhone und iPad
 
 Der Projektinhaber hat am 03.12.2026 die sieben grundlegenden PWA-Prüfpunkte auf beiden physischen Geräten bestätigt: iPhone **7/7**, iPad **7/7**. Geprüft wurde Version **v0.1.0**. Die Einzelbefunde stehen im [Geräteprotokoll](../testing/PHASE-01-GERAETETESTS.md). Auf dem iPhone wurde zusätzlich die korrekte Anzeige der im Flugmodus ausstehenden Geräteprüfung bestätigt.
@@ -14,7 +23,7 @@ Die persönliche Freigabe von N11 ist dokumentiert. Die Geräteautorisierung ble
 
 | Geänderte Dateien | Inhalt |
 | --- | --- |
-| `supabase/migrations/20261203075720_club_device_authorization.sql` | Additive Gerätefreigabe, erzwungene RLS, Mandanten-FKs, eingeschränkte RPCs und atomare Ordnung für Erneuerung und Widerruf. |
+| `supabase/migrations/20261203094609_club_device_authorization.sql` | Additive Gerätefreigabe, erzwungene RLS, Mandanten-FKs, eingeschränkte RPCs und atomare Ordnung für Erneuerung und Widerruf. |
 | `server/session.ts`, `server/supabase.ts` | Separate gehashte Nachweise, getrennte hostgebundene Cookies, Status, Origin-Prüfung, gezielter Widerruf und fehlerfester Backendzugriff. |
 | `src/core/session/sessionStatus.ts`, `src/App.tsx` | Stille Erneuerung und erneute Statusprüfung, Bündelung paralleler Checks, Web Locks für Tabs und eigener Status für Offline- bzw. Serverfehler. |
 | `supabase/tests/`, `server/session*.test.ts`, `src/core/session/sessionStatus.test.ts`, `e2e/`, `tests/support/`, `.github/workflows/ci.yml`, `playwright.config.ts`, `tsconfig.node.json` | Reproduzierbare alte und neue SQL-, REST-, Browser- sowie Unit-Prüfungen. |

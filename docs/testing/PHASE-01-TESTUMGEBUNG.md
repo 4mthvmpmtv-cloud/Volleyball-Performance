@@ -10,12 +10,13 @@
 
 Produktiv- und Testwerte getrennt verwalten. Die API weist fehlende oder unplausible Konfiguration mit HTTP 503 ab. Bei 503 in Vercel zuerst Branch, Node 24, Test-Origin, die serverseitigen Variablennamen, Supabase-Projekt und RPC-Migrationsstand prüfen. Keine Secret-Werte in Diagnoseausgaben kopieren. Vite Preview liefert nur die App-Shell. Sie kann den Vercel-Handler und die Supabase-Verbindung nicht prüfen.
 
-## N11 im vorhandenen Testprojekt einspielen
+## Registrierte Migrationen im Testprojekt
 
-1. GPT Work bestätigt die Referenz `cpwnbzumbysoaxvcbcoo` und die Zuordnung zum geschützten Projekt `volleyball-performance-test`. Die gehostete Historie muss `20261201135835_foundation` und `20261201135853_device_sessions` enthalten. Bereits registrierte Migrationen bleiben unangetastet.
-2. Im autorisierten, auf das Testprojekt verknüpften Supabase-CLI-Kontext `supabase migration list --linked` und anschließend `supabase db push --linked --dry-run` prüfen. Der Dry-Run darf ausschließlich `20261203075720_club_device_authorization.sql` ankündigen. Sobald GPT Work das Vorgehen für dieses Ziel koordiniert hat, `supabase db push --linked` ausführen und die registrierte Version erneut überprüfen. Bei einer abweichenden Historie zuerst Drift klären. Der lokale Test-Bootstrap gehört ausschließlich in eine Wegwerf-Datenbank.
-3. Zwei synthetische Vereins-UUIDs und je 32 Zufallsbytes mit einem kryptografischen Generator erzeugen. Die ursprünglichen Bytes als Base64url ohne Padding kodieren. In `organization_access.secret_hash` den SHA-256-Hash der **kodierten Zeichenfolge** als 64-stelligen Hexwert hinterlegen. Klartext nur im Passwortmanager bzw. bei der Anmeldung verwenden. Bei Schlüsselrotation Hash und erhöhte Generation in derselben Transaktion speichern.
-4. Supabase-Katalog und Berechtigungen prüfen. Alle vier Tabellen erzwingen RLS. Browserrollen sowie `service_role` haben keine direkten Tabellenrechte. Die neuen RPCs `authorize_club_device` und `renew_club_session` sind nur für `service_role` aufrufbar. Testdetails unter [Datenmodell](../architecture/DATABASE.md).
+Das Testprojekt `cpwnbzumbysoaxvcbcoo` registriert neben den beiden Altversionen `20261201135835` und `20261201135853` die N11-Version `20261203094609` sowie die Geräteübersicht `20261203094617`. Die Dateinamen im Repository entsprechen dieser Historie. Eingespielte Versionen werden bei der manuellen Abnahme nicht erneut ausgeführt.
+
+Der Vercel-Testursprung bietet den temporären [N11-Prüfbereich](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1) für die manuelle Abnahme. Er wird für die festgelegte Branch-Preview gebaut, auf genau dieser Origin dargestellt und fehlt im Produktionsbuild. `GET /api/session?devices=1` ist serverseitig auf dieselbe Preview und das Testprojekt begrenzt. Die gültige Sitzung bestimmt den Verein. Außerhalb dieser Konfiguration liefert der Listenaufruf 404. Antworten gehen mit `private, no-store` aus. Die normale Session-API bleibt von dieser Listenfreigabe getrennt. Das Prüfmodul und der Listenaufruf sind nach der Abnahme zu entfernen. [Physischer Prüfplan](PHASE-01-GERAETETESTS.md)
+
+Die folgenden Prüfschritte beschreiben die technische Wiederholungsprüfung der API. Der physische Prüfplan verwendet den neuen Prüfbereich.
 
 ## Geschützte Vercel-Preview und Supabase zusammen prüfen
 

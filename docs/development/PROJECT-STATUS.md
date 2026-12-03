@@ -1,6 +1,11 @@
 # Projektstatus
 
 
+
+## Stand nach dem temporären N11-Prüfbereich
+
+N11 und die Geräteübersicht sind im bestätigten Supabase-Testprojekt migriert und gegen zwei transiente Testvereine technisch geprüft. Für die manuelle Abnahme steht ein eigener Bereich auf der geschützten Branch-Preview bereit. Der Produktionsbuild enthält ihn nicht. Die manuelle N11-Abnahme auf beiden physischen Geräten bleibt offen. [Gerätetestanleitung](../testing/PHASE-01-GERAETETESTS.md)
+
 ## Stand nach N11 am 03.12.2026
 
 Der Projektinhaber hat N11 freigegeben. Dauerhafte Vereins-Gerätefreigaben, technisch kurzlebige Sitzungen, Rotation und Einzelwiderruf sind implementiert und lokal geprüft. Das bestätigte Testprojekt hat die zwei früheren Migrationen registriert. Die gehostete N11-Migration und der autorisierte API-Lebenszyklus auf der geschützten Vercel-Testadresse sind mit GPT Work zu koordinieren. Der Projektinhaber hat am 03.12.2026 die sieben grundlegenden PWA-Prüfpunkte auf beiden physischen Geräten bestätigt: iPhone **7/7**, iPad **7/7**. Geprüft wurde Version **v0.1.0**. Die Prüfungen der dauerhaften Geräteautorisierung N11, des Gerätewiderrufs, der Sitzungserneuerung und der gehosteten API-Integration bleiben offen. Die persönliche Phasenabnahme steht aus. Codex prüft den nicht blockierenden Systemhinweis auf dem iPad. [N11-Prüfbericht](../reports/PHASE-01-REPORT.md)

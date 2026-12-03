@@ -24,40 +24,18 @@ Im geprüften Branch-Stand `2c50f84` startet `src/main.tsx` die Service-Worker-R
 
 Für die Ursachenprüfung beim nächsten reproduzierbaren Kaltstart iPadOS-Version, Test-Origin und Build erfassen. Nach dem Online-Start die Service-Worker-Kontrolle prüfen. Beim anschließenden Start im Flugmodus den Zeitpunkt des Hinweises relativ zur Anzeige der App festhalten und im Safari Web Inspector Navigation, Service-Worker-Update und Sitzungsanfrage zeitlich zuordnen. Die weitere Entwicklung kann während dieser Prüfung fortgesetzt werden.
 
-## Weiterführender Prüfplan
+## N11 mit dem Prüfbereich abnehmen
 
-Vor Beginn je ein echtes iPad und iPhone, die private HTTPS-Vercel-Testadresse, den geprüften Commit, eine synthetische Vereinsfreigabe und ein zweites autorisiertes Testgerät bereithalten. Für den API-Teil bei Bedarf Safari Web Inspector auf einem Mac mit dem Gerät verbinden. Keine realen Schlüssel, Cookies oder Spielerdaten in Screenshots und Logs aufnehmen.
+Je ein physisches iPad und iPhone, ein berechtigtes Vercel-Konto und die synthetischen Testvereinsdaten bereithalten. Auf der privaten Testadresse anmelden. In Safari oder in der installierten Test-PWA **N11-Prüfbereich öffnen** wählen. Der Prüfbereich ist auch über den folgenden Link erreichbar. [Geschützte N11-Prüfung](https://volleyball-performance-test-git-f-32f859-volleyball-performance.vercel.app/?n11=1)
 
-| Schritt | Auf beiden Geräten durchführen | Erwartung |
+| Schritt | Auf dem Gerät ausführen | Erwartung |
 | --- | --- | --- |
-| 1. Erststart in Safari | iPad im Querformat, iPhone im Hochformat. Testadresse aus Safari öffnen. Sichtbarkeit von Produktkopf, Testkennung und Status prüfen. Einmal drehen und zurückdrehen. | Inhalt und Verbindungstext bleiben lesbar. Keine horizontale Scrollleiste und keine abgeschnittenen Inhalte. Ohne Testfreigabe meldet der Zugangskasten ein Gerät ohne gültige Freigabe. |
-| 2. Installieren | Teilen, „Zum Home-Bildschirm“ und je nach iOS-Version „Als Web-App öffnen“. Test-App vom Home-Bildschirm starten. Vollständig laden lassen und einmal schließen und erneut öffnen. | Testname unterscheidet die Installation von einer etwaigen Produktions-App. Der Start funktioniert im eigenständigen Fenster. |
-| 3. Freigeben | Im Kontext der installierten App die Session-API mit dem synthetischen Schlüssel aufrufen. Für Phase 01 steht der API-Aufruf über den Web Inspector zur Verfügung. Geräte-ID notieren. App schließen, erneut öffnen und das Gerät online neu starten. | POST liefert 201. Nach erneutem Start liefert GET 200, die freigegebene Sitzung bleibt erhalten. Die installierte App besitzt zwei getrennte HttpOnly-Cookies. JavaScript kann weder Sitzung noch Gerätenachweis auslesen. |
-| 4a. Erneuerung | Nach 24 Stunden erneut öffnen oder im Web Inspector nur das technische Session-Cookie löschen und den Nachweis belassen. App schließen, erneut öffnen und Fokus wechseln. In Safari dieselbe Prüfung mit zwei Tabs wiederholen. | Automatischer POST zur Erneuerung und anschließend GET 200. Geräte-ID und Verein bleiben gleich. Bei der Löschvariante den Ablauf als simuliert protokollieren. |
-| 4b. Verlust des Nachweises | In einer separaten Testfreigabe beide Auth-Cookies im Web Inspector entfernen. App erneut öffnen und anschließend mit gültigem synthetischem Verwaltungsschlüssel freigeben. | Ohne den Gerätenachweis erfolgt nach Ablauf der technischen Sitzung keine stille Wiederherstellung. Explizite Neuautorisierung ergibt 201 und eine neue Geräte-ID. |
-| 4c. Offline starten | WLAN und Mobilfunk abschalten. App aus dem App-Umschalter entfernen und über den Home-Bildschirm starten. Wenn möglich das Gerät zusätzlich im Flugmodus neu starten. | Die installierte App-Shell ist weiterhin sichtbar und zeigt „Offline“. Gerätestatus wird als derzeit nicht prüfbar angezeigt. Eine neue Gerätefreigabe steht offline nicht zur Verfügung. |
-| 5. Widerrufen und verbinden | Das offline befindliche Gerät über seine Geräte-ID von einem zweiten autorisierten Testkontext desselben Vereins widerrufen. Auf dem Zielgerät online gehen und die App öffnen. | Nach erneutem Kontakt liefern Sitzung und Erneuerung 401. Der Status meldet keine gültige Gerätefreigabe. Sitzung des zweiten Geräts bleibt gültig. |
-| 6. Update | Mit zweiter freigegebener Test-Buildversion denselben Ursprung aktualisieren, anschließend bei Netz neu öffnen. | Die installierte App lädt nach Beendigung der alten Instanzen die neue Shell. Ein erneuter Offline-Start funktioniert. |
-| 7. Bereinigen | Eigene Freigabe online mit DELETE /api/session abmelden. Test-App und bei Bedarf nur die Websitedaten der Test-Origin löschen. | Beide Auth-Cookies sind nach der Abmeldung entfernt. Die Testinstallation und ihre lokale Bereitstellung sind nach dem Löschen entfernt. Andere Origins bleiben unberührt. |
+| 1. Freigabe und Neustart | Testvereins-ID und Verwaltungsschlüssel aus der berechtigten Testbereitstellung eingeben. **Gerät autorisieren** antippen. Auf beiden Geräten für denselben Verein wiederholen. Die eigene Geräte-ID festhalten und die App erneut öffnen. | Freigabe und Sitzung sind aktiv. Jede Installation hat eine eigene ID. Der Schlüssel verschwindet aus dem Eingabefeld. |
+| 2. Stille Erneuerung | **Sitzung erneuern** antippen und die Ablaufanzeige vergleichen. Für den automatischen Ablauf die App nach Ablauf des angezeigten Zeitpunkts online erneut öffnen. | Das Ablaufdatum rückt vor. Geräte-ID und Verein bleiben erhalten. Die manuell ausgelöste Erneuerung und die Erneuerung nach tatsächlichem Ablauf getrennt protokollieren. |
+| 3. Vereinsgrenze | In einem weiteren Browserkontext einen anderen Testverein freigeben. Auf **Status prüfen** tippen und die Listen vergleichen. | Jede Liste enthält ausschließlich Geräte ihres Vereins. |
+| 4. Offline und Widerruf | Ein Gerät in den Flugmodus versetzen, die PWA schließen, offline neu starten und den Prüfbereich öffnen. Am zweiten Gerät die ID des Offline-Geräts in der Liste auswählen, **Widerrufen** und dann **Widerruf bestätigen** antippen. Das Offline-Gerät wieder verbinden. | Offline sind Freigabe und Sitzung nicht prüfbar. Das widerrufene Gerät verschwindet aus der aktualisierten Liste. Nach der Wiederverbindung meldet es keine gültige Freigabe. Das zweite Gerät bleibt autorisiert. |
+| 5. Eigenes Gerät abmelden | Auf dem aktiven Gerät **Eigenes Gerät abmelden** antippen und die App erneut öffnen. Im zweiten Browserkontext für denselben Verein bei Bedarf zuerst erneut autorisieren und dann **Status prüfen** antippen. | Die abgemeldete Installation zeigt keine gültige Freigabe und keine Geräteliste. Andere eigene Vereinsgeräte bleiben aktiv. |
+| 6. Nachweisverlust und Wiederherstellung | In einem separaten Testkontext die Website-Daten der **Test-Origin** über die Safari-Einstellungen löschen. Testadresse erneut öffnen und das Gerät mit gültigem Testschlüssel autorisieren. | Nach Datenlöschung keine stille Wiederherstellung. Explizite Neuautorisierung ergibt eine neue Geräte-ID. |
+| 7. Update und Bereinigung | Mit einer zweiten freigegebenen Test-Buildversion denselben Ursprung aktualisieren. Anschließend den Prüfbereich öffnen. Testsitzungen abmelden und bei Bedarf die Test-App entfernen. | Die neue Shell lässt sich nach Beenden alter Instanzen öffnen. Der Offline-Start funktioniert weiter. |
 
-Für Schritt 3 im Web Inspector auf dem gebundenen Testgerät im Kontext der Test-App ausführen. Das Browser-Prompt nimmt nur den synthetischen Testschlüssel entgegen. Antwort auf Status und Geräte-ID begrenzen.
-
-```js
-await (async () => {
-  const organizationId = prompt('UUID des Testvereins')
-  const accessKey = prompt('Synthetischer Verwaltungsschlüssel')
-  if (!organizationId || !accessKey) return
-  const response = await fetch('/api/session', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ organizationId, accessKey }),
-  })
-  return response.ok
-    ? { status: response.status, deviceId: (await response.json()).deviceId }
-    : { status: response.status }
-})()
-```
-
-Für Schritt 5 im zweiten Testkontext `fetch('/api/session?deviceId=<UUID>', { method: 'DELETE' })` ausführen und nur den Status erfassen.
-
-Pro Schritt Gerät, Modell, OS-Version, Safari/PWA-Modus, Ausrichtung, Commit, Uhrzeit, Testergebnis und beobachtete Abweichung festhalten. Bei sichtbaren Fehlern einen unkritischen Screenshot beilegen. Die Phase enthält technische Shell und Gerätesitzungen. Spielablauf, Offline-Synchronisation von Spielereignissen, Erfasserslots, Berichtslinks und die finale responsiv gestaltete Bedienoberfläche werden in ihren jeweiligen Phasen physisch getestet.
+Pro Schritt Modell, Betriebssystemversion, Safari- oder PWA-Modus, Ausrichtung, Commit, Uhrzeit und Ergebnis erfassen. Schlüssel und Sitzungscookies bleiben außerhalb des Protokolls. Spielablauf, Offline-Synchronisation von Spielereignissen, Erfasserslots, Berichtslinks und die finale Bedienoberfläche werden in späteren Phasen geprüft.

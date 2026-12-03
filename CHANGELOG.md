@@ -23,3 +23,5 @@ Phase 01: Spezifikationsindex, Arbeitsaufträge, Hosted-Supabase-Nachweis und Te
 
 - N11 nach persönlicher Freigabe umgesetzt. Stabile Vereins-Gerätefreigabe bis Widerruf, separate 24-Stunden-Sitzungen und stille Erneuerung über einen gehashten Gerätenachweis.
 - Neue additive Supabase-Migration erhält Altsitzungen und prüft Vereinsgrenze sowie Schlüsselgeneration. SQL-, REST- und Browserabdeckung für Tag 31, parallele Erneuerung, Widerruf und Offline-Wiederverbindung ergänzt.
+
+- Temporären N11-Prüfbereich in der geschützten Branch-Preview ergänzt. Geräte werden über die reguläre Session-API freigegeben und widerrufen. Der Produktionsbuild enthält den Bereich nicht.
