@@ -38,7 +38,7 @@ Der Projektinhaber bestätigt, dass sich der N11-Prüfbereich auf dem iPhone öf
 
 **Schritt 6 bestanden · 03.12.2026.** In der installierten iPhone-PWA bestätigte der Projektinhaber die manuelle Sitzungserneuerung. Die Erfolgsmeldung erschien, der angezeigte Ablaufzeitpunkt rückte vor und Geräte-ID sowie Testverein blieben gleich. Die automatische Erneuerung nach tatsächlichem Ablauf wird separat in Schritt 7 geprüft.
 
-**Schritt 7 · offen.** Auf dem iPad wurde keine neue Ablaufzeit angezeigt. Der Zeitpunkt des Aufrufs relativ zur Ablaufzeit der installierten PWA ist noch ungeklärt. Die Anzeige bleibt bei mehr als fünf Minuten Restlaufzeit regulär unverändert.
+**Schritt 7 bestanden.** Der Projektinhaber bestätigte die automatische Sitzungserneuerung in der installierten iPad-Web-App nach Ablauf der bisherigen Sitzung. Beim Online-Start erschien ohne manuelle Erneuerung oder erneute Schlüsseleingabe eine spätere Ablaufzeit. Geräte-ID und Testverein blieben gleich.
 
 **Schritte 8 und 9 bestanden · 03.12.2026.** Der Projektinhaber bestätigte den Offline-Kaltstart des N11-Prüfbereichs auf dem iPhone mit Status „Derzeit nicht prüfbar“ und die automatische Rückkehr zu „Autorisiert“ mit derselben Geräte-ID nach Wiederverbindung.
 
