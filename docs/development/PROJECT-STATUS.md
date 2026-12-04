@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Phase 02 · Liquid Glass V3.0
+
+Die acht Materialoriginale sind visuell abgeglichen. Der Entwurfs-PR enthält das zentrale Materialsystem mit drei lokal wählbaren Volleyballmotiven, einstellbarer Unschärfe und Abdunklung und zwölf Vergleichsaufnahmen. Die erneute Geräte- und Sichtprüfung steht aus. [V3.0-Entwicklungsbericht](../reports/LIQUID-GLASS-V3.md) · [Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2)
+
 ## Phase 02 · Materialnachbesserung
 
 Auf die persönliche Rückmeldung zur Intensivstufe folgte die Überarbeitung der gemeinsamen Glasoberflächen. Der geschützte Vergleich umfasst Dezent, Ausgewogen und Intensiv in Hell und Dunkel. Die erneute persönliche Sichtprüfung der Materialwirkung auf iPad und iPhone steht aus. [Prüfbericht](../reports/PHASE-02-REPORT.md#nachbesserung-des-glasmaterials) · [Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2)

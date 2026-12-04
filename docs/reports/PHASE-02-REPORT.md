@@ -1,5 +1,7 @@
 # Phase 02 · Entwicklungsbericht für GPT Work
 
+Der aktuelle Stand zur verbindlichen Materialumsetzung, zur Zwölf-Bilder-Matrix und zu den technischen Prüfungen liegt im [Entwicklungsbericht Liquid Glass V3.0](LIQUID-GLASS-V3.md).
+
 ## Nachbesserung des Glasmaterials
 
 Die persönliche Sichtprüfung meldete eine zu geringe Materialwirkung der Intensivstufe. Der Implementierungscommit `648a908` überarbeitet Karten, Dialog und Navigation über gemeinsame Materialregeln. In der geschützten Vorschau stehen alle sechs Kombinationen aus Hell/Dunkel und Dezent/Ausgewogen/Intensiv auf identischem Motiv nebeneinander oder untereinander. Die Vorschau verwendet die gleichen Materialregeln wie die App und speichert keine Darstellungspräferenz. [Materialvergleich](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/material) · [Implementierungscommit](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/commit/648a908e930a66d6e70e422fc16a1d287171ed38)

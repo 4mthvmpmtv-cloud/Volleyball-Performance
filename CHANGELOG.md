@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 02 · Liquid Glass V3.0
+
+- Fotorealistische Volleyballmotive mit einstellbarer Unschärfe und Abdunklung für Dashboard und Analyse. Die lokale Auswahl und die Motive funktionieren offline.
+- Glasstufen, Kantenlicht und Ringdarstellung anhand der acht Originale überarbeitet. Zwölf Aufnahmen der laufenden App und vier Vorher-Belege sind im Entwicklungsbericht verlinkt.
+
 ## Phase 02 · Materialnachbesserung
 
 - Karten, Dialoge und Navigation erhalten eine transparentere Tönung, gerichtete Lichtreflexe und einen stärkeren räumlichen Eindruck. Der aktive Reiter erscheint als Glaslinse.

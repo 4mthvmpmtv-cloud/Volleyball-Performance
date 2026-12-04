@@ -12,6 +12,8 @@ Die [acht Originalbilder](references/liquid-glass-v3/README.md) sind die visuell
 - Transparenz, gerichtete Lichtreflexe an den Kanten, Staffelung und Schatten erzeugen die räumliche Tiefe. Die Navigation wirkt schwebend. Eine Glaslinse hebt das aktive Ziel hervor. Dialoge zeigen die Ebenenstaffelung besonders deutlich.
 - Dezent, Ausgewogen und Intensiv unterscheiden sich sichtbar in Durchsicht, Reflexion und Tiefe. Die beiden ausgewiesenen Intensivbilder dienen als Maßstab für die stärkste Wirkung. Hell, Dunkel und System, Vereinsfarben, Lesbarkeit und zugängliche Bedienung sind Teil der Anforderungen.
 
+Die Fotokarten lassen in Dezent 12 % durch ihre Grundtönung. Ausgewogen lässt 30 % in Hell und 39 % in Dunkel durch. Intensiv lässt 44 % in Hell und 65 % in Dunkel durch. Gerichtetes Licht und Texttönung liegen darüber. Die separat wählbaren Volleyballmotive sind eigenständige WebP-Dateien. Die Darstellungspräferenz für Motiv, Unschärfe und zusätzliche Abdunklung bleibt lokal pro Gerät. [Implementierung und Bildvergleich](../reports/LIQUID-GLASS-V3.md)
+
 
 ## Phase 02 · technische Regeln
 
