@@ -1,6 +1,7 @@
 import { Activity, ArrowLeft, ArrowUpRight, CircleDot, Expand, Trophy, Users } from 'lucide-react'
 import { useEffect, useRef } from 'react'
 import { Action, Bento, Card, DataTable } from './components'
+import { MaterialComparison } from './MaterialComparison'
 import { de } from './strings'
 import type { Area } from './useLocation'
 
@@ -26,11 +27,12 @@ function Trend() {
   </Card>
 }
 
-export default function DesignPreview({ area, focus, settings }: { area: Area; focus: boolean; settings: () => void }) {
+export default function DesignPreview({ area, focus, material, settings }: { area: Area; focus: boolean; material: boolean; settings: () => void }) {
   const focusLink = useRef<HTMLAnchorElement>(null)
   useEffect(() => { if (focus) focusLink.current?.focus() }, [focus])
   if (focus) return <section className="vp-focus"><a className="vp-action" href="#design/matches" ref={focusLink}><ArrowLeft /> Spielbetrieb</a>
     <h1>Live-Fokusansicht</h1><p>Layoutvorschau ohne Spielsteuerung</p></section>
+  if (material) return <MaterialComparison />
   if (area === 'dashboard') return <Bento>
     <Card title={<>Team<wbr />performance</>} className="vp-performance"><div className="vp-ring" style={{background:'conic-gradient(var(--accent) 0 72%, var(--track) 72% 100%)'}}><strong>{sample.performance}<small>%</small></strong></div></Card>
     <Card title="Siegquote" icon={<Trophy />}><strong className="vp-value">{sample.wins}</strong></Card>

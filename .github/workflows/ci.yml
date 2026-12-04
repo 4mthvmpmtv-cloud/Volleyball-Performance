@@ -30,7 +30,8 @@ jobs:
           build=/tmp/volleyball-production-build
           test -z "$(find "$build" \( -iname '*n11*' -o -iname '*DesignPreview*' \))"
           if grep -rFq -e 'N11-Prüfbereich' -e '/api/session?devices=1' \
-            -e 'Testmannschaft' -e 'Beispielkader' -e 'sieben Beispielspiele' "$build"; then
+            -e 'Testmannschaft' -e 'Beispielkader' -e 'sieben Beispielspiele' \
+            -e 'Liquid Glass im Vergleich' -e 'vp-material-comparison' "$build"; then
             exit 1
           fi
       - run: npx playwright install --with-deps chromium

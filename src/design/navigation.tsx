@@ -10,7 +10,7 @@ export function Navigation({ area, preview, settings }: { area: Area; preview: b
       const Icon = icons[key]
       const content = <><Icon aria-hidden="true" /><span>{de.nav[key]}</span></>
       return preview || key === 'dashboard' || key === 'more'
-        ? <a key={key} href={'#' + (preview ? 'design' : 'app') + '/' + key} aria-label={de.nav[key]}
+        ? <a key={key} href={'#' + (preview ? 'design' : 'app') + '/' + key} aria-label={de.nav[key]} className={area === key ? 'vp-lens' : undefined}
             aria-current={area === key ? 'page' : undefined} title={de.nav[key]}>{content}</a>
         : <span key={key} className="vp-unavailable" title={de.nav[key] + ' · In Vorbereitung'} aria-disabled="true" aria-label={de.nav[key] + ' · In Vorbereitung'}>{content}</span>
     })}</div>

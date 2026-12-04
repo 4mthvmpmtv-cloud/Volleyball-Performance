@@ -3,7 +3,7 @@ export const de = {
   nav: { dashboard: 'Dashboard', matches: 'Spielbetrieb', analysis: 'Analyse', team: 'Mannschaft', more: 'Mehr' },
   navLabel: 'Hauptnavigation', appearance: 'Darstellung', theme: 'Farbschema', glass: 'Glasintensität',
   themes: { dark: 'Dunkel', light: 'Hell', system: 'Automatisch' },
-  glasses: { subtle: 'Dezent', standard: 'Standard', strong: 'Intensiv' },
+  glasses: { subtle: 'Dezent', standard: 'Ausgewogen', strong: 'Intensiv' },
   accent: 'Vereinsfarbe auf diesem Gerät', hex: 'Individuelle HEX-Farbe', apply: 'Anwenden',
   invalid: 'Sechs Hexadezimalstellen mit vorangestelltem # eingeben.', reduced: 'Bewegung reduzieren',
   done: 'Fertig', restore: 'Standardwerte', undo: 'Rückgängig', unsaved: 'Speichern auf diesem Gerät derzeit nicht möglich.',

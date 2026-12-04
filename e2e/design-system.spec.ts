@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
 
+const snapshotStyle = fileURLToPath(new URL('./design-snapshot.css', import.meta.url))
+
 async function openAppearance(page: Page) {
   await page.getByRole('link', { name: 'Mehr', exact: true }).click()
   await page.getByRole('main').getByRole('button', { name: 'Darstellung' }).click()
@@ -68,13 +70,13 @@ for (const [theme,glass,width,height] of [
    const card=page.getByRole('heading',{name:'Teamperformance'}).locator('..')
    await expect(card).toBeVisible()
    // Text rendering varies across Linux runners. Check the ring geometry, glass, active colors and spacing.
-   await expect(card).toHaveScreenshot('performance-'+theme+'-'+glass+'.png',{
+   await expect.soft(card).toHaveScreenshot('performance-'+theme+'-'+glass+'.png',{
      animations:'disabled',mask:[card.locator('h2'),card.locator('.vp-ring strong')],
      maxDiffPixelRatio:0.015,
    })
    const navigation = page.getByRole('navigation')
-   await expect(navigation).toHaveScreenshot('navigation-'+theme+'-'+glass+'.png',{
-     animations:'disabled',stylePath:fileURLToPath(new URL('./design-snapshot.css', import.meta.url)),maxDiffPixelRatio:0.015,
+   await expect.soft(navigation).toHaveScreenshot('navigation-'+theme+'-'+glass+'.png',{
+     animations:'disabled',stylePath:snapshotStyle,maxDiffPixelRatio:0.015,
    })
    const image = testInfo.outputPath('dashboard.png')
    await page.screenshot({path:image,fullPage:true})
@@ -82,3 +84,19 @@ for (const [theme,glass,width,height] of [
    expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBe(width)
  })
 }
+
+test('visual material comparison in light and dark', async ({ page }) => {
+  await page.setViewportSize({ width: 1194, height: 834 })
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#design/material')
+  for (const theme of ['light', 'dark']) {
+    const swatches = page.locator(`#vp-material-${theme} + .vp-material-grid`)
+    await expect(swatches.locator('.vp-material-stage')).toHaveCount(3)
+    await expect.soft(swatches).toHaveScreenshot(`material-${theme}.png`, {
+      animations: 'disabled',
+      stylePath: snapshotStyle,
+      threshold: 0.07,
+      maxDiffPixelRatio: 0.015,
+    })
+  }
+})

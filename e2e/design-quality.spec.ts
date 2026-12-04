@@ -105,6 +105,7 @@ test('preserves contrast of text, focus and selection with extreme custom accent
         localStorage.setItem('vp.test.appearance.v1', JSON.stringify({ theme, accent, glass: 'strong' }))
       }, { theme, accent })
       await page.reload()
+      await expect(page.locator('.vp-trend-card')).toBeVisible()
       const current = page.getByRole('link', { name: 'Dashboard', exact: true })
       await expect(current).toHaveAttribute('aria-current', 'page')
       await page.keyboard.press('Tab')
@@ -112,40 +113,62 @@ test('preserves contrast of text, focus and selection with extreme custom accent
 
       const ratios = await current.evaluate((element) => {
         const canvas = document.createElement('canvas').getContext('2d')!
-        function luminance(css: string) {
+        function readColor(css: string) {
           canvas.clearRect(0, 0, 1, 1)
           canvas.fillStyle = css
           canvas.fillRect(0, 0, 1, 1)
-          const [red, green, blue] = Array.from(canvas.getImageData(0, 0, 1, 1).data, (channel) => {
-            const srgb = channel / 255
-            return srgb <= 0.04045 ? srgb / 12.92 : ((srgb + 0.055) / 1.055) ** 2.4
-          })
-          return 0.2126 * red + 0.7152 * green + 0.0722 * blue
+          return Array.from(canvas.getImageData(0, 0, 1, 1).data, (channel) => channel / 255)
         }
-        function contrast(color: string, backgrounds: string[]) {
-          const foreground = luminance(color)
+        function luminance([red, green, blue]: number[]) {
+          const linear = (channel: number) => channel <= 0.04045
+            ? channel / 12.92
+            : ((channel + 0.055) / 1.055) ** 2.4
+          return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue)
+        }
+        function contrast(color: string, backgrounds: number[][]) {
+          const foreground = luminance(readColor(color))
           return Math.min(...backgrounds.map((background) => {
             const back = luminance(background)
             return (Math.max(foreground, back) + 0.05) / (Math.min(foreground, back) + 0.05)
           }))
         }
+        function blend(foreground: number[], background: number[]) {
+          const alpha = foreground[3]
+          return foreground.slice(0, 3).map((value, i) => value * alpha + background[i] * (1 - alpha))
+        }
+        function gradientColors(style: CSSStyleDeclaration) {
+          return (style.backgroundImage.match(/color\(srgb [^)]+\)|rgba?\([^)]+\)/g) ?? []).map(readColor)
+        }
+        function surface(style: CSSStyleDeclaration, behind: number[][]) {
+          const tint = readColor(style.backgroundColor)
+          const base = behind.map((color) => blend(tint, color))
+          return [...base, ...gradientColors(style).flatMap((color) => base.map((back) => blend(color, back)))]
+        }
 
         const style = getComputedStyle(element)
         const tokens = getComputedStyle(document.documentElement)
-        const backdropBounds = ['--bg', '--atmosphere'].map((token) => tokens.getPropertyValue(token).trim())
-        // The translucent rail is a blend of its surface and the backdrop.
-        const railBounds = [...backdropBounds, tokens.getPropertyValue('--surface').trim()]
-        const selectionBounds = style.backgroundImage.match(/color\(srgb [^)]+\)|rgba?\([^)]+\)/g) ?? []
-        const indicator = getComputedStyle(element, '::before').backgroundColor
-        const title = getComputedStyle(document.querySelector('.vp-eyebrow')!).color
+        const scene = ['--bg', '--atmosphere', '--scene-light', '--scene-depth']
+          .map((token) => readColor(tokens.getPropertyValue(token).trim()))
+        const rail = surface(getComputedStyle(element.closest('nav')!), ['#000', '#fff'].map(readColor))
+        const stops = gradientColors(style)
+        const lens = stops.flatMap((color) => rail.map((back) => blend(color, back)))
+        const glint = gradientColors(getComputedStyle(element, '::after'))
+        const focusedLens = [...lens, ...glint.flatMap((color) => lens.map((back) => blend(color, back)))]
+        const mark = getComputedStyle(element, '::before')
+        const eyebrow = getComputedStyle(document.querySelector('.vp-eyebrow')!).color
+        const secondary = document.querySelector('.vp-trend-card p')!
+        const card = surface(getComputedStyle(secondary.closest('.vp-card')!), scene)
+        const inactive = element.parentElement!.querySelector('a:not([aria-current])')!
         return {
-          title: contrast(title, backdropBounds),
-          selectionText: contrast(style.color, selectionBounds),
-          selectionStroke: contrast(indicator, [...selectionBounds, ...railBounds]),
-          focusStroke: contrast(style.outlineColor, railBounds),
-          selectedStrokePainted: style.boxShadow.includes(indicator),
+          title: contrast(eyebrow, scene),
+          cardText: contrast(getComputedStyle(secondary).color, card),
+          navText: contrast(getComputedStyle(inactive).color, rail),
+          selectionText: contrast(style.color, focusedLens),
+          selectionStroke: contrast(mark.backgroundColor, focusedLens),
+          focusStroke: contrast(style.outlineColor, [...rail, ...scene]),
+          selectedStrokePainted: mark.content !== 'none' && parseFloat(mark.width) >= 2 && parseFloat(mark.height) >= 2,
           focusVisible: element.matches(':focus-visible') && style.outlineStyle === 'solid',
-          selectionStops: selectionBounds.length,
+          selectionStops: stops.length,
         }
       })
       const scenario = `${theme} ${accent}: ${JSON.stringify(ratios)}`
@@ -154,6 +177,8 @@ test('preserves contrast of text, focus and selection with extreme custom accent
       expect(ratios.selectedStrokePainted, scenario).toBe(true)
       expect(ratios.focusVisible, scenario).toBe(true)
       expect(ratios.title, scenario).toBeGreaterThanOrEqual(4.5)
+      expect(ratios.cardText, scenario).toBeGreaterThanOrEqual(4.5)
+      expect(ratios.navText, scenario).toBeGreaterThanOrEqual(4.5)
       expect(ratios.selectionText, scenario).toBeGreaterThanOrEqual(4.5)
       expect(ratios.focusStroke, scenario).toBeGreaterThanOrEqual(3)
       expect(ratios.selectionStroke, scenario).toBeGreaterThanOrEqual(3)
@@ -173,4 +198,46 @@ test('suppresses dialog animation with the system or device motion preference', 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await dialog.getByLabel('Bewegung reduzieren').check()
   await expect(dialog).toHaveCSS('animation-name', 'none')
+})
+
+test('compares separate material strengths in both themes without changing saved appearance', async ({ page }) => {
+  await page.setViewportSize(viewports[0])
+  await page.goto('/#design/material')
+  await expect(page.getByRole('heading', { name: 'Liquid Glass im Vergleich' })).toBeVisible()
+  const samples = page.locator('.vp-material-sample')
+  await expect(samples).toHaveCount(6)
+  const appearance = await page.evaluate(() => localStorage.getItem('vp.test.appearance.v1'))
+  const recipes = await samples.evaluateAll((elements) => elements.map((sample) => {
+    const card = sample.querySelector('.vp-card')!
+    const dock = sample.querySelector('.vp-material-dock')!
+    return {
+      theme: sample.getAttribute('data-theme'),
+      intensity: sample.getAttribute('data-glass'),
+      tint: getComputedStyle(card).backgroundColor,
+      reflection: getComputedStyle(card, '::after').opacity,
+      cardFilter: getComputedStyle(card).backdropFilter,
+      dockFilter: getComputedStyle(dock).backdropFilter,
+    }
+  }))
+  for (const theme of ['light', 'dark']) {
+    const group = recipes.filter((recipe) => recipe.theme === theme)
+    expect(group.map((recipe) => recipe.intensity)).toEqual(['subtle', 'standard', 'strong'])
+    expect(new Set(group.map((recipe) => recipe.tint)).size).toBe(3)
+    expect(group.map((recipe) => Number(recipe.reflection))).toEqual([0.28, 0.54, 0.88])
+    expect(group.map((recipe) => recipe.cardFilter)).toEqual(['none', 'none', 'none'])
+    expect(group.map((recipe) => recipe.dockFilter)).toEqual(['blur(5px)', 'blur(14px)', 'blur(24px)'])
+  }
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
+  expect(await page.evaluate(() => localStorage.getItem('vp.test.appearance.v1'))).toBe(appearance)
+
+  const cdp = await page.context().newCDPSession(page)
+  await cdp.send('Emulation.setEmulatedMedia', {
+    features: [{ name: 'prefers-reduced-transparency', value: 'reduce' }],
+  })
+  await expect(samples.first().locator('.vp-material-dock')).toHaveCSS('backdrop-filter', 'none')
+  await page.getByRole('link', { name: 'Dashboard', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Dashboard', level: 1 })).toBeVisible()
+  await expect(samples).toHaveCount(0)
+  await expect(page.getByRole('navigation')).toHaveCSS('border-radius', '999px')
+  await expect(page.getByRole('link', { name: 'Dashboard', exact: true })).toHaveCSS('border-radius', '999px')
 })

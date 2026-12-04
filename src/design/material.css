@@ -1,0 +1,212 @@
+:root,
+.vp-material-sample {
+  --bg: #13181b;
+  --surface: #272c30;
+  --text: #f2f5f4;
+  --muted: #d7e1de;
+  --atmosphere: #2b4139;
+  --scene-light: #385359;
+  --scene-depth: #273846;
+  --glass-body: #232d34;
+  --glass-floating: #162329;
+  --glass-light: #cbeafa;
+  --glass-obscure: #030b13;
+  --glass-shadow: #030a13;
+  --glass-lens-base: #2c3941;
+  --glass-lens-light: #405560;
+  --glass-lens-ink: #e0ebe8;
+  --glass-lift: 12%;
+  --glass-floating-lift: 7%;
+  --glass-transmission: 47%;
+  --glass-floating-transmission: 13%;
+  --glass-reflection: 54%;
+  --glass-blur: 14px;
+  --glass-scene:
+    radial-gradient(ellipse at 68% 7%, var(--scene-light), transparent 49%),
+    radial-gradient(ellipse at 5% 56%, var(--scene-depth), transparent 54%),
+    radial-gradient(ellipse at 90% 50%, var(--atmosphere), transparent 50%),
+    var(--bg);
+}
+
+:is(:root, .vp-material-sample)[data-theme=light] {
+  --bg: #edf1ef;
+  --surface: #fff;
+  --text: #19231f;
+  --muted: #3d4d47;
+  --atmosphere: #c4d9d0;
+  --scene-light: #f8fafc;
+  --scene-depth: #c3d6e0;
+  --glass-body: #f3f8fa;
+  --glass-floating: #fbfdfd;
+  --glass-light: #fff;
+  --glass-obscure: #718b99;
+  --glass-shadow: #344f63;
+  --glass-lens-base: #e9f1f0;
+  --glass-lens-light: #fcffff;
+  --glass-lens-ink: #36534d;
+}
+
+:is(:root, .vp-material-sample)[data-glass=subtle] {
+  --glass-lift: 5%;
+  --glass-floating-lift: 4%;
+  --glass-transmission: 16%;
+  --glass-floating-transmission: 6%;
+  --glass-reflection: 28%;
+  --glass-blur: 5px;
+}
+
+:is(:root, .vp-material-sample)[data-glass=strong] {
+  --glass-lift: 16%;
+  --glass-floating-lift: 10%;
+  --glass-transmission: 75%;
+  --glass-floating-transmission: 26%;
+  --glass-reflection: 88%;
+  --glass-blur: 24px;
+}
+
+.vp-card,
+.vp-rail,
+.vp-dialog {
+  --glass-tint: color-mix(in srgb, var(--glass-body), transparent var(--glass-transmission));
+  --glass-highlight: var(--glass-lift);
+  --glass-edge-opacity: var(--glass-reflection);
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse at 17% 0%, color-mix(in srgb, var(--glass-light) var(--glass-highlight), transparent), transparent 65%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--glass-obscure) 16%, transparent), transparent 58%),
+    var(--glass-tint);
+  background-clip: padding-box;
+  box-shadow:
+    0 1px 3px color-mix(in srgb, var(--glass-shadow) 13%, transparent),
+    0 14px 36px -17px color-mix(in srgb, var(--glass-shadow) 55%, transparent),
+    inset 0 1px color-mix(in srgb, var(--glass-light) 14%, transparent);
+}
+
+.vp-card {
+  position: relative;
+}
+
+.vp-rail,
+.vp-dialog {
+  --glass-tint: var(--glass-floating);
+  --glass-highlight: var(--glass-floating-lift);
+  box-shadow:
+    0 4px 10px -4px color-mix(in srgb, var(--glass-shadow) 24%, transparent),
+    0 20px 46px -13px color-mix(in srgb, var(--glass-shadow) 48%, transparent),
+    inset 0 1px color-mix(in srgb, var(--glass-light) 23%, transparent);
+}
+
+@supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .vp-rail,
+  .vp-dialog {
+    --glass-tint: color-mix(in srgb, var(--glass-floating), transparent var(--glass-floating-transmission));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    backdrop-filter: blur(var(--glass-blur));
+  }
+}
+
+.vp-rail { border-radius: 28px }
+
+:is(.vp-card, .vp-rail):is(:focus-within, :active),
+.vp-dialog:focus-within {
+  --glass-edge-opacity: 100%;
+}
+
+@supports ((mask-composite: exclude) or (-webkit-mask-composite: xor)) {
+  .vp-card::after,
+  .vp-rail::after,
+  .vp-dialog::after {
+    content: "";
+    position: absolute;
+    inset: -1px;
+    padding: 1px;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at 10% 0%, var(--glass-light), transparent 46%),
+      radial-gradient(ellipse at 94% 100%, color-mix(in srgb, var(--glass-light) 72%, transparent), transparent 31%),
+      linear-gradient(126deg, transparent 26%, color-mix(in srgb, var(--glass-obscure) 43%, transparent) 55%, transparent 76%);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    opacity: var(--glass-edge-opacity);
+    transition: opacity var(--short);
+  }
+}
+
+.vp-destinations > .vp-lens,
+.vp-material-icons > .vp-lens {
+  --lens-tint: color-mix(in srgb, var(--club) 12%, var(--glass-lens-base));
+  isolation: isolate;
+  color: var(--text);
+  border-radius: 999px;
+  background: linear-gradient(152deg,
+    color-mix(in srgb, var(--glass-lens-light) 86%, transparent),
+    color-mix(in srgb, var(--lens-tint) 90%, transparent) 78%);
+  box-shadow:
+    inset 0 1px 1px color-mix(in srgb, var(--glass-light) 72%, transparent),
+    inset 0 -2px 3px color-mix(in srgb, var(--glass-obscure) 29%, transparent),
+    0 5px 12px -6px color-mix(in srgb, var(--glass-shadow) 65%, transparent);
+}
+
+.vp-lens::after {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(124deg, transparent 16%, color-mix(in srgb, var(--glass-light) 11%, transparent) 45%, transparent 66%);
+  opacity: 0;
+  transition: opacity var(--short);
+}
+
+.vp-lens:is(:focus-visible, :active)::after {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .vp-card:hover, .vp-rail:hover, .vp-dialog:hover { --glass-edge-opacity: 100% }
+  .vp-lens:hover::after { opacity: 1 }
+}
+
+.vp-lens::before {
+  content: "";
+  position: absolute;
+  left: 3px;
+  top: 38%;
+  height: 24%;
+  width: 2px;
+  border-radius: 4px;
+  background: var(--glass-lens-ink);
+  pointer-events: none;
+}
+
+@media (max-width: 700px) {
+  .vp-rail { border-radius: 999px }
+  .vp-lens::before {
+    left: calc(50% - 5px);
+    top: auto;
+    bottom: 3px;
+    width: 10px;
+    height: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.vp-card, .vp-rail, .vp-dialog, .vp-lens)::after { transition: none }
+}
+
+:root[data-reduce-motion=true] :is(.vp-card, .vp-rail, .vp-dialog, .vp-lens)::after {
+  transition: none;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .vp-card { --glass-tint: var(--glass-body) }
+  .vp-rail, .vp-dialog {
+    --glass-tint: var(--glass-floating);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}

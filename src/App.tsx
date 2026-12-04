@@ -12,7 +12,7 @@ import { cancelSessionCheck, readSessionStatus } from './core/session/sessionSta
 const Preview = __APP_ENV__ === 'test' ? lazy(() => import('./design/DesignPreview')) : null
 
 function App() {
-  const { area, preview, focus } = useLocation()
+  const { area, preview, focus, material } = useLocation()
   const { appearance, change, saved } = useAppearance()
   const [settings, setSettings] = useState(false)
   const [isOnline, setIsOnline] = useState(navigator.onLine)
@@ -66,11 +66,11 @@ function App() {
     <main className="vp-main">
       {!focus && <header className="vp-header">
         <div><p className="vp-eyebrow">{preview ? de.preview + ' · Beispieldaten' : (__APP_ENV__ === 'production' ? de.production : de.development)}</p>
-        <h1>{area === 'dashboard' && !preview ? de.dashboard : de.nav[area]}</h1></div>
+        <h1>{__APP_ENV__ === 'test' && material ? 'Liquid Glass im Vergleich' : area === 'dashboard' && !preview ? de.dashboard : de.nav[area]}</h1></div>
         <Status icon={isOnline ? <Activity /> : <CloudOff />}>{isOnline ? de.online : de.offline}</Status>
       </header>}
       {preview && Preview
-        ? <Suspense fallback={<p role="status">Lädt …</p>}><Preview area={area} focus={focus} settings={()=>setSettings(true)} /></Suspense>
+        ? <Suspense fallback={<p role="status">Lädt …</p>}><Preview area={area} focus={focus} material={material} settings={()=>setSettings(true)} /></Suspense>
         : area === 'more'
           ? <Bento><Card title={de.settings} className="vp-wide" icon={<SlidersHorizontal />}><Action onClick={()=>setSettings(true)}>{de.appearance}</Action></Card></Bento>
           : <><h2 className="vp-section-title">{de.status}</h2><Bento>
