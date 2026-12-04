@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Persönliche Freigabe · 04.12.2026
+
+Der Projektinhaber hat Phase 02 – Designsystem nach Vorlage der unabhängigen Qualitätskontrolle persönlich abgenommen. Geprüfter Implementierungsstand: `49f9534`. Für die sechs manuellen Prüfschritte wurden keine gerätebezogenen Einzelresultate gemeldet. PR #2 ist offen. Phase 03 benötigt eine eigene Freigabe.
+
 ## Phase 02 · Bereit zur persönlichen Sichtprüfung
 
 Die unabhängige Qualitätskontrolle des Implementierungsstands `49f9534` ist abgeschlossen. Push- und PR-CI bestanden; Vercel bestätigte denselben Stand. Die persönliche iPad-/iPhone-Abnahme und Mergefreigabe stehen aus. [Prüfbericht und Geräteanleitung](../reports/PHASE-02-REPORT.md)
