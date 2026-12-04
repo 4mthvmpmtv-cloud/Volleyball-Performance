@@ -1,5 +1,7 @@
 import { ChartNoAxesCombined, LayoutDashboard, Trophy } from 'lucide-react'
 import { Card } from './components'
+import { SceneBackdrop } from './SceneBackdrop'
+import { defaults } from './preferences'
 import { de } from './strings'
 import './material-preview.css'
 
@@ -15,7 +17,8 @@ export function MaterialComparison() {
           {intensities.map(glass => (
             <article key={glass} className="vp-material-sample" data-theme={theme} data-glass={glass}>
               <h3>{de.glasses[glass]}</h3>
-              <div className="vp-material-stage">
+              <div className="vp-material-stage vp-has-scene">
+                <SceneBackdrop scene={defaults.scene} blur={defaults.backgroundBlur} dim={defaults.backgroundDim} />
                 <Card title="Teamperformance">
                   <strong className="vp-material-value">72 <small>%</small></strong>
                 </Card>

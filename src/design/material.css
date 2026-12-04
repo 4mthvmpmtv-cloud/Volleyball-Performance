@@ -15,6 +15,16 @@
   --glass-lens-base: #2c3941;
   --glass-lens-light: #405560;
   --glass-lens-ink: #e0ebe8;
+  --photo-veil: #09172270;
+  --photo-milk: #0a1620;
+  --photo-print: #07121b;
+  --photo-head: #091822;
+  --photo-clear-balanced: 39%;
+  --photo-clear-intense: 65%;
+  --photo-clear: var(--photo-clear-balanced);
+  --photo-floating-clear: 22%;
+  --photo-streak: 8%;
+  --photo-muted: var(--muted);
   --glass-lift: 12%;
   --glass-floating-lift: 7%;
   --glass-transmission: 47%;
@@ -44,9 +54,19 @@
   --glass-lens-base: #e9f1f0;
   --glass-lens-light: #fcffff;
   --glass-lens-ink: #36534d;
+  --photo-veil: #deeaf52e;
+  --photo-milk: #f3fbff;
+  --photo-print: #f5fcff;
+  --photo-head: #0e2736;
+  --photo-clear-balanced: 30%;
+  --photo-clear-intense: 44%;
+  --photo-muted: #233739;
 }
 
 :is(:root, .vp-material-sample)[data-glass=subtle] {
+  --photo-clear: 12%;
+  --photo-floating-clear: 10%;
+  --photo-streak: 2%;
   --glass-lift: 5%;
   --glass-floating-lift: 4%;
   --glass-transmission: 16%;
@@ -56,12 +76,60 @@
 }
 
 :is(:root, .vp-material-sample)[data-glass=strong] {
+  --photo-clear: var(--photo-clear-intense);
+  --photo-floating-clear: 37%;
+  --photo-streak: 15%;
   --glass-lift: 16%;
   --glass-floating-lift: 10%;
   --glass-transmission: 75%;
   --glass-floating-transmission: 26%;
   --glass-reflection: 88%;
   --glass-blur: 24px;
+}
+
+.vp-has-scene { isolation: isolate }
+
+.vp-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--glass-scene);
+}
+
+.vp-backdrop > img {
+  position: absolute;
+  inset: -18px;
+  width: calc(100% + 36px);
+  height: calc(100% + 36px);
+  max-width: none;
+  object-fit: cover;
+  object-position: 58% center;
+  filter: blur(var(--photo-blur));
+}
+
+.vp-backdrop[data-scene=attack] > img { object-position: 48% center }
+.vp-backdrop[data-scene=hall] > img { object-position: center }
+
+.vp-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--photo-head) 88%, transparent), transparent 34%,
+      transparent 74%, color-mix(in srgb, var(--photo-head) 61%, transparent)),
+    linear-gradient(rgb(6 15 24 / var(--photo-dim)) 0 100%),
+    var(--photo-veil);
+}
+
+.vp-app.vp-has-scene .vp-header h1 { color: #f5fbff }
+.vp-app.vp-has-scene .vp-eyebrow { color: color-mix(in srgb, var(--club) 10%, #f5fbff) }
+.vp-app.vp-has-scene .vp-footer > span {
+  color: #f5fbff;
+  background: #12222ad9;
+  border-radius: 6px;
+  padding-inline: 5px;
 }
 
 .vp-card,
@@ -86,6 +154,35 @@
   position: relative;
 }
 
+.vp-has-scene .vp-card {
+  --muted: var(--photo-muted);
+  --glass-tint: color-mix(in srgb, var(--photo-milk), transparent var(--photo-clear));
+  background-image:
+    linear-gradient(180deg, color-mix(in srgb, var(--photo-print) 35%, transparent), transparent 80%),
+    radial-gradient(ellipse at 9% -8%, color-mix(in srgb, var(--glass-light) var(--glass-highlight), transparent), transparent 75%),
+    linear-gradient(127deg, transparent 22%, color-mix(in srgb, var(--glass-light) var(--photo-streak), transparent) 48%, transparent 62%),
+    radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--glass-obscure) 22%, transparent), transparent 58%);
+}
+
+@supports (mask-image: radial-gradient(transparent, black)) {
+  .vp-has-scene .vp-ring {
+    position: relative;
+    isolation: isolate;
+    background: none;
+  }
+  .vp-has-scene .vp-ring::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background: conic-gradient(var(--accent), color-mix(in srgb, var(--accent) 72%, #72dbfc) var(--ring-progress),
+      var(--track) var(--ring-progress) 100%);
+    mask-image: radial-gradient(farthest-side, transparent calc(100% - 7px), #000 calc(100% - 6px));
+  }
+  .vp-has-scene .vp-ring strong { background: transparent }
+}
+
 .vp-rail,
 .vp-dialog {
   --glass-tint: var(--glass-floating);
@@ -102,6 +199,9 @@
     --glass-tint: color-mix(in srgb, var(--glass-floating), transparent var(--glass-floating-transmission));
     -webkit-backdrop-filter: blur(var(--glass-blur));
     backdrop-filter: blur(var(--glass-blur));
+  }
+  .vp-has-scene .vp-rail {
+    --glass-tint: color-mix(in srgb, var(--glass-floating), transparent var(--photo-floating-clear));
   }
 }
 
@@ -123,8 +223,8 @@
     border-radius: inherit;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 10% 0%, var(--glass-light), transparent 46%),
-      radial-gradient(ellipse at 94% 100%, color-mix(in srgb, var(--glass-light) 72%, transparent), transparent 31%),
+      radial-gradient(ellipse at 13% -4%, var(--glass-light), transparent 48%),
+      radial-gradient(ellipse at 96% 103%, color-mix(in srgb, var(--glass-light) 90%, transparent), transparent 34%),
       linear-gradient(126deg, transparent 26%, color-mix(in srgb, var(--glass-obscure) 43%, transparent) 55%, transparent 76%);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -185,6 +285,7 @@
 
 @media (max-width: 700px) {
   .vp-rail { border-radius: 999px }
+  .vp-backdrop[data-scene=floor] > img { object-position: 57% center }
   .vp-lens::before {
     left: calc(50% - 5px);
     top: auto;
@@ -203,8 +304,11 @@
 }
 
 @media (prefers-reduced-transparency: reduce) {
-  .vp-card { --glass-tint: var(--glass-body) }
-  .vp-rail, .vp-dialog {
+  .vp-card, .vp-has-scene .vp-card { --glass-tint: var(--glass-body) }
+  .vp-backdrop { visibility: hidden }
+  .vp-app.vp-has-scene .vp-header h1 { color: var(--text) }
+  .vp-app.vp-has-scene .vp-eyebrow { color: var(--accent-ink) }
+  .vp-rail, .vp-has-scene .vp-rail, .vp-dialog {
     --glass-tint: var(--glass-floating);
     -webkit-backdrop-filter: none;
     backdrop-filter: none;

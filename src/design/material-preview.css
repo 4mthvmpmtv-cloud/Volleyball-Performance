@@ -32,16 +32,18 @@
 }
 
 .vp-material-stage {
+  position: relative;
+  overflow: hidden;
   display: grid;
   gap: 12px;
   justify-items: center;
   align-content: end;
   min-height: 192px;
   padding: 16px;
-  background:
-    linear-gradient(124deg, transparent 26%, color-mix(in srgb, var(--scene-light) 82%, transparent) 27% 48%, transparent 49%),
-    var(--glass-scene);
+  background: var(--glass-scene);
 }
+
+.vp-material-stage .vp-backdrop { position: absolute }
 
 .vp-material-stage .vp-card {
   width: min(100%, 218px);

@@ -82,7 +82,7 @@ for (const viewport of viewports.slice(0, 2)) {
       const dialog = page.getByRole('dialog')
       await expect(dialog).toBeVisible()
       const targets = await dialog
-        .locator('button, .vp-choice label, .vp-form-row input, .vp-check')
+        .locator('button, .vp-choice label, .vp-form-row input, .vp-check, .vp-backdrop-options select, .vp-backdrop-options input')
         .evaluateAll((elements) => elements.map((element) => {
           const { width, height } = element.getBoundingClientRect()
           return { width, height }
@@ -102,7 +102,7 @@ test('preserves contrast of text, focus and selection with extreme custom accent
     for (const accent of ['#000000', '#FFFFFF', '#41965F', '#FFFF00']) {
       await page.goto('/#design/dashboard')
       await page.evaluate(({ theme, accent }) => {
-        localStorage.setItem('vp.test.appearance.v1', JSON.stringify({ theme, accent, glass: 'strong' }))
+        localStorage.setItem('vp.test.appearance.v1', JSON.stringify({ theme, accent, glass: 'strong', scene: 'neutral' }))
       }, { theme, accent })
       await page.reload()
       await expect(page.locator('.vp-trend-card')).toBeVisible()
@@ -240,4 +240,39 @@ test('compares separate material strengths in both themes without changing saved
   await expect(samples).toHaveCount(0)
   await expect(page.getByRole('navigation')).toHaveCSS('border-radius', '999px')
   await expect(page.getByRole('link', { name: 'Dashboard', exact: true })).toHaveCSS('border-radius', '999px')
+})
+
+test('keeps backdrop controls local, applies photo filtering and leaves live surfaces neutral', async ({ page, context }) => {
+  await page.setViewportSize(viewports[1])
+  await page.goto('/#design/dashboard')
+  const photo = page.locator('.vp-app > .vp-backdrop')
+  await expect(photo).toHaveAttribute('data-scene', 'floor')
+  await page.getByRole('link', { name: 'Mehr', exact: true }).click()
+  await page.getByRole('main').getByRole('button', { name: 'Darstellung' }).click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByLabel('Motiv').selectOption('attack')
+  await dialog.getByRole('slider', { name: 'Hintergrundunschärfe' }).fill('9')
+  await dialog.getByRole('slider', { name: 'Abdunklung' }).fill('24')
+  await expect(dialog.getByRole('slider', { name: 'Abdunklung' })).toHaveAttribute('aria-valuetext', '24 Prozent')
+  await dialog.getByRole('button', { name: 'Fertig' }).click()
+
+  await page.getByRole('link', { name: 'Analyse', exact: true }).click()
+  await expect(photo).toHaveAttribute('data-scene', 'attack')
+  await expect(photo.locator('img')).toHaveCSS('filter', 'blur(9px)')
+  const veil = await photo.evaluate(element => getComputedStyle(element, '::after').backgroundImage)
+  expect(veil).toContain('rgba(6, 15, 24, 0.24)')
+
+  await page.getByRole('link', { name: 'Spielbetrieb', exact: true }).click()
+  await page.getByRole('link', { name: 'Fokusansicht öffnen' }).click()
+  await expect(page.getByRole('heading', { name: 'Live-Fokusansicht' })).toBeVisible()
+  await expect(photo).toHaveCount(0)
+
+  await page.goto('/#design/dashboard')
+  await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true)
+  await context.setOffline(true)
+  await page.reload()
+  await expect(photo).toHaveAttribute('data-scene', 'attack')
+  await expect(photo.locator('img')).toHaveCSS('filter', 'blur(9px)')
+  expect(await photo.locator('img').evaluate(image => (image as HTMLImageElement).decode().then(() => true))).toBe(true)
 })

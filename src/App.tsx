@@ -3,6 +3,7 @@ import { Action, Bento, Card, Status } from './design/components'
 import { AppearanceDialog } from './design/AppearanceDialog'
 import { useLocation } from './design/useLocation'
 import { Navigation } from './design/navigation'
+import { SceneBackdrop } from './design/SceneBackdrop'
 import { useAppearance } from './design/useAppearance'
 import { de } from './design/strings'
 import { Activity, ArrowUpRight, CloudOff, Database, Layers, ShieldCheck, SlidersHorizontal } from 'lucide-react'
@@ -14,6 +15,7 @@ const Preview = __APP_ENV__ === 'test' ? lazy(() => import('./design/DesignPrevi
 function App() {
   const { area, preview, focus, material } = useLocation()
   const { appearance, change, saved } = useAppearance()
+  const showBackdrop = !focus && !material && (area === 'dashboard' || area === 'analysis') && appearance.scene !== 'neutral'
   const [settings, setSettings] = useState(false)
   const [isOnline, setIsOnline] = useState(navigator.onLine)
 
@@ -61,7 +63,8 @@ function App() {
     }
   }, [])
 
-  return <div className={'vp-app' + (focus ? ' vp-is-focus' : '')}>
+  return <div className={'vp-app' + (focus ? ' vp-is-focus' : '') + (showBackdrop ? ' vp-has-scene' : '')}>
+    {showBackdrop && <SceneBackdrop scene={appearance.scene} blur={appearance.backgroundBlur} dim={appearance.backgroundDim} />}
     {!focus && <Navigation area={area} preview={preview} settings={() => setSettings(true)} />}
     <main className="vp-main">
       {!focus && <header className="vp-header">

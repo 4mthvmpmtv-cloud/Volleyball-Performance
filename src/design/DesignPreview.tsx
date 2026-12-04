@@ -1,5 +1,5 @@
 import { Activity, ArrowLeft, ArrowUpRight, CircleDot, Expand, Trophy, Users } from 'lucide-react'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, type CSSProperties } from 'react'
 import { Action, Bento, Card, DataTable } from './components'
 import { MaterialComparison } from './MaterialComparison'
 import { de } from './strings'
@@ -34,7 +34,7 @@ export default function DesignPreview({ area, focus, material, settings }: { are
     <h1>Live-Fokusansicht</h1><p>Layoutvorschau ohne Spielsteuerung</p></section>
   if (material) return <MaterialComparison />
   if (area === 'dashboard') return <Bento>
-    <Card title={<>Team<wbr />performance</>} className="vp-performance"><div className="vp-ring" style={{background:'conic-gradient(var(--accent) 0 72%, var(--track) 72% 100%)'}}><strong>{sample.performance}<small>%</small></strong></div></Card>
+    <Card title={<>Team<wbr />performance</>} className="vp-performance"><div className="vp-ring" style={{'--ring-progress': sample.performance + '%'} as CSSProperties}><strong>{sample.performance}<small>%</small></strong></div></Card>
     <Card title="Siegquote" icon={<Trophy />}><strong className="vp-value">{sample.wins}</strong></Card>
     <Card title="Spiele" icon={<CircleDot />}><strong className="vp-value">{sample.matches}</strong></Card>
     <Card title="Ballkontakte" icon={<Activity />}><strong className="vp-value">{sample.contacts}</strong></Card>

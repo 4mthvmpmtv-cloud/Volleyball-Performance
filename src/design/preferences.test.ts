@@ -10,12 +10,20 @@ describe('device appearance', () => {
   })
   it('validates each field independently', () => {
     expect(decodeAppearance('{"theme":"light","glass":"strong","accent":"#ababab","reduceMotion":true}'))
-      .toEqual({theme:'light',glass:'strong',accent:'#ABABAB',reduceMotion:true})
+      .toEqual({...defaults,theme:'light',glass:'strong',accent:'#ABABAB',reduceMotion:true})
     expect(decodeAppearance('{"theme":"system","accent":"var(--x)"}')).toEqual({...defaults,theme:'system'})
     expect(isColor('#fff')).toBe(false)
   })
   it('restores the preference for the current environment', () => {
     localStorage.setItem(storageKey, JSON.stringify({...defaults,theme:'light'}))
     expect(readAppearance().theme).toBe('light')
+  })
+  it('restores supported scenes and bounds legacy or invalid backdrop settings', () => {
+    expect(decodeAppearance('{"scene":"attack","backgroundBlur":4.6,"backgroundDim":90}'))
+      .toEqual({...defaults,scene:'attack',backgroundBlur:5,backgroundDim:60})
+    expect(decodeAppearance('{"scene":"unknown","backgroundBlur":-4,"backgroundDim":"80"}'))
+      .toEqual({...defaults,backgroundBlur:0})
+    expect(decodeAppearance('{"scene":"neutral","backgroundBlur":1e309,"backgroundDim":0}'))
+      .toEqual({...defaults,scene:'neutral',backgroundDim:0})
   })
 })

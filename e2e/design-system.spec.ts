@@ -64,7 +64,7 @@ for (const [theme,glass,width,height] of [
    await page.setViewportSize({width,height})
    await page.emulateMedia({reducedMotion:'reduce'})
    await page.addInitScript(({theme,glass})=>{
-     localStorage.setItem('vp.test.appearance.v1',JSON.stringify({theme,glass}))
+     localStorage.setItem('vp.test.appearance.v1',JSON.stringify({theme,glass,scene:'neutral'}))
    },{theme,glass})
    await page.goto('/#design/dashboard')
    const card=page.getByRole('heading',{name:'Teamperformance'}).locator('..')
@@ -89,6 +89,9 @@ test('visual material comparison in light and dark', async ({ page }) => {
   await page.setViewportSize({ width: 1194, height: 834 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#design/material')
+  await expect(page.locator('.vp-material-stage img')).toHaveCount(6)
+  await page.locator('.vp-material-stage img').evaluateAll(images =>
+    Promise.all(images.map(image => (image as HTMLImageElement).decode())))
   for (const theme of ['light', 'dark']) {
     const swatches = page.locator(`#vp-material-${theme} + .vp-material-grid`)
     await expect(swatches.locator('.vp-material-stage')).toHaveCount(3)
