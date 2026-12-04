@@ -1,5 +1,40 @@
 # Phase 02 · Entwicklungsbericht für GPT Work
 
+## Nachbesserung des Glasmaterials
+
+Die persönliche Sichtprüfung meldete eine zu geringe Materialwirkung der Intensivstufe. Der Implementierungscommit `648a908` überarbeitet Karten, Dialog und Navigation über gemeinsame Materialregeln. In der geschützten Vorschau stehen alle sechs Kombinationen aus Hell/Dunkel und Dezent/Ausgewogen/Intensiv auf identischem Motiv nebeneinander oder untereinander. Die Vorschau verwendet die gleichen Materialregeln wie die App und speichert keine Darstellungspräferenz. [Materialvergleich](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/material) · [Implementierungscommit](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/commit/648a908e930a66d6e70e422fc16a1d287171ed38)
+
+### Material, Barrierefreiheit und Browsergrenzen
+
+- Gerichtetes Flächenlicht, halbtransparente Tönung, weiche Innenreflexe und partielle Lichtkanten statt eines umlaufenden Rahmens. Die Bottom-Navigation setzt sich mit einem Schatten vom Hintergrund ab. Die aktive Kapsel kombiniert eine getönte Linse mit einer klaren Auswahlmarkierung.
+- Die Brechung an der Kante wird optisch durch gegeneinander versetzte CSS-Licht- und Schattenverläufe angenähert. Es gibt keine native optische Verzerrung des Hintergrunds. Die beiden schwebenden Komponenten nutzen `backdrop-filter` und die WebKit-Variante. Karten nutzen Transparenz ohne eigenen Hintergrundfilter. Ohne Maskenkomposition bleiben Schattierung und Innenlicht sichtbar. Ohne Hintergrundfilter tragen Navigation und Dialog eine deckende Tönung. Betriebssystempräferenzen für reduzierte Transparenz wirken, wenn die Browser-Engine sie als Media Query meldet.
+- In der höchsten Glasstufe lagen die ungünstigsten berechneten Kontrastwerte über den Schwellen. Sekundärer Kartentext erreichte 4,74:1, Navigationstext 5,04:1, Text der aktiven Linse 5,31:1, Auswahlmarkierung 4,78:1 und Tastaturfokus 5,04:1. Die Berechnung verwendet die CSS-Farben einschließlich geschichteter Tönung und Reflexe. Schwarz, Weiß, Sport Green und Gelb sind in Hell und Dunkel geprüft; die Ergebnisse beziehen sich auf die getesteten Komponenten.
+
+### Regression und Darstellungsleistung
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `VITE_APP_ENV=test npm run check` | ESLint, TypeScript, Vite/PWA und 19 Unit-Tests bestanden. Vier dienstgebundene REST-Tests gehören in den CI-Datenbankjob. |
+| Playwright Chromium 159 | 22 Prüfungen bestanden. Enthalten sind Layout auf vier CSS-Viewports, 44-px-Touchziele, Kontrast, Reduktion von Bewegung und Transparenz, Fokus, PWA-Kaltstart und Präferenzen. Zwei PostgREST-Browsertests laufen separat im CI-Datenbankjob. |
+| Visueller Vergleich | Zwei neue sichtgeprüfte Snapshots für die sechs Materialvarianten. Die sechs bestehenden Komponentenvergleiche bestanden. |
+| Playwright WebKit 27.2 auf Linux | Bei 390×844 und 1194×834 bestanden sechs Materialmuster, Maskenkomposition, 5/14/24-px-Blur, Touch, Darstellungsdialog, reduzierte Bewegung, CSP aus der Vercel-Konfiguration, Offline-Neuladen und Präferenzen. Diese Engine-Prüfung bildet Safari auf Apple-Geräten und die installierte Apple-PWA nur teilweise ab. |
+| Produktionsbuild und Audit | Bestanden. Vergleichsvorschau und Beispieldaten fehlen im Produktionsbundle. Abhängigkeitsaudit mit 0 gemeldeten Schwachstellen. |
+
+Der Chromium-Leistungsvergleich misst je zehn Navigationen und Dialogöffnungen in Dunkel/Intensiv mit identischen Abläufen. Die Dauer läuft vom Klick über das sichtbare Ziel bis zwei Animationsframes danach. Der Ausgangsstand ist `abbfef9`. Zeitwerte sind Millisekunden. [CI des aktuellen PR-HEAD](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2/checks)
+
+| CSS-Viewport | Median Navigation | Median Öffnen | Paint-Anzahl / summierte Dauer |
+| --- | --- | --- | --- |
+| 1194×834 | 62,3 → 74,3 | 38,1 → 47,5 | 107 / 20,7 → 119 / 28,5 |
+| 390×844 | 62,8 → 66,9 | 31,3 → 38,9 | 105 / 20,7 → 135 / 26,7 |
+
+Im Lauf der Nachbesserung lagen die Einzelwerte unter 100 ms. Beide Läufe meldeten keine Long Tasks ab 50 ms. Das neue Material erzeugte mehr Paint-Ereignisse. Die Messung erfasst weder Energiebedarf noch Safari-GPU-Komposition. Die Leistung auf physischen Geräten bleibt ein Abnahmepunkt.
+
+### Erneute Sichtprüfung auf iPad und iPhone
+
+1. In Safari auf dem iPad quer und dem iPhone hochkant im geschützten Vergleich anmelden. Jeweils dieselbe Karte und Navigationslinse in allen drei Stufen vergleichen. Transparenz, Lichtkanten und Innenlicht in Hell und Dunkel beurteilen. [Materialvergleich](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/material)
+2. Zum Dashboard wechseln. Unter „Mehr“ → „Darstellung“ Intensiv wählen. Helle und dunkle Systemdarstellung prüfen. Auf dem iPhone scrollen und beobachten, wie der Hintergrund durch die schwebende Navigation wirkt. Mehrmals Ziel wechseln und die aktive Linse, Textlesbarkeit, Reaktion, Ruckler sowie den Abstand zum Home-Indikator beachten. Auf dem iPad die seitliche Navigation und den Dialog prüfen. [Dashboard-Vorschau](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/dashboard)
+3. Die geschützte App als Home-Bildschirm-PWA öffnen und die Stufe in derselben PWA einstellen. Online starten und danach im Flugmodus neu öffnen. Darstellung und gespeicherte Stufe prüfen. Falls verfügbar, „Bewegung reduzieren“ und „Transparenz reduzieren“ in den Systemeinstellungen testen. Modell, OS, Safari oder PWA, Commit aus dem PR und beobachtete Abweichungen für die persönliche Sichtprüfung erfassen.
+
 ## Persönliche Freigabe · 04.12.2026
 
 Der Projektinhaber hat Phase 02 – Designsystem nach Vorlage der unabhängigen Qualitätskontrolle persönlich abgenommen. Geprüfter Implementierungsstand: `49f9534`. Für die sechs manuellen Prüfschritte wurden keine gerätebezogenen Einzelresultate gemeldet. PR #2 ist offen. Phase 03 benötigt eine eigene Freigabe.

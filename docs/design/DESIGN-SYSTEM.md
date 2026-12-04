@@ -6,7 +6,17 @@ Phase 01 prüft die technische PWA-Oberfläche, die Erreichbarkeit und das Verha
 
 ## Phase 02 · technische Regeln
 
-Der dekorative Akzent verwendet den Vereinsfarbwert als Ausgangspunkt. Für kleine Akzenttexte und die Auswahlkontur kombiniert `--accent-ink` 24 % Vereinsakzent mit der Textfarbe des aktiven Themes. Der Fokus verwendet die Textfarbe. Die Markierungen sind für Hell/Dunkel, Intensivglas sowie Schwarz, Weiß, Sport Green und Gelb geprüft. Die Touchflächen der fünf Hauptziele und der geprüften Darstellungsoptionen messen auf iPhone-Vergleichsbreiten mindestens 44×44 CSS-px.
+Die zentrale Materialdefinition in `src/design/material.css` verwendet halbtransparente Tönung, gerichtetes Licht in der Fläche, partiell maskierte Kantenreflexe und gestaffelte Schatten. Die gläserne Auswahlkapsel trägt eine kontrastierende Markierung. Fokus, Antippen und Mauszeiger heben an geeigneten Elementen die Reflexion hervor. Die Touchflächen der fünf Hauptziele und der geprüften Darstellungsoptionen messen auf iPhone-Vergleichsbreiten mindestens 44×44 CSS-px.
+
+| Glasstufe | Lichtdurchlass der Karten-Tönung | Hintergrundunschärfe von Navigation und Dialog |
+| --- | --- | --- |
+| Dezent | 16 % | 5 px |
+| Ausgewogen | 47 % | 14 px |
+| Intensiv | 75 % | 24 px |
+
+Der Lichtdurchlass in der Tabelle beschreibt die Tönung vor den darüberliegenden Reflexen. „Ausgewogen“ behält den vorhandenen Speicherwert `standard`. Die optische Brechung wird durch versetzte Licht- und Schattenkanten angenähert. CSS maskiert die Kante, sofern die Browser-Engine Maskenkomposition unterstützt. Navigation und Dialog verwenden bei fehlendem Filter eine geschlossene Tönung. Bei gemeldeter reduzierter Transparenz bleiben die Karten ebenfalls deckend. Reduzierte Bewegung schaltet die Reflexübergänge ab.
+
+Der dekorative Akzent verwendet den Vereinsfarbwert als Ausgangspunkt. Für kleine Akzenttexte kombiniert `--accent-ink` 18 % Vereinsakzent mit der Textfarbe des aktiven Themes. Die Auswahlmarkierung hat einen eigenen kontrastfesten Farbwert. Der Fokus verwendet die Textfarbe. Kontraste sind für Hell/Dunkel, Intensivglas sowie Schwarz, Weiß, Sport Green und Gelb geprüft. [Materialbeschreibung von Apple](https://developer.apple.com/design/human-interface-guidelines/materials)
 
 Im Dashboard belegt die Trendkarte bei 1194×834 drei von vier Spalten, bei 1024×768 eine von zwei Spalten. Auf schmalen Viewports belegen Trend und Mannschaft je eine vollständige Zeile unter den zweispaltigen KPIs. „Teamperformance“ kann zwischen „Team“ und „performance“ umbrechen. Im Analyse-Raster belegt die einzelne Trendkarte die volle Breite. [Referenzvergleich und Messwerte](../reports/PHASE-02-REPORT.md)
 

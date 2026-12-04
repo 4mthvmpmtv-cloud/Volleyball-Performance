@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Phase 02 · Materialnachbesserung
+
+Auf die persönliche Rückmeldung zur Intensivstufe folgte die Überarbeitung der gemeinsamen Glasoberflächen. Der geschützte Vergleich umfasst Dezent, Ausgewogen und Intensiv in Hell und Dunkel. Die erneute persönliche Sichtprüfung der Materialwirkung auf iPad und iPhone steht aus. [Prüfbericht](../reports/PHASE-02-REPORT.md#nachbesserung-des-glasmaterials) · [Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2)
+
 ## Persönliche Freigabe · 04.12.2026
 
 Der Projektinhaber hat Phase 02 – Designsystem nach Vorlage der unabhängigen Qualitätskontrolle persönlich abgenommen. Geprüfter Implementierungsstand: `49f9534`. Für die sechs manuellen Prüfschritte wurden keine gerätebezogenen Einzelresultate gemeldet. PR #2 ist offen. Phase 03 benötigt eine eigene Freigabe.

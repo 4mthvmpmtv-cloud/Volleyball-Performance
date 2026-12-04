@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 02 · Materialnachbesserung
+
+- Karten, Dialoge und Navigation erhalten eine transparentere Tönung, gerichtete Lichtreflexe und einen stärkeren räumlichen Eindruck. Der aktive Reiter erscheint als Glaslinse.
+- Die geschützte Vergleichsvorschau zeigt Dezent, Ausgewogen und Intensiv jeweils in Hell und Dunkel.
+
 ## Phase 02 · 04.12.2026
 
 - In der geschützten Designvorschau füllt die Trendkarte die freie Rasterbreite. „Teamperformance“ bleibt in der zweispaltigen iPhone-Darstellung am natürlichen Wortübergang lesbar.
