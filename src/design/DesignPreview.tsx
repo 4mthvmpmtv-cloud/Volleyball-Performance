@@ -16,7 +16,7 @@ const sample = {
 function Trend() {
   const values = [48, 55, 52, 66, 62, 69, 72]
   const points = values.map((v,i) => [i * 60 + 8, 115 - v])
-  return <Card title="Leistungsentwicklung" className="vp-wide" icon={<Activity />}>
+  return <Card title="Leistungsentwicklung" className="vp-trend-card" icon={<Activity />}>
     <p>Teamperformance · sieben Beispielspiele</p>
     <svg className="vp-trend" viewBox="0 0 380 100" role="img" aria-label={'Beispielverlauf in Prozent: ' + values.join(', ')}>
       {[20,45,70,95].map(y=><line key={y} x1="0" x2="380" y1={y} y2={y} />)}

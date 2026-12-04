@@ -1,5 +1,52 @@
 # P02-DS · Designsystem, Navigation und Layouts
 
+## Aktiver Anschlussauftrag · 04.12.2026
+
+**Codex beginnt hier.** Basis ist `c18e1ae4fc330f77a82db40437e5c9b1f4e6be09` auf `feature/phase-02-design-system`, Entwurfs-PR #2 nach `develop`. Den aktuellen Branch inklusive Übergabecommit auschecken. Die 16 ursprünglichen Auftragsfelder weiter unten dokumentieren Umfang und Quellen. Für die Ausführung gelten die folgenden Restarbeiten.
+
+### Übernommener Stand
+
+Das Designsystem mit Tokens, Hell/Dunkel/Automatik, Glasintensität, Akzent, lokaler Persistenz, Dialog, Navigation und isolierter Komponentenvorschau ist implementiert. Für `c18e1ae` sind 19 Unit-Tests, 7 Chromium-Tests und beide Builds bestätigt. Der [Push-CI-Lauf](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47331903777) war erfolgreich. Vercel meldete READY für denselben Commit. Diese Baseline gilt als Nachweis.
+
+Der Übergabecommit sichert bytegleich neun Dateien aus dem bisherigen lokalen Codex-Stand `5671a63`: die Bento-Korrektur in `src/design/DesignPreview.tsx` und `src/index.css`, `e2e/design-system.spec.ts` sowie sechs Linux-Chromium-Vergleichsbilder für Navigation und Performance-Karte. Das sind technische Regressionserwartungen. Ihre Übereinstimmung mit den freigegebenen Originalen und das Ergebnis auf dem aktuellen CI-Runner sind getrennt zu bewerten.
+
+### Visuelle Quellenkontrolle
+
+17/17 schriftliche Screen-Spezifikationen und Freigabeeinträge sind vorhanden. Unter [references](../../spec/v2.0/references/README.md) liegen 5 HTML-Dateien und 11 PNGs. Die zusätzliche Dashboard-Datei im Spielbetriebsordner ist eine Kopie. Maßgeblich sind das [Freigaberegister](../../spec/v2.0/docs/17-IPAD-APPROVALS.md), die Screen-Spezifikationen und die dokumentierten Herkunftsgrenzen.
+
+| ID | Oberfläche | Visuelles Original im Repository |
+| --- | --- | --- |
+| S01 | Dashboard | V1.1, HTML und PNG für Hell/Dunkel |
+| S02 | Spielbetrieb | V1.1, HTML und PNG für Hell/Dunkel und Auswahldialog |
+| S03 | Spieleinrichtung | Ältere HTML-/PNG-Fassung; identisches Original der später freigegebenen Inline-Fassung fehlt. Register führt V1.0. |
+| S04 | Live-Spiel | Fehlt |
+| S05 | Auszeit und Satzwechsel | Fehlt |
+| S06 | Teamanalyse | Fehlt |
+| S07 | Spieleranalyse | Fehlt |
+| S08 | Rotations- und Aufstellungsanalyse | Fehlt |
+| S09 | Court-Tracking | Fehlt |
+| S10 | Turniere | Fehlt |
+| S11 | Archiv | Fehlt |
+| S12 | Mannschaftsverwaltung | Fehlt |
+| S13 | Spielerprofil und Athletik | Fehlt |
+| S14 | Training | Fehlt |
+| S15 | PDF-Export | Fehlt |
+| S16 | Einstellungen | V1.1-Teildemo und V1.2-Hintergrundmockup; vollständige V1.2-Ansicht und separate Originalfotos fehlen |
+| S17 | Vereins- und Erfasserverwaltung | Fehlt |
+
+Die visuellen Freigaben bleiben gültig. Nur tatsächlich verfügbare Ansichten vergleichen. Eine fehlende spätere Fachansicht blockiert eine durch S01/S02 belegte Systemkomponente nicht. Neue visuelle Entscheidungen dem Projektinhaber vorlegen.
+
+### Noch auszuführen
+
+1. **Zwei Layoutbefunde schließen.** Bei 320 CSS-px brach „Teamperformance“ mitten im Wort. Auf der Vorschau bei 320 und 390 px eine lesbare Lösung mit den freigegebenen KPI-Spalten und Touchzielen nachweisen. Bei 1194×834 blieb ein Viertel der zweiten Bento-Zeile leer. Die bereits gesicherte Trendkarten-Korrektur bei 1194×834, 1024×768 und auf dem iPhone nachprüfen. In der Analyse muss die einzelne Trendkarte die verfügbare Breite nutzen. Keine Fachfunktionen ergänzen.
+2. **Neue Regressionsfälle auswerten.** Den tatsächlichen CI-Stand des Übergabecommits abrufen. Bei frischem Erfolgsnachweis keinen identischen Lauf starten. Die fünf zusätzlichen Browserfälle betreffen Systemtheme, Offline-Persistenz und Dialogfokus, Touch-Navigation/Fokuslayout sowie drei visuelle Varianten. Abweichungen pro Snapshot prüfen. Baselines nur nach begründeter Sichtprüfung ändern. Nach einer Korrektur die betroffenen Fälle erneut prüfen. Auf dem Ergebnis-Commit müssen die bestehenden CI-Jobs einschließlich DB- und Sitzungsregression grün sein.
+3. **Offene Qualitätsnachweise ergänzen.** Vorliegende unabhängige Chromium-Befunde auf vier Viewports berücksichtigen: fünf Ziele, Fokus-Rückgabe, Persistenz, Fokuslayout und kein horizontaler Seitenüberlauf; auf iPad unter Vercel-CSP wirkten HEX-Farbe und 24-px-Blur. Der unabhängige Offline-Lauf bestätigte Cache-Kaltstart, aber keine separate Offline-Anzeige, da sein Browser online meldete. Vorhandene CI-Belege für diesen Zustand zuordnen. Noch unbelegte Kontraste (Text, Fokus, Auswahl in Hell/Dunkel und bei Extremakzenten), Touchzielgrößen, reduzierte Bewegung sowie Darstellungsleistung bei Navigation/Dialog konkret messen und erforderliche Korrekturen belegen. Prüfen, dass der Produktionsbuild keine synthetischen Vorschauinhalte enthält. Bereits belegte Teile aus Phase 01 nur bei betroffenem Änderungspfad nachprüfen.
+4. **Abnahme vorbereiten.** Auf dem Ergebnisstand den geschützten Preview-Commit mit PR #2 abgleichen. In `docs/reports/PHASE-02-REPORT.md` Referenzvergleich, Abweichungen, geänderte Dateien, Test- und CI-Belege, offene Punkte und eine kurze iPad-/iPhone-Prüffolge dokumentieren. Projektstatus, Checkliste, Testplan, Designsystem-Dokumentation und Changelog gemäß Änderungsumfang nachführen. Für den Gerätevergleich [Designvorschau](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/dashboard) verwenden. Die persönliche visuelle Abnahme sowie die Leistung auf echten Apple-Geräten bleiben dem Projektinhaber vorbehalten.
+
+**Rückgabe:** Entwicklungsbericht an GPT Work mit Head-SHA, PR #2, Preview-URL und Deployment-SHA, CI-Links, getrennten neuen und übernommenen Prüfergebnissen, offenen Originalreferenzen, bekannten Abweichungen und Geräteanleitung. Codex verantwortet Code, Tests und Fehlerbehebung. GPT Work übernimmt anschließend die unabhängige Prüfung. Bis zur persönlichen Freigabe bleibt PR #2 offen. Änderungen an main, Produktivveröffentlichung und Phase 03 sind ausgeschlossen.
+
+## Ursprünglicher Entwicklungsauftrag
+
 1. **Auftrags-ID:** P02-DS. GitHub ist die gemeinsame Arbeitsgrundlage. GPT Work verantwortet Planung, Referenzprüfung und unabhängige Qualitätssicherung. Codex implementiert, testet und liefert den PR. Der Projektinhaber entscheidet über die visuelle Abnahme.
 2. **Phase:** 02 – Designsystem. Phase 01 ist persönlich abgenommen. Der nicht blockierende iPad-Systemhinweis beim Offline-Start ist akzeptiert und bleibt als Beobachtung dokumentiert.
 3. **Ausgangssituation:** Auf der vorhandenen React-/TypeScript-/Vite-PWA aufbauen. Vor Änderungen die bestehende Shell, CSS, Komponenten, lokale Präferenzen, Session-Status, PWA-Registrierung, Dexie und Browserprüfungen inventarisieren. Wiederverwendbare Implementierungen beibehalten.
