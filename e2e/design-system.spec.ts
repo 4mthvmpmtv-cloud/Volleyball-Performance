@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test'
+import { fileURLToPath } from 'node:url'
 
 async function openAppearance(page: Page) {
   await page.getByRole('link', { name: 'Mehr', exact: true }).click()
@@ -73,7 +74,7 @@ for (const [theme,glass,width,height] of [
    })
    const navigation = page.getByRole('navigation')
    await expect(navigation).toHaveScreenshot('navigation-'+theme+'-'+glass+'.png',{
-     animations:'disabled',style:'.vp-destinations span { color: transparent !important }',maxDiffPixelRatio:0.015,
+     animations:'disabled',stylePath:fileURLToPath(new URL('./design-snapshot.css', import.meta.url)),maxDiffPixelRatio:0.015,
    })
    const image = testInfo.outputPath('dashboard.png')
    await page.screenshot({path:image,fullPage:true})

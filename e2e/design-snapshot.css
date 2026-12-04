@@ -1,0 +1,4 @@
+/* Keep the labels' layout while excluding platform-dependent glyph rendering. */
+.vp-destinations span {
+  color: transparent !important;
+}
