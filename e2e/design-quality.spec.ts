@@ -64,7 +64,8 @@ for (const viewport of viewports) {
 
 for (const viewport of viewports.slice(0, 2)) {
   test.describe(`touch controls at ${viewport.width} CSS pixels`, () => {
-    test.use({ viewport, hasTouch: true })
+    // Measure the settled target geometry independently of the dialog entrance transform.
+    test.use({ viewport, hasTouch: true, reducedMotion: 'reduce' })
 
     test('keeps actionable controls at least 44 CSS pixels per axis', async ({ page }) => {
       await page.goto('/#design/dashboard')
