@@ -1,5 +1,12 @@
 # Master-Checkliste
 
+## Phase 02 · Unabhängige Kontrolle am 04.12.2026
+
+- [x] Implementierung, Referenzbestand, sechs Vergleichsbilder, CI und Testdeployment auf `49f9534` abgeglichen.
+- [x] Technische Designsystemkriterien und Phase-01-Regression im geprüften Umfang belegt.
+- [ ] Persönliche Prüfung der iPad- und iPhone-PWA einschließlich Glaswirkung, Bedienbarkeit und Leistung.
+- [ ] Persönliche Freigabe von Phase 02. [Prüfbericht](../reports/PHASE-02-REPORT.md)
+
 ## Persönliche Abnahme · 04.12.2026
 
 Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.

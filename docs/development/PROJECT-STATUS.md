@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Phase 02 · Bereit zur persönlichen Sichtprüfung
+
+Die unabhängige Qualitätskontrolle des Implementierungsstands `49f9534` ist abgeschlossen. Push- und PR-CI bestanden; Vercel bestätigte denselben Stand. Die persönliche iPad-/iPhone-Abnahme und Mergefreigabe stehen aus. [Prüfbericht und Geräteanleitung](../reports/PHASE-02-REPORT.md)
+
 ## Phase 02 in Entwicklung · 04.12.2026
 
 PR #1 ist in `develop` integriert. Der Merge-Commit `639a950d40a6e740746edb5f0f2e5463d1833d74` sichert den persönlich abgenommenen Stand. Basis für Phase 02 ist derselbe Commit. [Codex-Auftrag P02-DS](tasks/P02-DS.md).
