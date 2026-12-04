@@ -32,7 +32,7 @@ export default function DesignPreview({ area, focus, settings }: { area: Area; f
   if (focus) return <section className="vp-focus"><a className="vp-action" href="#design/matches" ref={focusLink}><ArrowLeft /> Spielbetrieb</a>
     <h1>Live-Fokusansicht</h1><p>Layoutvorschau ohne Spielsteuerung</p></section>
   if (area === 'dashboard') return <Bento>
-    <Card title="Teamperformance" className="vp-performance"><div className="vp-ring" style={{background:'conic-gradient(var(--accent) 0 72%, var(--track) 72% 100%)'}}><strong>{sample.performance}<small>%</small></strong></div></Card>
+    <Card title={<>Team<wbr />performance</>} className="vp-performance"><div className="vp-ring" style={{background:'conic-gradient(var(--accent) 0 72%, var(--track) 72% 100%)'}}><strong>{sample.performance}<small>%</small></strong></div></Card>
     <Card title="Siegquote" icon={<Trophy />}><strong className="vp-value">{sample.wins}</strong></Card>
     <Card title="Spiele" icon={<CircleDot />}><strong className="vp-value">{sample.matches}</strong></Card>
     <Card title="Ballkontakte" icon={<Activity />}><strong className="vp-value">{sample.contacts}</strong></Card>

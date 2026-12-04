@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, type ButtonHTMLAttributes, type ReactNode } f
 import { X } from 'lucide-react'
 import { de } from './strings'
 
-export function Card({ title, children, className = '', icon }: { title: string; children: ReactNode; className?: string; icon?: ReactNode }) {
+export function Card({ title, children, className = '', icon }: { title: ReactNode; children: ReactNode; className?: string; icon?: ReactNode }) {
   return <section className={'vp-card ' + className}><h2>{icon}{title}</h2>{children}</section>
 }
 export function Bento({ children }: { children: ReactNode }) {

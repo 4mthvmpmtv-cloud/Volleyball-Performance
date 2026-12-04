@@ -25,11 +25,12 @@ jobs:
       - run: npm run build
       - name: Build production configuration
         run: VITE_APP_ENV=production npm run build -- --outDir /tmp/volleyball-production-build
-      - name: Exclude the N11 panel from production assets
+      - name: Exclude test panels and synthetic data from production assets
         run: |
           build=/tmp/volleyball-production-build
-          test -z "$(find "$build" -iname '*n11*')"
-          if grep -rFq -e 'N11-Prüfbereich' -e '/api/session?devices=1' "$build"; then
+          test -z "$(find "$build" \( -iname '*n11*' -o -iname '*DesignPreview*' \))"
+          if grep -rFq -e 'N11-Prüfbereich' -e '/api/session?devices=1' \
+            -e 'Testmannschaft' -e 'Beispielkader' -e 'sieben Beispielspiele' "$build"; then
             exit 1
           fi
       - run: npx playwright install --with-deps chromium
