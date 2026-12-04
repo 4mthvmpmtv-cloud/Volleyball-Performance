@@ -35,6 +35,16 @@ jobs:
           fi
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Preserve visual diffs on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: design-snapshot-diffs
+          path: |
+            test-results/**/*-actual.png
+            test-results/**/*-expected.png
+            test-results/**/*-diff.png
+          if-no-files-found: ignore
       - run: npm audit --audit-level=moderate
 
   database:

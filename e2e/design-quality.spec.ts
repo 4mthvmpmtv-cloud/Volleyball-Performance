@@ -52,7 +52,10 @@ for (const viewport of viewports) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(viewport.width)
 
     await page.getByRole('link', { name: 'Analyse', exact: true }).click()
-    const analysis = await page.locator('.vp-trend-card').boundingBox()
+    await expect(page.getByRole('heading', { name: 'Analyse', level: 1 })).toBeVisible()
+    const trend = page.locator('.vp-trend-card')
+    await expect(trend).toBeVisible()
+    const analysis = await trend.boundingBox()
     const bounds = await page.locator('.vp-bento').boundingBox()
     expect(analysis!.x).toBeCloseTo(bounds!.x, 0)
     expect(analysis!.width).toBeCloseTo(bounds!.width, 0)
