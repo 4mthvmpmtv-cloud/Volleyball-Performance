@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Phase 02 in Entwicklung · 04.12.2026
+
+PR #1 ist in `develop` integriert. Der Merge-Commit `639a950d40a6e740746edb5f0f2e5463d1833d74` sichert den persönlich abgenommenen Stand. Basis für Phase 02 ist derselbe Commit. [Codex-Auftrag P02-DS](tasks/P02-DS.md).
+
 ## Persönliche Abnahme · 04.12.2026
 
 Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.
