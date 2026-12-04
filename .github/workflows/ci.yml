@@ -1,0 +1,91 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [develop, main, 'feature/**', 'fix/**', 'hotfix/**']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    env:
+      VITE_APP_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build
+      - name: Build production configuration
+        run: VITE_APP_ENV=production npm run build -- --outDir /tmp/volleyball-production-build
+      - name: Exclude the N11 panel from production assets
+        run: |
+          build=/tmp/volleyball-production-build
+          test -z "$(find "$build" -iname '*n11*')"
+          if grep -rFq -e 'N11-Prüfbereich' -e '/api/session?devices=1' "$build"; then
+            exit 1
+          fi
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
+      - run: npm audit --audit-level=moderate
+
+  database:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17.12
+        env:
+          POSTGRES_PASSWORD: disposable-local-postgres
+          POSTGRES_DB: volleyball_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U postgres -d volleyball_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      PGPASSWORD: disposable-local-postgres
+      PGHOST: 127.0.0.1
+      PGUSER: postgres
+      PGDATABASE: volleyball_test
+      TEST_POSTGREST_URL: http://127.0.0.1:3100
+      TEST_POSTGREST_JWT_SECRET: disposable-local-integration-signing-key
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Apply migrations and check PostgreSQL permissions
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+        run: bash supabase/tests/run-migrations.sh
+      - run: VITE_APP_ENV=test npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Check HTTP permissions and device lifecycle through PostgREST
+        env:
+          PGPORT: ${{ job.services.postgres.ports[5432] }}
+          PGRST_DB_ANON_ROLE: anon
+          PGRST_DB_SCHEMAS: public
+          PGRST_SERVER_HOST: 127.0.0.1
+          PGRST_SERVER_PORT: 3100
+          PGRST_JWT_SECRET: disposable-local-integration-signing-key
+        run: |
+          curl -fsSL --retry 3 'https://github.com/PostgREST/postgrest/releases/download/v16.6/postgrest-v16.6-linux-static-x86-64.tar.xz' -o /tmp/postgrest.tar.xz
+          echo '335ea29f00145705fb569b1268b9c8e53d062f8f6f9188192e92ea3781d2dca1  /tmp/postgrest.tar.xz' | sha256sum -c
+          tar -xJf /tmp/postgrest.tar.xz -C /tmp
+          export PGRST_DB_URI="postgresql://authenticator:disposable-local-authenticator@127.0.0.1:$PGPORT/volleyball_test"
+          /tmp/postgrest > /tmp/volleyball-postgrest.log 2>&1 &
+          trap 'kill "$!"; cat /tmp/volleyball-postgrest.log' EXIT
+          curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$TEST_POSTGREST_URL/" -o /dev/null
+          npm run test -- server/session.rest.test.ts
+          npm run test:e2e -- e2e/device-session.spec.ts

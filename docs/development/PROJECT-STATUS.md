@@ -1,0 +1,39 @@
+# Projektstatus
+
+## Persönliche Abnahme · 04.12.2026
+
+Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.
+
+## Stand nach der Geräteabnahme
+
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die synthetischen Testvereine wurden bereinigt. Die unabhängige HTTP-Abschlussprüfung auf der geschützten Branch-Vorschau (Commit `4417ed6`) ist bestanden. Beide kurzlebigen Testvereine sind bereinigt, der temporäre Vercel-Freigabelink ist widerrufen. Phase 01 liegt zur persönlichen Abnahme vor. PR #1 bleibt im Entwurf. [Abschlussprüfung](../reports/PHASE-01-REPORT.md)
+
+## Abnahmevorbereitung am 03.12.2026
+
+Die beiden synthetischen Testvereine sind bereit. Der Projektinhaber führt die 17 Schritte auf iPhone und iPad durch. GPT Work wertet die Ergebnisse unabhängig aus und beauftragt Codex bei Fehlern. Vollständige gehostete API-Prüfung und persönliche Abnahme stehen aus. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+
+
+
+## Stand nach dem temporären N11-Prüfbereich
+
+N11 und die Geräteübersicht sind im bestätigten Supabase-Testprojekt migriert und gegen zwei transiente Testvereine technisch geprüft. Für die manuelle Abnahme steht ein eigener Bereich auf der geschützten Branch-Preview bereit. Der Produktionsbuild enthält ihn nicht. Die manuelle N11-Abnahme auf beiden physischen Geräten bleibt offen. [Gerätetestanleitung](../testing/PHASE-01-GERAETETESTS.md)
+
+## Stand nach N11 am 03.12.2026
+
+Der Projektinhaber hat N11 freigegeben. Dauerhafte Vereins-Gerätefreigaben, technisch kurzlebige Sitzungen, Rotation und Einzelwiderruf sind implementiert und lokal geprüft. Das bestätigte Testprojekt hat die zwei früheren Migrationen registriert. Die gehostete N11-Migration und der autorisierte API-Lebenszyklus auf der geschützten Vercel-Testadresse sind mit GPT Work zu koordinieren. Der Projektinhaber hat am 03.12.2026 die sieben grundlegenden PWA-Prüfpunkte auf beiden physischen Geräten bestätigt: iPhone **7/7**, iPad **7/7**. Geprüft wurde Version **v0.1.0**. Die Prüfungen der dauerhaften Geräteautorisierung N11, des Gerätewiderrufs, der Sitzungserneuerung und der gehosteten API-Integration bleiben offen. Die persönliche Phasenabnahme steht aus. Codex prüft den nicht blockierenden Systemhinweis auf dem iPad. [N11-Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+## Stand vom 03.12.2026
+
+Phase 01 ist in Entwicklung. Die geschützte Vercel-Vorschau ist erreichbar. Der App-Stand `cca62c6` hat eine erfolgreiche CI. Offen sind der vollständige gehostete Vereinszugang, die persönliche Entscheidung über [P01-N11](tasks/P01-N11.md) mit anschließender Umsetzung und die Geräteprüfungen. [Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+## Verlauf vom 01.12.2026
+
+Phase 01 ist in Entwicklung. Zwei Migrationen sind im Supabase-Testprojekt registriert. RLS, Browser-Leseverbote, Vereinsgrenzen und Widerruf wurden dort überprüft. Vercel-Preview, Geräteberechtigung N11 und persönliche Geräteprüfung stehen offen. Maßgebliche Nachweise im [Prüfbericht](../reports/PHASE-01-REPORT.md).
+
+
+Stand 01.12.2026. Phase 01 ist auf dem Feature-Branch in Arbeit. Der Ausgangsstand `adbb12e` enthielt bereits Vite/React, PWA-Shell, Dexie-Transaktion, eine gesperrte Supabase-Migration und grüne GitHub-CI. `main` und `develop` stehen auf `718fd29`. [Entwurfs-PR nach develop](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/1)
+
+Die aktuelle Implementierung ergänzt den serverseitigen Vereinszugang, persistente Gerätesitzungen, gezielten Widerruf, lokale SQL-/REST-Prüfungen und einen Offline-Wiederanlauf der App-Shell. Chromium 156, PostgreSQL 17.12 und PostgREST 16.6 standen lokal für die automatisierten Prüfungen zur Verfügung. Die Prüfungen und ihre Grenzen sind im Phasenbericht beschrieben. [Phase-01-Prüfbericht](../reports/PHASE-01-REPORT.md)
+
+Phase 01 bleibt bis zur Verifikation der privaten HTTPS-Testadresse mit getrenntem Supabase-Projekt und den realen iPad-/iPhone-Tests offen. Das reale Testprojekt, der serverseitige Secret-Zugang und das Vercel-Deployment fehlen in der aktuellen Sitzung. Phase 02 setzt persönliche Abnahme voraus. Zugriff und Wiederaufnahme sind dokumentiert. [Codex-Übergabe](../handover/CODEX_HANDOVER.md)

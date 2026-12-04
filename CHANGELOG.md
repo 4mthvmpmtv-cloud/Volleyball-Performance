@@ -1,0 +1,36 @@
+# Changelog
+
+## Abschlussstand am 03.12.2026
+
+Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die Testvereine A und B und ihre Nachweise sind bereinigt. Die Listen-RPC wurde mit Migration `20261203211000` entfernt. Historische Zugangsanleitungen sind außer Betrieb. Die unabhängige HTTP-Abschlussprüfung auf der geschützten Branch-Vorschau (Commit `4417ed6`) ist bestanden. Beide kurzlebigen Testvereine sind bereinigt, der temporäre Vercel-Freigabelink ist widerrufen. Phase 01 liegt zur persönlichen Abnahme vor. Ergebnisse stehen im [Prüfbericht](docs/reports/PHASE-01-REPORT.md).
+
+## Abnahmevorbereitung am 03.12.2026
+
+Zwei getrennte Testvereine für die manuelle N11-Abnahme eingerichtet. Die 17 physischen Schritte mit erwarteter Anzeige, Fehlerkriterien und zeitabhängigen Prüfungen sind im [Geräteprotokoll](docs/testing/PHASE-01-GERAETETESTS.md) dokumentiert.
+
+
+## Aktualisierung vom 01.12.2026
+
+Phase 01: Spezifikationsindex, Arbeitsaufträge, Hosted-Supabase-Nachweis und Tests für Wiederöffnung und Umgebungstrennung ergänzt.
+
+## Unreleased – 28.11.2026
+- Konzeption und Übergabedokumentation erstellt. Keine implementierte oder veröffentlichte App-Version.
+
+## Unreleased – 29.11.2026
+- Übergabedokumentation konfliktfrei in `feature/phase-01-foundation` übernommen; bestehende README-Inhalte zusammengeführt.
+- React/TypeScript/Vite/PWA-Grundprojekt, envabhängige Testkennung, transaktionale Dexie-Outbox, Supabase-Migrationssockel ohne Clientrechte und CI angelegt.
+- Phase 01 bleibt bis zur Cloud-/Browser-/Geräteprüfung offen; keine Veröffentlichung.
+
+- Lint-Setup auf das in der Spezifikation geforderte ESLint umgestellt; TypeScript auf kompatible 5.9-Version gesetzt.
+
+## Unreleased – 01.12.2026
+
+- Phase 01 um serverseitige Vereinsfreigabe, persistente Gerätesitzungen und gezielten Widerruf erweitert.
+- Rechte und Vereinsgrenzen mit PostgreSQL und PostgREST geprüft. CI um SQL-, API- und Browserabdeckung erweitert.
+- Test-Builds von Produktionskennungen getrennt. Offline-Start und erneute Statusprüfung nach Wiederverbindung geprüft.
+- Übernahme, Testumgebung und manuelle Prüfungen für iPad und iPhone dokumentiert.
+
+- N11 nach persönlicher Freigabe umgesetzt. Stabile Vereins-Gerätefreigabe bis Widerruf, separate 24-Stunden-Sitzungen und stille Erneuerung über einen gehashten Gerätenachweis.
+- Neue additive Supabase-Migration erhält Altsitzungen und prüft Vereinsgrenze sowie Schlüsselgeneration. SQL-, REST- und Browserabdeckung für Tag 31, parallele Erneuerung, Widerruf und Offline-Wiederverbindung ergänzt.
+
+- Temporären N11-Prüfbereich in der geschützten Branch-Preview ergänzt. Geräte werden über die reguläre Session-API freigegeben und widerrufen. Der Produktionsbuild enthält den Bereich nicht.
