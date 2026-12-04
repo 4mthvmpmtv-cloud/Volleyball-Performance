@@ -1,15 +1,82 @@
-# Phase 02 · Designsystem
+# Phase 02 · Entwicklungsbericht für GPT Work
 
-## Auftrag und Referenzstand
+## Übergabe vom 04.12.2026
 
-Ausgangspunkt ist der persönlich abgenommene Merge `639a950` in `develop`. Der [Auftrag P02-DS](../development/tasks/P02-DS.md) wird auf `feature/phase-02-design-system` umgesetzt. [Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2)
+Phase 02 baut auf dem persönlich abgenommenen Merge `639a950` in `develop` auf. Die Umsetzung des [Anschlussauftrags P02-DS](../development/tasks/P02-DS.md#aktiver-anschlussauftrag--04122026) liegt auf `feature/phase-02-design-system`. `f235799` enthält Anwendung und Qualitätsnachweise. `2470154` sichert den Navigationswechsel im Geometrietest und archiviert CI-Bilddifferenzen. `204c3ff` enthält die Korrektur des hellen Navigationsvergleichs. Der Entwurfs-PR führt den aktuellen HEAD, dessen CI und dessen Deployment. [Commits in Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2/commits)
 
-Das ZIP-Manifest bestätigt die Herkunft der Originaldateien. Der Referenzcommit `043a623` enthält 11 PNGs, fünf HTML-Prototypen und das konsolidierte Regelwerk. Vollständige iPad-Referenzen liegen für S01 und S02 vor. Für S03 liegt ein früherer Entwurf vor, für S16 eine Teildemo und ein Mockup. Für S04–S15 und S17 fehlen eigenständige Originaldateien. Das begrenzt den visuellen Soll-Ist-Vergleich. Alle 17 schriftlichen Screen-Spezifikationen bleiben verbindlich. [Referenzinventar](../spec/v2.0/references/README.md)
+### Geschützte Testumgebung
 
-## Testumgebung
+Die Designvorschau liegt im bestehenden Projekt `volleyball-performance-test` unter einer eigenen Origin mit eigenem lokalem Speicher und eigenen Sitzungs-Cookies. Vercel bestätigt Preview-Schutz, die branchspezifische Origin, `VITE_APP_ENV=test` und die Bindung an das Supabase-Testprojekt `cpwnbzumbysoaxvcbcoo`. Ein anonymer HTTP-Aufruf wurde mit HTTP 302 zu Vercel umgeleitet. Der authentifizierte Safari-Aufruf ist Teil der Geräteprüfung. [Geschützte Designvorschau](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/dashboard) · [Deployment und CI in PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2/checks)
 
-Die Branch-Vorschau nutzt das bestehende Vercel-Testprojekt, den getrennten Phase-02-Ursprung und die bestehende Preview-Konfiguration für Supabase. Deployment Protection ist aktiv. Für die visuelle Geräteprüfung die Phase-02-Testadresse verwenden. Die separate Origin führt einen eigenen lokalen Speicher. [Geschützte Testadresse](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app)
+## Umsetzung und Dateien
 
-## Status
+| Auftrag | Ergebnis | Dateien |
+| --- | --- | --- |
+| VP-03-002, VP-03-008 · KPI-Karte | Bei schmaler Breite ist der Umbruch nur an der Wortgrenze „Team“ / „performance“ möglich. Die zugängliche Überschrift bleibt „Teamperformance“. Die Karte behält die zwei KPI-Spalten pro iPhone-Zeile. | `src/design/DesignPreview.tsx`, `src/design/components.tsx`, `src/index.css` |
+| VP-03-002, VP-03-008 · Trendkarte | Gesicherten Grid-Stand aus `bbbfb93` übernommen. Bei 1194×834 teilen sich Trend und Mannschaft die Zeile im Verhältnis drei zu einer Rasterspalte. Bei 1024×768 teilen sie sich zwei gleich breite Spalten. Bei 320/390 px stehen beide Karten untereinander, jeweils in voller Breite. Die einzelne Trendkarte in „Analyse“ füllt auf allen vier Viewports die Breite. | `src/design/DesignPreview.tsx`, `src/index.css`, `e2e/design-quality.spec.ts` |
+| VP-03-001, VP-03-004, VP-03-005 · Lesbarkeit und Eingabe | Technische Tokenentscheidung. Für Textzeile und Auswahlkontur mischt `--accent-ink` 24 % Vereinsakzent mit der Textfarbe des aktiven Themes. Der frei gewählte Vereinsakzent bleibt gespeichert und dekorative Akzente verwenden ihren bisherigen Token. Fokus nutzt weiterhin die Textfarbe. Zwei Touch-Viewports und beide Reduktionswege für Bewegung sind abgesichert. | `src/index.css`, `e2e/design-quality.spec.ts` |
+| Technische Bildregression | Zwei helle Baselines nach Sichtprüfung aktualisiert. Vier Baselines unverändert. | `e2e/design-system.spec.ts`, `e2e/design-snapshot.css`, `e2e/design-system.spec.ts-snapshots/` |
+| QA32, QA47/48 im Phase-02-Umfang | Der CI-Produktionsbuild prüft zusätzlich auf Dateien und charakteristische Texte der isolierten Designvorschau. Der bestehende Ausschluss des N11-Prüfbereichs wird weiterhin geprüft. | `.github/workflows/ci.yml` |
 
-Implementierung in Entwicklung. Die unabhängige technische Prüfung, der Vergleich mit den vorhandenen Originalen und die persönliche visuelle Geräteabnahme werden nach dem Implementierungsstand protokolliert.
+## Visueller Referenzabgleich
+
+Der Referenzcommit `043a623` enthält fünf HTML-Dateien und elf PNGs einschließlich einer Dashboard-Kopie. Alle 17 schriftlichen Screen-Spezifikationen und die iPad-Freigaben sind vorhanden. [Referenzinventar](../spec/v2.0/references/README.md) · [Freigaberegister](../spec/v2.0/docs/17-IPAD-APPROVALS.md)
+
+| Oberfläche | Original und Abgleich | Offener Umfang |
+| --- | --- | --- |
+| S01 Dashboard | V1.1 in Hell/Dunkel. In den verfügbaren Originalen und der Vorschau sind schwebende Navigation mit aktivem Glasziel, helle und graphitfarbene Flächen, grüner Grundakzent, vier KPIs mit Performance-Ring und die Trendkarte neben einer zweiten Karte erkennbar. | Beispielwerte, einfacher Trend, Karteninhalte und Dichte unterscheiden sich vom vollständigen Dashboard. Mannschaftskarte statt Bewertungsgrafik, Filter, jüngste Spiele und Schnellstart bleiben den Fachphasen zugeordnet. |
+| S02 Spielbetrieb | V1.1 in Hell/Dunkel und mit Auswahldialog. Abgleich der gemeinsamen vertikalen Navigation, Auswahlmarkierung und Glaskarten. Der Dialograhmen wird als Systemkomponente am Darstellungsdialog geprüft. | Die Vorschau zeigt eine technische Live-Layout-Karte mit Fokuswechsel. Laufendes und neues Spiel, Turniere, jüngste Spiele und der fachliche Auswahldialog gehören zur späteren Integration. |
+| S03 Spieleinrichtung | Früherer HTML-/PNG-Entwurf vorhanden. | Das identische Original der später freigegebenen Inline-Fassung fehlt. Das Register führt V1.0. |
+| S16 Einstellungen | V1.1-Teildemo und V1.2-Hintergrundmockup vorhanden. | Die vollständige V1.2-Ansicht und separate Originalfotos fehlen. |
+| S04–S15, S17 | Schriftliche Spezifikationen und Freigaben vorhanden. | Eigenständige visuelle Originaldateien fehlen. |
+
+Die PNG-Vergleichsbilder aus Chromium prüfen technische Regressionen. Der Projektinhaber entscheidet über die visuelle Abnahme, einschließlich iPhone und Desktop.
+
+## Prüfergebnisse
+
+### Übernommene Nachweise
+
+- `c18e1ae4fc330f77a82db40437e5c9b1f4e6be09` hatte 19 erfolgreiche Unit-Tests, sieben Chromium-Tests und erfolgreiche Test- und Produktionsbuilds. Vercel meldete `READY` für den Commit. [Push-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47331903777) · [PR-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47331911404)
+- Die unabhängige Chromium-Prüfung bestätigte auf vier Viewports fünf Navigationsziele, Fokusrückgabe, Persistenz, Fokuslayout und keinen horizontalen Seitenüberlauf. Auf dem iPad-Viewport unter Vercel-CSP waren HEX-Akzent und 24-px-Blur wirksam. Im unabhängigen Cache-Kaltstart blieb der Browserstatus online, daher entstand dort kein separater Nachweis für die Offline-Anzeige. [Übergabeprotokoll](../development/tasks/P02-DS.md#noch-auszuführen)
+- `bbbfb93` sichert den Trendkarten-Fix und fünf neue Browserfälle. Der Datenbankjob bestand. Im Browserjob schlug einzig die helle Performance-Karte mit Glasstufe „Intensiv“ fehl. Auf dem CI-Runner maß sie 175×178 statt 175×156 px. Das entspricht einer zusätzlichen Textzeile bei unterschiedlichen Schriftmetriken. Nach der Titelkorrektur war die lokal sichtgeprüfte Karte mit unverändertem Ring 175×154 px. Dieser Commit ersetzt dieses eine Bild. Maskierung und Pixeltoleranz blieben gleich. [Übergabe-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47348674529) · [Bildänderung](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/commit/f23579987b250537310ffcbca24485b5281f5ffb)
+
+### Neu ausgeführte Nachweise
+
+Der erste Ergebnislauf von `f235799` bestätigte die Performance-Karte und den Datenbankjob. Zwei Geometrieprüfungen liefen vor dem Abschluss der Analysenavigation. `2470154` wartet auf die sichtbare Analyse und Trendkarte. Danach blieb ausschließlich der helle Navigationsvergleich offen. Der CI-Bilddiff zeigte abweichende Textpixel und die beabsichtigte stärkere Auswahlkontur. `204c3ff` verwendet Playwrights `stylePath`, blendet Beschriftungen nur während des Komponentenvergleichs aus und aktualisiert das sichtgeprüfte helle Bild. Die Toleranz bleibt bei 1,5 %. Die fünf zugänglichen Namen und die Touch-Bedienung werden weiterhin funktional geprüft. [Erster Ergebnislauf](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47351848010) · [CI-Bilddiff](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47352442950/artifacts/15848324716) · [Bildkorrektur](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/commit/204c3ffed4cc281182205a95da42ddb791992e19)
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `VITE_APP_ENV=test npm run check` mit Node 24.22.3 | ESLint, TypeScript, Vite/PWA und 19 Vitest-Tests erfolgreich. Vier PostgREST-Tests werden ohne lokalen Dienst übersprungen und im CI-Datenbankjob ausgeführt. |
+| `CI=1 npm run test:e2e -- --workers=2` | 20 Tests erfolgreich mit Playwrights Chromium Headless Shell 159 auf Linux. Enthalten sind die fünf aus der Übergabe und acht neue Fälle. Zwei Browser-Sitzungstests werden ohne PostgREST übersprungen und im CI-Datenbankjob ausgeführt. |
+| Responsive Geometrie und Touch | Vier CSS-Viewports mit natürlichen Titelteilen, korrekter Zeilenbelegung und ohne horizontalen Seitenüberlauf. Bei 320 und 390 px messen die fünf Hauptziele und geprüften Dialogbedienelemente mindestens 44×44 CSS-px. |
+| Kontraste | Bei Intensivglas, Hell/Dunkel und Schwarz, Weiß, Sport Green sowie Gelb ergaben berechnete CSS-Farben im ungünstigsten geprüften Fall 5,08:1 für die Abschnittskennung, 5,20:1 für Text im ausgewählten Ziel, 5,08:1 für die Auswahlmarkierung und 9,98:1 für die Fokusmarkierung. Schwellen sind 4,5:1 für Text und 3:1 für Markierungen. |
+| Bewegung und Offline | Die Dialoganimation entfällt mit OS-Einstellung oder lokaler Auswahl. Playwright schaltet das Browsernetz ab und bestätigt Offline-Anzeige, Service-Worker-Kaltstart, Ausschluss von API-Antworten aus dem Cache, Persistenz von Glas/Akzent/Bewegung und die erneute Sitzungsprüfung bei Wiederverbindung. |
+| `VITE_APP_ENV=production npm run build` | Erfolgreich. Weder Vorschau-Chunk und Beispieldaten noch der frühere N11-Prüfbereich sind in den Produktionsartefakten enthalten. Die gemeinsame Oberfläche und der reguläre Sitzungsstatus bleiben Bestandteil des Builds. |
+| `npm audit --audit-level=moderate` | Erfolgreich, 0 gemeldete Schwachstellen. |
+| GitHub Actions | `verify` und `database` werden getrennt ausgeführt. Der Datenbankjob deckt frische PostgreSQL-Migrationen, RLS/RPC-Rechte, erlaubte und unerlaubte Zugriffe über PostgREST sowie Sitzungserneuerung und Widerruf ab. [Prüfungen des Übergabe-HEAD](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2/checks) |
+
+### Navigation und Dialogleistung
+
+Lokale Chromium-156-Messung mit identischer Testkonfiguration, je zehn Navigationswechsel zwischen Dashboard und Spielbetrieb und zehn Dialogöffnungen pro Viewport. Auf dem schmalen Viewport wird vor dem Dialog „Mehr“ gewählt. Die Zeiten messen ab Klick bis Ziel sichtbar plus zwei Animationsframes. Layout stammt aus den CDP-Performance-Metriken. Paint stammt aus den `Paint`-Ereignissen der Chromium-Timeline. Zeiten sind Millisekunden. Werte je Zelle zeigen `bbbfb93` → `f235799`.
+
+| Viewport | Navigation Median / Maximum | Dialog Median / Maximum | Layout Anzahl / Dauer | Paint Anzahl / Dauer |
+| --- | --- | --- | --- | --- |
+| 1194×834 | 62,5 / 64,0 → 52,2 / 63,7 | 32,8 / 49,3 → 31,1 / 82,1 | 30 / 16,9 → 30 / 17,4 | 107 / 21,1 → 107 / 21,0 |
+| 390×844 | 61,9 / 64,5 → 62,8 / 64,7 | 34,7 / 53,5 → 30,8 / 86,9 | 40 / 17,8 → 40 / 31,0 | 105 / 21,0 → 105 / 23,0 |
+
+In diesen Läufen gab es keine Long Tasks ab 50 ms. Layout- und Paint-Anzahl blieben gleich. Die einzelnen Dialogmaxima und die summierte Layoutzeit bei 390 px lagen höher. Ein lokaler Durchlauf bildet weder die GPU-Komposition noch das Verhalten auf echter Apple-Hardware ab. Die praktische Prüfung auf Ruckler bleibt offen.
+
+## Kurze Geräteanleitung
+
+Die Schritte separat in Safari auf einem iPad quer und einem iPhone hochkant ausführen. Für die Abnahme zu jedem Lauf Modell, iPadOS/iOS, Browser oder Home-Bildschirm-PWA, Datum, App-Version im Fußbereich, PR-HEAD, Resultat und beobachtete Abweichungen notieren. Für iPads sind 1194×834 und 1024×768 die automatisierten Vergleichsgrößen. Für iPhones sind 320 und 390 CSS-px die automatisierten Vergleichsbreiten.
+
+1. Die [geschützte Designvorschau](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/dashboard) in Safari öffnen und am Vercel-Schutz anmelden. „Designvorschau · Beispieldaten“ und den Build im Fußbereich kontrollieren.
+2. Auf dem Dashboard die vier KPI-Karten, Titel, Trend und Mannschaft prüfen. Auf dem iPad bleibt die zweite Rasterzeile vollständig belegt. Auf dem iPhone stehen zwei KPIs pro Zeile, Trend und Mannschaft füllen einzeln die Breite. Der Titel darf auf „Team“ / „performance“ umbrechen. In „Analyse“ nutzt der einzelne Trend die volle Inhaltsbreite. Scrollen und iPad-Drehung prüfen, einschließlich Home-Indikator und verdeckungsfreier Navigation.
+3. Über „Mehr“ → „Darstellung“ Hell, Dunkel und Automatisch wählen. Für Automatisch das Systemfarbschema wechseln und die Änderung kontrollieren. Dezent, Standard und Intensiv durchschalten. Sport Green sowie `#000000` und `#FFFFFF` anwenden und Text, Auswahlmarkierung und Fokus ansehen. Eine ungültige Farbe eingeben, die Fehlermeldung prüfen und beobachten, ob die Tastatur die Eingabe oder „Anwenden“ verdeckt.
+4. Mit „Fertig“ schließen. Mit angeschlossener Tastatur zusätzlich Tab und Umschalt+Tab im Dialog, Escape und die Rückkehr zum Auslöser prüfen. „Bewegung reduzieren“ einmal in der App und einmal über die Systemeinstellung testen. Je zehnmal Navigation wechseln und den Dialog öffnen, auffällige Verzögerungen, Ruckler oder verlorene Eingaben protokollieren.
+5. Dashboard, Spielbetrieb, Analyse, Mannschaft und Mehr antippen. Im Spielbetrieb „Fokusansicht öffnen“ wählen. Die neutrale Ansicht blendet die Hauptnavigation aus, der Rücksprung „Spielbetrieb“ führt in die Vorschau zurück.
+6. Die Vorschau über Safari zum Home-Bildschirm hinzufügen und die PWA online starten. Falls sie das Grundgerüst öffnet, im Fußbereich „Designvorschau“ wählen. Einen erkennbaren Akzent und „Intensiv“ in derselben PWA speichern, damit der Test ihren eigenen Speicher verwendet. Anschließend Flugmodus einschalten, WLAN/Mobilfunk ausschalten, die PWA vollständig schließen und aus dem Home-Bildschirm erneut öffnen. In der Vorschau die gespeicherten Werte und den Status „Offline“ prüfen. Systemhinweise getrennt protokollieren. Netz wieder einschalten und zurückkehrenden Verbindungsstatus kontrollieren.
+
+## Abnahmestand
+
+GPT Work prüft Diff, CI, aktuellen Preview-HEAD, die vorhandenen Originale und die bekannten Abweichungen unabhängig. Physische Safari/PWA-Tests, wahrgenommene Leistung sowie die persönliche visuelle Freigabe stehen aus. Der Entwurfs-PR bleibt für diese Prüfung offen. [Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2)

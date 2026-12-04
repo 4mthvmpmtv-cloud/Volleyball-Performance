@@ -79,6 +79,15 @@ Die großen Anforderungsgruppen bleiben offen, bis alle Unteranforderungen gepr�
 - [ ] VP-02-009 — Siehe DATABASE.md.
 
 ## 03 Design und Navigation
+
+Phase-02-Nachweise auf der geschützten Designvorschau
+
+- [x] VP-03-001, VP-03-008 im geprüften Systemumfang — Hell/Dunkel/Automatik, drei Glasintensitäten, gespeicherter Vereinsakzent und geprüfte Kontraste für Text, Fokus und Auswahl.
+- [x] VP-03-002, VP-03-004 im Vorschauumfang — fünf Ziele, iPad-Seitenleiste, iPhone-Bottom-Navigation, Dashboard-/Analysegeometrie auf vier Viewports, geprüfte Touchziele ab 44 CSS-px bei 320/390 px.
+- [x] VP-03-003, VP-03-005 im Layoutumfang — Ein-/Ausstieg der Fokusansicht, Dialogfokus und abgeschaltete Dialoganimation per OS oder Geräteeinstellung.
+
+Persönliche Geräteabnahme und fachliche Integration sind weiterhin Teil der jeweiligen Gesamtanforderung. [Nachweise und Geräteanleitung](../reports/PHASE-02-REPORT.md)
+
 - [ ] VP-03-001 — Apple Liquid Glass, clean, hell/dunkel/automatisch, Vereinsakzent konfigurierbar, semantische Bewertungsfarben unabhängig davon.
 - [ ] VP-03-002 — Dashboard, Spiele, Analysen, Team, Einstellungen. iPad Querformat primär mit Sidebar, iPhone Hochformat mit schwebender Bottom-Navigation, Desktop responsive.
 - [ ] VP-03-003 — Live-Erfassung im Fokusmodus, iPad ohne Scrollen, iPhone vollständig erfassbar.
