@@ -8,6 +8,8 @@ Vor der Arbeit README, [Übergabe](docs/handover/CODEX_HANDOVER.md), Master-Spez
 - Änderungen, Entscheidungen, Checklistenstatus, Fehler, Ursachen und offene Arbeiten im Repository dokumentieren. Pro Phase den geprüften Commit, Anforderungen, Befehle, tatsächliche Testergebnisse, offene Fehler und nächste Schritte berichten. Browserautomation und echte Gerätetests getrennt ausweisen. Reproduzierbare Nachweise beifügen, soweit möglich.
 - Fehlgeschlagene oder ausstehende Pflichtprüfungen und P0/P1-Fehler blockieren die Abnahme. P2/P3-Abweichungen brauchen eine ausdrückliche Ausnahme. Fehlende Zugänge konkret benennen und verfügbare lokale Arbeit fortsetzen.
 
+- Vor Änderungen an der Liquid-Glass-Materialwirkung alle acht [freigegebenen Originalbilder](docs/design/references/liquid-glass-v3/README.md) visuell mit der aktuellen iPhone- und iPad-Vorschau vergleichen. Das [Designregelwerk V3.0](docs/design/DESIGN-SYSTEM.md#liquid-glass-v30--verbindliche-materialreferenz) ist dafür verbindlich. Für Layout und Funktion bleiben die 17 Oberflächenfreigaben maßgeblich.
+
 ## Verantwortlichkeiten
 
 GPT Work führt die Anforderungen und Aufträge, koordiniert Migrationen ausschließlich im bestätigten Testprojekt, überprüft den tatsächlichen Diff und führt die unabhängige Qualitätsprüfung. Codex verantwortet Code, Migrationen, automatisierte Tests und technische Dokumentation im beauftragten Umfang. Nur ein Bearbeiter darf gleichzeitig denselben Code ändern. Bei einem unerwarteten Remote-Commit zuerst den Diff prüfen und die Arbeitspakete abgleichen.

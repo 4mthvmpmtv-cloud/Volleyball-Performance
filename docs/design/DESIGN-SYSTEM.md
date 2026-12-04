@@ -4,6 +4,15 @@ Der Projektinhaber hat 17 iPad-Oberflächen visuell freigegeben. Je Oberfläche 
 
 Phase 01 prüft die technische PWA-Oberfläche, die Erreichbarkeit und das Verhalten auf den drei Geräteklassen. Ein responsiver Smoke-Test ist kein Nachweis der Umsetzung einer freigegebenen Fachansicht.
 
+## Liquid Glass V3.0 · verbindliche Materialreferenz
+
+Die [acht Originalbilder](references/liquid-glass-v3/README.md) sind die visuelle Zielvorgabe für die Materialwirkung auf iPhone und iPad. Für Aufbau und Funktion gelten die freigegebenen Oberflächen und das [Designregelwerk V2.0](../spec/v2.0/Designregelwerk_V2.0.md). Die iPad-Navigation bleibt seitlich, die iPhone-Navigation unten. Beide behalten die fünf freigegebenen Hauptbereiche.
+
+- Realistische Volleyballmotive bleiben auf Dashboard und Analyse durch das Glas sichtbar. Die Motive zeigen einen Ball am Hallenboden, die beleuchtete Halle und den Angriff am Netz. Live-Flächen bleiben neutral und kontrastreich.
+- Transparenz, gerichtete Lichtreflexe an den Kanten, Staffelung und Schatten erzeugen die räumliche Tiefe. Die Navigation wirkt schwebend. Eine Glaslinse hebt das aktive Ziel hervor. Dialoge zeigen die Ebenenstaffelung besonders deutlich.
+- Dezent, Ausgewogen und Intensiv unterscheiden sich sichtbar in Durchsicht, Reflexion und Tiefe. Die beiden ausgewiesenen Intensivbilder dienen als Maßstab für die stärkste Wirkung. Hell, Dunkel und System, Vereinsfarben, Lesbarkeit und zugängliche Bedienung sind Teil der Anforderungen.
+
+
 ## Phase 02 · technische Regeln
 
 Die zentrale Materialdefinition in `src/design/material.css` verwendet halbtransparente Tönung, gerichtetes Licht in der Fläche, partiell maskierte Kantenreflexe und gestaffelte Schatten. Die gläserne Auswahlkapsel trägt eine kontrastierende Markierung. Fokus, Antippen und Mauszeiger heben an geeigneten Elementen die Reflexion hervor. Die Touchflächen der fünf Hauptziele und der geprüften Darstellungsoptionen messen auf iPhone-Vergleichsbreiten mindestens 44×44 CSS-px.

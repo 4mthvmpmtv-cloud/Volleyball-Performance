@@ -1,5 +1,14 @@
 # P02-DS · Designsystem, Navigation und Layouts
 
+## Nachbesserungsauftrag · Liquid Glass V3.0
+
+**Status:** Materialbilder freigegeben. Umsetzung und technische Abnahme dieses Auftrags stehen aus. Arbeitsbranch ist `feature/phase-02-design-system`, Review erfolgt in PR #2 nach `develop`.
+
+1. Alle [acht PNG-Originale](../../design/references/liquid-glass-v3/README.md) öffnen und auf iPhone und iPad mit der geschützten Material- und Designvorschau auf dem aktuellen Branch vergleichen. Abweichungen mit Bilddatei, Darstellungsmodus, Geräteformat und betroffenem Element belegen.
+2. Die zentralen Materialstile nach dem [Regelwerk V3.0](../../design/DESIGN-SYSTEM.md#liquid-glass-v30--verbindliche-materialreferenz) nachbessern. Priorität haben Transparenz, gerichtete Lichtkanten, Tiefenstaffelung, schwebende Navigation, aktive Glaslinse und Glasdialoge. Die drei Stufen müssen in Hell und Dunkel sichtbar unterscheidbar bleiben. Die vorhandenen Fachlayouts, fünf Hauptziele und iPad-Seitennavigation erhalten.
+3. Kontrast, Touchziele, reduzierte Bewegung und Transparenz, neutrale Live-Flächen, Vereinsakzente und gespeicherte Einstellungen per bestehenden Tests und Vorschau prüfen. Neue technische Vergleichsbilder und Ergebnisse dem geprüften Commit zuordnen. Echte iPhone- und iPad-Prüfung sowie die persönliche Abnahme gesondert dokumentieren.
+
+
 ## Aktiver Anschlussauftrag · 04.12.2026
 
 **Codex beginnt hier.** Basis ist `c18e1ae4fc330f77a82db40437e5c9b1f4e6be09` auf `feature/phase-02-design-system`, Entwurfs-PR #2 nach `develop`. Den aktuellen Branch inklusive Übergabecommit auschecken. Die 16 ursprünglichen Auftragsfelder weiter unten dokumentieren Umfang und Quellen. Für die Ausführung gelten die folgenden Restarbeiten.
