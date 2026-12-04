@@ -1,5 +1,9 @@
 # Entscheidungen
 
+## Persönliche Abnahme · 04.12.2026
+
+Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.
+
 ## 01.12.2026 · Arbeitsauftrag und Spezifikationsstände
 
 - Die technische Fertigstellung von Phase 01 ist beauftragt. GPT Work steuert und prüft; Codex übernimmt die Implementierung. Prüfbasis ist der aktuelle GitHub-Stand, für diesen Abgleich `3963386`.

@@ -1,5 +1,9 @@
 # Master-Checkliste
 
+## Persönliche Abnahme · 04.12.2026
+
+Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.
+
 ## Abnahmevorbereitung am 03.12.2026
 
 - [x] Zwei dauerhafte synthetische Testvereine samt aktiven Schlüsselverifiern im Testprojekt eingerichtet und die vereinsgebundenen RPCs in einer zurückgerollten Transaktion geprüft.
