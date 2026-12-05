@@ -11,6 +11,7 @@ import { Activity, ArrowUpRight, CloudOff, Database, Layers, ShieldCheck, Slider
 import { cancelSessionCheck, readSessionStatus } from './core/session/sessionStatus'
 
 const Preview = __APP_ENV__ === 'test' ? lazy(() => import('./design/DesignPreview')) : null
+const TeamManagement = lazy(() => import('./features/teams/TeamManagement'))
 
 function App() {
   const { area, preview, focus, material } = useLocation()
@@ -74,6 +75,8 @@ function App() {
       </header>}
       {preview && Preview
         ? <Suspense fallback={<p role="status">Lädt …</p>}><Preview area={area} focus={focus} material={material} settings={()=>setSettings(true)} /></Suspense>
+        : area === 'team'
+          ? <Suspense fallback={<p role="status">Lädt …</p>}><TeamManagement /></Suspense>
         : area === 'more'
           ? <Bento><Card title={de.settings} className="vp-wide" icon={<SlidersHorizontal />}><Action onClick={()=>setSettings(true)}>{de.appearance}</Action></Card></Bento>
           : <><h2 className="vp-section-title">{de.status}</h2><Bento>

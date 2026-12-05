@@ -99,5 +99,5 @@ jobs:
           /tmp/postgrest > /tmp/volleyball-postgrest.log 2>&1 &
           trap 'kill "$!"; cat /tmp/volleyball-postgrest.log' EXIT
           curl -fsS --retry 10 --retry-connrefused --retry-delay 1 "$TEST_POSTGREST_URL/" -o /dev/null
-          npm run test -- server/session.rest.test.ts
-          npm run test:e2e -- e2e/device-session.spec.ts
+          npm run test -- server/session.rest.test.ts server/roster.rest.test.ts
+          npm run test:e2e -- e2e/device-session.spec.ts e2e/team-management.spec.ts --workers=1

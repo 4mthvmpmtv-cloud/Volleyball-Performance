@@ -9,6 +9,6 @@ export function useLocation() {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash)
   const [scope, target] = hash.slice(1).split('/')
   const preview = __APP_ENV__ === 'test' && scope === 'design'
-  const area: Area = Object.hasOwn(de.nav, target) && (preview || target === 'more') ? target as Area : 'dashboard'
+  const area: Area = Object.hasOwn(de.nav, target) && (preview || target === 'more' || target === 'team') ? target as Area : 'dashboard'
   return { preview, area, focus: preview && target === 'focus', material: preview && target === 'material' }
 }
