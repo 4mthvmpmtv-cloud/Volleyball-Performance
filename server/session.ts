@@ -44,6 +44,16 @@ function readCookie(request: Request, cookieName: string) {
   return tokenPattern.test(token) ? token : null
 }
 
+export function readSessionTokenHash(request: Request) {
+  const token = readCookie(request, sessionCookie)
+  return token === null ? null : hash(token)
+}
+
+export function allowsOrigin(request: Request, appOrigin: string) {
+  return new URL(request.url).origin === appOrigin && request.headers.get('sec-fetch-site') !== 'cross-site' &&
+    (request.method === 'GET' || request.headers.get('origin') === appOrigin)
+}
+
 function sessionPayload(session: ClubSession) {
   return { deviceId: session.device_id, organizationId: session.organization_id, expiresAt: session.expires_at }
 }
@@ -100,16 +110,14 @@ export function createSessionHandler(store: SessionStore, appOrigin: string) {
     }
 
     // Only the configured application origin may create or revoke sessions.
-    if (requestUrl.origin !== appOrigin || request.headers.get('sec-fetch-site') === 'cross-site' ||
-        (method !== 'GET' && request.headers.get('origin') !== appOrigin)) {
+    if (!allowsOrigin(request, appOrigin)) {
       return sessionResponse(403)
     }
 
     if (method === 'GET' && requestUrl.searchParams.has('devices')) return sessionResponse(404)
 
     try {
-      const currentToken = readCookie(request, sessionCookie)
-      const currentHash = currentToken === null ? null : hash(currentToken)
+      const currentHash = readSessionTokenHash(request)
 
       if (method === 'POST') {
         if (requestUrl.searchParams.get('renew') === '1') {
