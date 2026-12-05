@@ -31,6 +31,7 @@ CSV und bestätigte Zusammenführung folgen dem aktuellen Auftrag. Ältere Texte
 | Lint, Typprüfung, Build und Unit-Tests | `VITE_APP_ENV=test npm run check`. 24 Unit-Tests einschließlich CSV mit Sonderzeichen, Sprunghöhen, Historie, Saisonübernahme und Dublettenpflege. |
 | Migration und HTTP | Alle Migrationen mit Altsitzung und SQL-Regression auf PostgreSQL 17.12 angewandt. Sechs REST-Fälle über PostgREST 16.6 erfolgreich. Geprüft sind Zugriff von A und B, direkte Tabellen-/RPC-Sperren und Abweisung fremder, anonymer, widerrufener und veralteter Schreibzugriffe. |
 | Browser mit Datenbank | Zwei Chromium-Tests für die bestehenden Gerätefreigaben und zwei für Phase 03. Tabletpfad umfasst Anlegen, Zuordnen, CSV-Vorschau, Messung und Saisonübernahme. Der Telefonpfad belegt verschlüsselten Offline-Entwurf, Wiederöffnen und Übertragung nach Wiederverbindung. |
+| WebKit | Beide Phase-03-Browserabläufe bestanden lokal auch mit WebKit 27.2 auf Linux, den beiden Geräte-Viewports und derselben PostgREST-Anbindung über eine lokale HTTPS-Testorigin. Die Testfixture unterstützt dafür ein Zertifikat und filtert die HTTP/2-Pseudoheader beim Aufbau des Web Requests. |
 | Produktionsbuild und Abhängigkeiten | Produktionsbuild erfolgreich, synthetische Designvorschau und N11-Prüfbereich aus dem Build ausgeschlossen. Ein neu gemeldeter niedriger Befund in `minimatch` wurde über Patchversion 11.0.10 behoben. |
 
 ## Prüfplan für die persönliche Geräteabnahme
