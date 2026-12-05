@@ -1,5 +1,11 @@
 # Testplan
 
+## Phase 02 · Designsystem und Navigation
+
+Den Testbuild mit `VITE_APP_ENV=test npm run check` erstellen. `npm run test:e2e` prüft Dashboard und Analyse bei 320×844, 390×844, 1024×768 und 1194×834, die Touchziele bei beiden iPhone-Breiten, Kontrast in Hell/Dunkel mit vier Akzenten, reduzierte Bewegung, Darstellungsdialog und Offline-Kaltstart. Die drei visuellen Varianten sichern isolierte Karten und Navigation in Linux-Chromium. Bei Abweichungen die erwarteten und aktuellen Bilder sowie den Differenzbildschirm im CI-Artefakt prüfen. Baselines nur nach Sichtvergleich anpassen.
+
+CI baut zusätzlich die Produktionskonfiguration und prüft auf fehlende synthetische Vorschauinhalte. Der Datenbankjob verwendet eine frische PostgreSQL-Instanz mit PostgREST und führt seine Sitzungsregression mit echten Browser-Cookies aus. Physische Geräteprüfung und lokale CDP-Messung getrennt protokollieren. [Prüfergebnisse und Geräteanleitung](../reports/PHASE-02-REPORT.md)
+
 ## Aktualisierung vom 01.12.2026
 
 Der aktuelle Prüfumfang und die tatsächlich ausgeführten Tests stehen im [Phase-01-Bericht](../reports/PHASE-01-REPORT.md).

@@ -1,5 +1,17 @@
 # Entscheidungen
 
+## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
+
+Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
+
+## 05.12.2026 · Vorläufige Materialfreigabe V3.0
+
+Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen. Die persönliche Dashboard-Begutachtung ist dokumentiert. Die ausstehenden V3-Gerätetests werden separat erfasst.
+
+## Persönliche Freigabe · 04.12.2026
+
+Der Projektinhaber hat Phase 02 – Designsystem nach Vorlage der unabhängigen Qualitätskontrolle persönlich abgenommen. Geprüfter Implementierungsstand: `49f9534`. Für die sechs manuellen Prüfschritte wurden keine gerätebezogenen Einzelresultate gemeldet. PR #2 ist offen. Phase 03 benötigt eine eigene Freigabe.
+
 ## Persönliche Abnahme · 04.12.2026
 
 Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.

@@ -1,5 +1,33 @@
 # Master-Checkliste
 
+## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
+
+Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
+
+## Verbindliche Nachprüfung in Phase 10 · Liquid Glass V3.0
+
+Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
+
+- [ ] Alle 17 Oberflächen gegen die acht Materialoriginale und die jeweils verfügbaren freigegebenen Screen-Originale vergleichen. Fehlende Einzelvorlagen und Grenzen des Vergleichs ausweisen.
+- [ ] Materialwirkung, Hintergrundmotive, Ausschnitt und Unschärfe in Hell und Dunkel abstimmen.
+- [ ] Lichtbrechung, Reflexionen, Transparenz und Tiefenwirkung anhand der Originale nachprüfen.
+- [ ] Dezent, Ausgewogen und Intensiv auf identischem Motiv unterscheiden und die Konsistenz über alle 17 Oberflächen prüfen.
+- [ ] Rendering und Navigation auf physischem iPhone und iPad messen; als Vergleich den dokumentierten Chromium-Verlauf 84,6 → 109,0 ms bei 1194×834 heranziehen.
+- [ ] Abschließende Designoptimierung dokumentieren und zur persönlichen visuellen Abnahme vorlegen.
+
+**Phase 02:** Material vorläufig akzeptiert. Persönliche Abnahme erteilt. Einzelbefunde zur physischen V3-Geräteprüfung sind nicht übermittelt.
+
+## Persönliche Freigabe · 04.12.2026
+
+Der Projektinhaber hat Phase 02 – Designsystem nach Vorlage der unabhängigen Qualitätskontrolle persönlich abgenommen. Geprüfter Implementierungsstand: `49f9534`. Für die sechs manuellen Prüfschritte wurden keine gerätebezogenen Einzelresultate gemeldet. PR #2 ist offen. Phase 03 benötigt eine eigene Freigabe.
+
+## Phase 02 · Unabhängige Kontrolle am 04.12.2026
+
+- [x] Implementierung, Referenzbestand, sechs Vergleichsbilder, CI und Testdeployment auf `49f9534` abgeglichen.
+- [x] Technische Designsystemkriterien und Phase-01-Regression im geprüften Umfang belegt.
+- [ ] Persönliche Prüfung der iPad- und iPhone-PWA einschließlich Glaswirkung, Bedienbarkeit und Leistung.
+- [x] Persönliche Freigabe von Phase 02. [Prüfbericht](../reports/PHASE-02-REPORT.md)
+
 ## Persönliche Abnahme · 04.12.2026
 
 Der Projektinhaber hat Phase 01 auf Grundlage des Abschlussberichts persönlich abgenommen. Der iPad-Systemhinweis beim Offline-Start ist als nicht blockierende Auffälligkeit akzeptiert. Die Ursachenuntersuchung bleibt offen. Phase 02 (Designsystem) ist freigegeben. Die persönliche Freigabe für Phase 03 steht aus.
@@ -79,6 +107,15 @@ Die großen Anforderungsgruppen bleiben offen, bis alle Unteranforderungen gepr�
 - [ ] VP-02-009 — Siehe DATABASE.md.
 
 ## 03 Design und Navigation
+
+Phase-02-Nachweise auf der geschützten Designvorschau
+
+- [x] VP-03-001, VP-03-008 im geprüften Systemumfang — Hell/Dunkel/Automatik, drei Glasintensitäten, gespeicherter Vereinsakzent und geprüfte Kontraste für Text, Fokus und Auswahl.
+- [x] VP-03-002, VP-03-004 im Vorschauumfang — fünf Ziele, iPad-Seitenleiste, iPhone-Bottom-Navigation, Dashboard-/Analysegeometrie auf vier Viewports, geprüfte Touchziele ab 44 CSS-px bei 320/390 px.
+- [x] VP-03-003, VP-03-005 im Layoutumfang — Ein-/Ausstieg der Fokusansicht, Dialogfokus und abgeschaltete Dialoganimation per OS oder Geräteeinstellung.
+
+Persönliche Geräteabnahme und fachliche Integration sind weiterhin Teil der jeweiligen Gesamtanforderung. [Nachweise und Geräteanleitung](../reports/PHASE-02-REPORT.md)
+
 - [ ] VP-03-001 — Apple Liquid Glass, clean, hell/dunkel/automatisch, Vereinsakzent konfigurierbar, semantische Bewertungsfarben unabhängig davon.
 - [ ] VP-03-002 — Dashboard, Spiele, Analysen, Team, Einstellungen. iPad Querformat primär mit Sidebar, iPhone Hochformat mit schwebender Bottom-Navigation, Desktop responsive.
 - [ ] VP-03-003 — Live-Erfassung im Fokusmodus, iPad ohne Scrollen, iPhone vollständig erfassbar.

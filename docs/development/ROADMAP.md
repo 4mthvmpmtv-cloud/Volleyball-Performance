@@ -1,10 +1,10 @@
 # Roadmap · Elf Phasen des Masterauftrags
 
-Phase 01 ist in Entwicklung. Die Quellenfassungen enthalten jeweils einen zehnstufigen Planungsvorschlag. Für die Projektsteuerung gilt die ausdrücklich vorgegebene Elfphasenfolge. Fachliche Unterschiede und die zeitliche Einordnung der erweiterten Trainings- und Trackingvorgaben sind im [Spezifikationsindex](../spec/README.md) dokumentiert. Vor Phase 02 prüft der Projektinhaber den Bericht für Phase 01.
+Phase 01 ist persönlich abgenommen. Phase 02 ist in Entwicklung. Die Quellenfassungen enthalten jeweils einen zehnstufigen Planungsvorschlag. Für die Projektsteuerung gilt die ausdrücklich vorgegebene Elfphasenfolge. Fachliche Unterschiede und die zeitliche Einordnung der erweiterten Trainings- und Trackingvorgaben sind im [Spezifikationsindex](../spec/README.md) dokumentiert. Die persönliche Abnahme von Phase 01 ist im Entscheidungsregister dokumentiert.
 
 | Phase | Lieferumfang | Abnahme |
 |---|---|---|
-| 01 | Repo, Grundstack, PWA, Dexie, Migrationen, serverseitiger Vereinszugang und automatisierte Prüfungen | N11 lokal einschließlich Tag 31, API, RLS und PWA geprüft. Gehostete Integration, physische Geräteprüfung und persönliche Abnahme offen. |
+| 01 | Repo, Grundstack, PWA, Dexie, Migrationen, serverseitiger Vereinszugang und automatisierte Prüfungen | N11, API, RLS, PWA, gehostete HTTP-Prüfung und physische Geräteprüfungen bestanden. Persönlich abgenommen. |
 | 02 | Designsystem, Navigation, responsive Shell | Light/Dark, Touch, iPad/iPhone/Desktop |
 | 03 | Vereine, Teams, Kader, Saisons, Gegner, Messwerte | Historie, Kaderwechsel und bestätigte Gastspielerregeln |
 | 04 | Spiele, Turniere, Regeln, Aufstellung | Setup, Schnellstart, Mixed, Satzwechsel |
