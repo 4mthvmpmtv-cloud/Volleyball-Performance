@@ -1,5 +1,15 @@
 # Master-Checkliste
 
+Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
+
+## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
+
+- [x] Phase-02-Merge mit erhaltener Historie und grüner Merge-CI kontrolliert.
+- [x] Testmigration 20261205162659 sowie RLS und Funktionsrechte nach Ausführung geprüft.
+- [x] Mandanten A und B über die reguläre Datenbank-RPC mit separaten Gerätesitzungen lesen und schreiben, fremde Zuordnung ablehnen und alte Revision als Konflikt erkennen.
+- [ ] Gleiche Pfade über die bereitgestellte Vercel-API bestätigen.
+- [ ] Persönliche Geräteabnahme auf iPad und iPhone.
+
 ## 05.12.2026 · Unabhängige Prüfung P03-MV
 - [x] Phase-03-Vorschau für den geprüften Implementierungscommit aa6743d im geschützten Testprojekt bereitgestellt.
 - [x] Vorhandene CI-Nachweise am Commit und zwei aktive synthetische Vereinsfreigaben kontrolliert.

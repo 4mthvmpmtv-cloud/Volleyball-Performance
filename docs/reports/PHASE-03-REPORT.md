@@ -1,5 +1,15 @@
 # Phase 03 · Mannschafts- und Spielerverwaltung
 
+Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
+
+## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
+
+Der Merge-Commit ebe5a2fb231290552d253d1a2b912522a5a8f88a auf develop hat die Eltern 639a950 und b5a6ed6. Beide Jobs (verify, database) im [Lauf 47546779476](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47546779476) sind erfolgreich. PR #3 bleibt offen.
+
+Die unveränderte Migrationsquelle (Git-Blob 1081c6c7d8e6859488c21a5fdb5b614650bcf9ab) wurde im Testprojekt cpwnbzumbysoaxvcbcoo angewendet. Die Historie enthält die bisherigen fünf Versionen und die neue Version 20261205162659 club_rosters. RLS ist aktiv und erzwungen. anon, authenticated und service_role besitzen keine direkten Lese- oder Schreibrechte an der Tabelle. Von diesen drei Rollen darf ausschließlich service_role die RPC aufrufen.
+
+Eine zurückgerollte Prüfung im gehosteten PostgreSQL hat zwei temporäre synthetische Vereine getrennt autorisiert. Unter service_role wurden über die reguläre RPC beide Vereinsbestände geschrieben und getrennt gelesen. Eine fremde Vereins-/Gerätebindung ergab scope und eine veraltete Revision conflict. Der Bestand von B blieb intakt. Diese Datenbankprüfung umfasst weder Vercel-Cookies noch den HTTP-Endpunkt. Die dauerhaften Geräte-Testvereine wurden dabei nicht verändert.
+
 ## Unabhängige Prüfung · 05.12.2026
 
 **Abnahme zurückgestellt.** Die Oberfläche lädt vom geschützten Branch-Alias. Die gehostete Kaderverwaltung ist am geprüften Implementierungsstand aa6743d nicht benutzbar.

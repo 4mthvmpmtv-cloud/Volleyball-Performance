@@ -1,4 +1,6 @@
 # Phase 03 · Persönliche Geräteprüfung
+
+Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
 Stand 05.12.2026. Alle folgenden Fälle sind offen. Erst beginnen, wenn GPT Work den behobenen Roster-Endpunkt, die Testmigration und den geschützten Lese-/Schreibpfad für beide Vereine bestätigt. Im Protokoll pro Zeile Gerät, OS, Safari/PWA, geprüften Commit, Ergebnis und Abweichung festhalten. Ein Browser-Viewport ersetzt keinen Gerätetest.
 
 [Geschützte Mannschaftsverwaltung öffnen](https://volleyball-performance-test-git-f-77a37d-volleyball-performance.vercel.app/#app/team). Mit dem bestehenden Vercel-Zugang anmelden. Vereins-ID und Schlüssel sind getrennt privat übergeben. Die beiden [gültigen Kaderzeilen](testdaten/P03-Kader.csv) und die [Datei mit einer ungültigen Zeile](testdaten/P03-Teilimport-ungueltig.csv) vorab auf das Gerät laden. Beide Vereine enthalten ausschließlich synthetische Testdaten.

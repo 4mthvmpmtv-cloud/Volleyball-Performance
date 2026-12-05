@@ -1,5 +1,9 @@
 # Entscheidungen
 
+## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
+
+Beide persönlichen Freigaben wurden ausgeführt. PR #2 wurde per Merge-Commit mit beiden Eltern nach develop integriert. Die additive Migration 20261205162659 wurde ausschließlich im bestehenden Testprojekt cpwnbzumbysoaxvcbcoo ausgeführt und registriert. PR #3 bleibt bis zur persönlichen Abnahme offen.
+
 ## 05.12.2026 · Infrastruktur und Integration Phase 03
 Das bestehende Vercel-Testprojekt baut jetzt auch feature/phase-03-team-management als geschützte Preview. APP_ORIGIN ist auf diesen Preview-Branch begrenzt. Zwei neue synthetische Vereinszugänge dienen der Abnahme. Das gehostete Datenbankschema benötigt die gesonderte Migrationsfreigabe. Integration in Reihenfolge PR #2, danach PR #3: bei Freigabe #2 mit historienerhaltendem Merge nach develop übernehmen und den verbleibenden Diff von #3 erneut prüfen. Die vorherige persönliche Designabnahme und die Startfreigabe für Phase 03 sind im Register getrennt von der Merge-Freigabe geführt. Gastspieler bleiben gemäß P11 im Turniermodul. Die Materialfeinabstimmung bleibt Phase 10.
 

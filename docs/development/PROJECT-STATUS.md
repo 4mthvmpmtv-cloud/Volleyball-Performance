@@ -1,5 +1,11 @@
 # Projektstatus
 
+Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
+
+## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
+
+Phase 02 ist in develop integriert (ebe5a2f). Die beiden Jobs der [Merge-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47546779476) sind erfolgreich. Phase 03 hat die Datenbankprüfung im Testprojekt bestanden. Die gehostete API-Prüfung und die persönliche Geräteabnahme sind offen.
+
 ## 05.12.2026 · Phase 03 in unabhängiger Prüfung
 Die geschützte Branchenvorschau für aa6743d ist bereitgestellt. Die Startseite antwortet mit HTTP 200 und der Sitzungsendpunkt ohne Gerätesitzung mit 401. Die Mannschafts-API scheitert beim Laden mit HTTP 500. [Befund und Zuständigkeit](../reports/PHASE-03-REPORT.md) · [Nachbesserungsauftrag](tasks/P03-MV-N01.md). Physische Abnahme ausstehend.
 
