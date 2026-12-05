@@ -1,5 +1,8 @@
 # Projektstatus
 
+## 05.12.2026 · Phase 03 in unabhängiger Prüfung
+Die geschützte Branchenvorschau für aa6743d ist bereitgestellt. Die Startseite antwortet mit HTTP 200 und der Sitzungsendpunkt ohne Gerätesitzung mit 401. Die Mannschafts-API scheitert beim Laden mit HTTP 500. [Befund und Zuständigkeit](../reports/PHASE-03-REPORT.md) · [Nachbesserungsauftrag](tasks/P03-MV-N01.md). Physische Abnahme ausstehend.
+
 ## Phase 03 · Implementierung und Nachweise
 
 Der Entwicklungsbranch enthält Mannschaften, Saisons, Kader, Profile und datierte Athletik, Gegner sowie CSV-Vorschau und kontrollierte Dublettenpflege. Die gehostete Prüfung und die persönliche Geräteabnahme sind im [Phase-03-Bericht](../reports/PHASE-03-REPORT.md) beschrieben.

@@ -1,5 +1,14 @@
 # Master-Checkliste
 
+## 05.12.2026 · Unabhängige Prüfung P03-MV
+- [x] Phase-03-Vorschau für den geprüften Implementierungscommit aa6743d im geschützten Testprojekt bereitgestellt.
+- [x] Vorhandene CI-Nachweise am Commit und zwei aktive synthetische Vereinsfreigaben kontrolliert.
+- [ ] Hosted-Endpunkt für Kader lesen/schreiben, Mandantentrennung und Revisionskonflikt auf der Test-Origin bestätigen. HTTP 500 beim Start der Funktion blockiert diese Prüfung.
+- [ ] Additive Testmigration bestätigen und tatsächliche Registrierung, RLS und Funktionsrechte nach Ausführung prüfen.
+- [ ] Physische Prüfung auf iPad und iPhone und persönliche Abnahme. [Geräteprotokoll](../reports/PHASE-03-GERAETETESTS.md).
+
+VP-04-001 bis VP-04-007 bleiben bis zur jeweils erforderlichen Prüfung offen. Der turniergebundene Teil von VP-04-006 ist P11 zugeordnet.
+
 ## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
 
 Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
