@@ -1,5 +1,10 @@
 # Changelog
 
+## Phase 03 · Mannschafts- und Spielerverwaltung
+
+- Vereinsgebundene Mannschaften, Saisons, Kader und Gegner. Stabile Spielerprofile mit archivierter Historie und datierten Athletikmessungen.
+- CSV-Vorschau, Saisonübernahme, bestätigte Dublettenpflege und verschlüsselter Offline-Entwurf.
+
 ## Phase 02 · Liquid Glass V3.0
 
 - Fotorealistische Volleyballmotive mit einstellbarer Unschärfe und Abdunklung für Dashboard und Analyse. Die lokale Auswahl und die Motive funktionieren offline.

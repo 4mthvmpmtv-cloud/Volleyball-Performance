@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Phase 03 · Implementierung und Nachweise
+
+Der Entwicklungsbranch enthält Mannschaften, Saisons, Kader, Profile und datierte Athletik, Gegner sowie CSV-Vorschau und kontrollierte Dublettenpflege. Die gehostete Prüfung und die persönliche Geräteabnahme sind im [Phase-03-Bericht](../reports/PHASE-03-REPORT.md) beschrieben.
+
 ## Phase 03 · Startfreigabe am 05.12.2026
 
 Phase 02 ist persönlich abgenommen. Phase 03 Mannschaftsverwaltung ist freigegeben. Der [Codex-Auftrag P03-MV](tasks/P03-MV.md) liegt im Branch `feature/phase-03-team-management` auf Basis von `b5a6ed6`. Die Implementierung und ihre Tests stehen aus. PR #2 bleibt offen. Die optische Feinabstimmung ist weiterhin Phase 10 zugeordnet.

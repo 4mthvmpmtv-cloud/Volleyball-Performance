@@ -1,5 +1,9 @@
 # Logisches Datenmodell (Entwurf, keine ausgeführte Migration)
 
+## Implementierungsstand Phase 03
+
+Die additive Migration `20261205162659_club_rosters.sql` führt einen revisionsgebundenen Kaderbestand je Verein ein. Das gemeinsame Schema enthält Mannschaften, Saisons, Spieler, Zuordnungen, Messungen und Gegner als typisierte Entitäten mit stabilen UUIDs. Der Vereins-FK, erzwungene RLS und eine nur für die Serverrolle freigegebene RPC trennen Bestände. Der Server prüft Referenzen und unveränderliche Historie vor dem atomaren Revisionswechsel. [Phase-03-Bericht](../reports/PHASE-03-REPORT.md)
+
 ## Aktualisierung vom 01.12.2026
 
 Die im Testprojekt registrierten Versionen lauten 20261201135835 und 20261201135853. Beide Dateien sind inhaltlich unverändert zum Stand 3963386. Die Tabelle device_sessions und beide Vereinstabellen erzwingen RLS. Die Browserrollen haben keine direkten Tabellenrechte.

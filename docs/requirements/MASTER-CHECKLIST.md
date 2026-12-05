@@ -126,6 +126,8 @@ Persönliche Geräteabnahme und fachliche Integration sind weiterhin Teil der je
 - [ ] VP-03-008 — Siehe DESIGN-SYSTEM.md.
 
 ## 04 Mannschaften und Spieler
+
+Der Phase-03-Bericht ordnet die lokalen Nachweise zu Mannschaft und Saison, stabiler Profil-ID, Athletik, CSV-Vorschau und Vereinsgrenzen zu. Gastspieler bleiben an das Turniermodul gebunden. Gehostete Prüfung und Geräteabnahme stehen aus. [Phase-03-Nachweise](../reports/PHASE-03-REPORT.md)
 - [ ] VP-04-001 — Mehrere Vereine/Mannschaften, zentraler Wechsel, Kader je Saison, aktive/inaktive Spieler, Suche, historische Profile archivieren statt unbedacht löschen; Datenschutzlöschung gesondert.
 - [ ] VP-04-002 — Vor-/Nachname, optional Anzeigename, Nummer, Bild, regelrelevante Geschlechtskategorie, Haupt-/Nebenpositionen AA, MB, DIA, Z, L, UNI.
 - [ ] VP-04-003 — Tatsächliche Rolle spielbezogen; Libero optional.
