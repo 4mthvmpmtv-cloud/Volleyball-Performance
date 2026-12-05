@@ -1,5 +1,27 @@
 # Phase 02 · Entwicklungsbericht für GPT Work
 
+## Unabhängige V3.0-Abschlussprüfung · 05.12.2026
+
+Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
+
+PR #2 war offen und im Entwurf nach develop. Geprüfter Implementierungsstand und READY-Deployment: `3c7781a97f592709e675750a16f9da5c6007587d`. Push- und PR-CI erfolgreich. Die vorhandenen Codex-Nachweise umfassen 20 Unit- und 23 allgemeine Chromium-Fälle, dienstgebundene Datenbank-/Sitzungsprüfungen sowie die separat berichtete WebKit-Stichprobe auf Linux. Umfangreiche Testläufe wurden nicht wiederholt. [Push-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47425720646) · [PR-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47425732918)
+
+Acht Original-PNGs (drei iPad, fünf iPhone), zwölf Chromium-Aufnahmen und drei eigenständige WebP-Motive wurden gesichtet und mit dem Auswahlmodell abgeglichen. Alle drei Fotos und Neutral sind im Darstellungsdialog vorgesehen. Gegenüber den Originalen unterscheiden sich Bildausschnitt, Licht, Reflexkanten, Materialstärke und räumliche Tiefe. Die Brechung ist eine CSS-Annäherung. Die Materialreferenzen allein erlauben keinen vollständigen Originalvergleich aller 17 Fachoberflächen. [Codex-Nachweise und Bildmatrix](LIQUID-GLASS-V3.md)
+
+Im lokalen Chromium-Vergleich Dunkel/Intensiv, je zehn Wechsel Dashboard/Spielbetrieb, stieg der Navigationsmedian bei 1194×834 von 84,6 auf 109,0 ms (rund 85 → 109 ms, +24,4 ms bzw. +28,8 %). Maximum 182,6 ms. Bei 390×844 stieg der Median von 60,5 auf 70,5 ms. Gemessen wurde bis zum sichtbaren Ziel plus zwei Animationsframes. Keine Long Tasks ab 50 ms im Lauf. Die Messung begründet eine gezielte Geräteprüfung; sie belegt keine Safari-Leistung auf physischer Hardware.
+
+### Persönliche Geräteprüfung · offen
+
+Auf iPad quer und iPhone hochkant dieselben Schritte separat durchführen. Je Gerät Modell, OS, Safari oder installierte PWA, Datum und Ergebnis je Schritt festhalten.
+
+1. [Dashboard](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/dashboard) öffnen. Auf dem iPad die Seitenleiste, auf dem iPhone die untere Leiste bedienen und scrollen. Erwartet: aktive Auswahl sichtbar, Inhalte und Touchziele erreichbar.
+2. Über **Mehr → Darstellung** nacheinander **Volleyball am Hallenboden**, **Beleuchtete Halle**, **Angriff am Netz** und **Neutral** wählen. Zum Dashboard zurückkehren. Erwartet: passendes Motiv bzw. neutrale Fläche; Unschärfe (0–16 px) und Abdunklung (0–60 %) verändern das gewählte Foto.
+3. Auf demselben Motiv Hell/Dunkel und die drei Glasstufen durchschalten. Automatik mit einem Wechsel der Systemdarstellung prüfen. Erwartet: Einstellung wirksam, Text, Fokus und Auswahl auch über hellem Boden lesbar. Bei aktivierter reduzierter Transparenz ist das Ausblenden der Fotofläche vorgesehen. [Sechs Materialvarianten direkt vergleichen](https://volleyball-performance-test-git-f-11d628-volleyball-performance.vercel.app/#design/material).
+4. In Dunkel/Intensiv zehnmal zwischen Dashboard und Spielbetrieb wechseln und den Darstellungsdialog wiederholt öffnen und schließen. Erwartet: jeder Tipp wird verarbeitet; reproduzierbare Hänger, verspätete Eingaben oder Scrollruckler mit Gerät und Motiv protokollieren.
+5. In der **installierten Phase-02-PWA** online Motiv und Glasstufe speichern. Flugmodus aktivieren, WLAN ausschalten, App vollständig schließen und über das Symbol neu öffnen. Erwartet: Oberfläche, Motiv und Einstellungen bleiben verfügbar; der Live-Fokus bleibt neutral. Nach Wiederverbindung aktualisiert sich der Status.
+
+Endgültige persönliche Phase-02-Abnahme und Mergeentscheidung stehen aus. Einzelne Gerätetestpunkte gelten erst nach ausdrücklicher Rückmeldung als bestanden.
+
 Der aktuelle Stand zur verbindlichen Materialumsetzung, zur Zwölf-Bilder-Matrix und zu den technischen Prüfungen liegt im [Entwicklungsbericht Liquid Glass V3.0](LIQUID-GLASS-V3.md).
 
 ## Nachbesserung des Glasmaterials

@@ -1,5 +1,18 @@
 # Master-Checkliste
 
+## Verbindliche Nachprüfung in Phase 10 · Liquid Glass V3.0
+
+Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
+
+- [ ] Alle 17 Oberflächen gegen die acht Materialoriginale und die jeweils verfügbaren freigegebenen Screen-Originale vergleichen. Fehlende Einzelvorlagen und Grenzen des Vergleichs ausweisen.
+- [ ] Materialwirkung, Hintergrundmotive, Ausschnitt und Unschärfe in Hell und Dunkel abstimmen.
+- [ ] Lichtbrechung, Reflexionen, Transparenz und Tiefenwirkung anhand der Originale nachprüfen.
+- [ ] Dezent, Ausgewogen und Intensiv auf identischem Motiv unterscheiden und die Konsistenz über alle 17 Oberflächen prüfen.
+- [ ] Rendering und Navigation auf physischem iPhone und iPad messen; als Vergleich den dokumentierten Chromium-Verlauf 84,6 → 109,0 ms bei 1194×834 heranziehen.
+- [ ] Abschließende Designoptimierung dokumentieren und zur persönlichen visuellen Abnahme vorlegen.
+
+**Phase 02:** Material vorläufig akzeptiert. Physische V3-Geräteprüfung und endgültige persönliche Entscheidung offen.
+
 ## Persönliche Freigabe · 04.12.2026
 
 Der Projektinhaber hat Phase 02 – Designsystem nach Vorlage der unabhängigen Qualitätskontrolle persönlich abgenommen. Geprüfter Implementierungsstand: `49f9534`. Für die sechs manuellen Prüfschritte wurden keine gerätebezogenen Einzelresultate gemeldet. PR #2 ist offen. Phase 03 benötigt eine eigene Freigabe.

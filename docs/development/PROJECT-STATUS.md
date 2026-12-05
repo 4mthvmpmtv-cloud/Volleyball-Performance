@@ -1,5 +1,11 @@
 # Projektstatus
 
+## V3.0 · Bereit zur persönlichen Geräteprüfung · 05.12.2026
+
+Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
+
+Prüfstand `3c7781a`, PR #2 offen. Die physischen V3-Prüfungen und die endgültige persönliche Entscheidung stehen aus. Im lokalen Chromium-Vergleich Dunkel/Intensiv, je zehn Wechsel Dashboard/Spielbetrieb, stieg der Navigationsmedian bei 1194×834 von 84,6 auf 109,0 ms (rund 85 → 109 ms, +24,4 ms bzw. +28,8 %). Maximum 182,6 ms. Bei 390×844 stieg der Median von 60,5 auf 70,5 ms. Gemessen wurde bis zum sichtbaren Ziel plus zwei Animationsframes. Keine Long Tasks ab 50 ms im Lauf. Die Messung begründet eine gezielte Geräteprüfung; sie belegt keine Safari-Leistung auf physischer Hardware. [Prüfbericht und Anleitung](../reports/PHASE-02-REPORT.md)
+
 ## Phase 02 · Liquid Glass V3.0
 
 Die acht Materialoriginale sind visuell abgeglichen. Der Entwurfs-PR enthält das zentrale Materialsystem mit drei lokal wählbaren Volleyballmotiven, einstellbarer Unschärfe und Abdunklung und zwölf Vergleichsaufnahmen. Die erneute Geräte- und Sichtprüfung steht aus. [V3.0-Entwicklungsbericht](../reports/LIQUID-GLASS-V3.md) · [Entwurfs-PR #2](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/pull/2)
