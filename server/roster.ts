@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { z } from 'zod'
-import { allowsOrigin, readSessionTokenHash, sessionResponse } from './session.ts'
-import { emptyRoster, preservesHistory, rosterSchema, type Roster, type RosterEnvelope } from '../src/features/teams/model.ts'
+import { allowsOrigin, readSessionTokenHash, sessionResponse } from './session.js'
+import { emptyRoster, preservesHistory, rosterSchema, type Roster, type RosterEnvelope } from '../src/features/teams/model.js'
 
 const mutationSchema = z.strictObject({
   organizationId: z.uuid(), deviceId: z.uuid(), revision: z.number().int().min(0).max(2147483646),

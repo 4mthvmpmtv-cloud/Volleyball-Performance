@@ -1,10 +1,10 @@
 import { readFile } from 'node:fs/promises'
 import { buffer } from 'node:stream/consumers'
 import { preview } from 'vite'
-import { createSessionHandler } from '../../server/session.ts'
-import { createRosterHandler, createSupabaseRosterStore } from '../../server/roster.ts'
-import { createSupabaseSessionStore } from '../../server/supabase.ts'
-import { localPostgrestClient } from './localPostgrest.ts'
+import { createSessionHandler } from '../../server/session.js'
+import { createRosterHandler, createSupabaseRosterStore } from '../../server/roster.js'
+import { createSupabaseSessionStore } from '../../server/supabase.js'
+import { localPostgrestClient } from './localPostgrest.js'
 
 // Test-only adapter for the same Web Request handler used by Vercel.
 const { TEST_PREVIEW_CERT, TEST_PREVIEW_KEY } = process.env

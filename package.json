@@ -8,6 +8,8 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "lint": "eslint .",
+    "test:api-build": "tsc -p tsconfig.api-test.json && node .api-test/tests/support/apiSmoke.js",
+    "pretest": "npm run test:api-build",
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
