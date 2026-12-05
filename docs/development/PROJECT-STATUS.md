@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Phase 03 · Startfreigabe am 05.12.2026
+
+Phase 02 ist persönlich abgenommen. Phase 03 Mannschaftsverwaltung ist freigegeben. Der [Codex-Auftrag P03-MV](tasks/P03-MV.md) liegt im Branch `feature/phase-03-team-management` auf Basis von `b5a6ed6`. Die Implementierung und ihre Tests stehen aus. PR #2 bleibt offen. Die optische Feinabstimmung ist weiterhin Phase 10 zugeordnet.
+
 ## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
 
 Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
