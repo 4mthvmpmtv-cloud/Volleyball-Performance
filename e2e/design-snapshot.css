@@ -1,0 +1,7 @@
+/* Keep the labels' layout while excluding platform-dependent glyph rendering. */
+.vp-destinations span,
+.vp-material-sample h3,
+.vp-material-stage .vp-card h2,
+.vp-material-value {
+  color: transparent !important;
+}

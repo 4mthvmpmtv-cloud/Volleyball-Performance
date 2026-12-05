@@ -1,5 +1,25 @@
 # Changelog
 
+## Phase 03 · Mannschafts- und Spielerverwaltung
+
+- Vereinsgebundene Mannschaften, Saisons, Kader und Gegner. Stabile Spielerprofile mit archivierter Historie und datierten Athletikmessungen.
+- CSV-Vorschau, Saisonübernahme, bestätigte Dublettenpflege und verschlüsselter Offline-Entwurf.
+
+## Phase 02 · Liquid Glass V3.0
+
+- Fotorealistische Volleyballmotive mit einstellbarer Unschärfe und Abdunklung für Dashboard und Analyse. Die lokale Auswahl und die Motive funktionieren offline.
+- Glasstufen, Kantenlicht und Ringdarstellung anhand der acht Originale überarbeitet. Zwölf Aufnahmen der laufenden App und vier Vorher-Belege sind im Entwicklungsbericht verlinkt.
+
+## Phase 02 · Materialnachbesserung
+
+- Karten, Dialoge und Navigation erhalten eine transparentere Tönung, gerichtete Lichtreflexe und einen stärkeren räumlichen Eindruck. Der aktive Reiter erscheint als Glaslinse.
+- Die geschützte Vergleichsvorschau zeigt Dezent, Ausgewogen und Intensiv jeweils in Hell und Dunkel.
+
+## Phase 02 · 04.12.2026
+
+- In der geschützten Designvorschau füllt die Trendkarte die freie Rasterbreite. „Teamperformance“ bleibt in der zweispaltigen iPhone-Darstellung am natürlichen Wortübergang lesbar.
+- Textakzent und Auswahlkontur bleiben auch mit extremen Vereinsfarben kontrastreich. Chromium prüft Layout, Touchziele, Kontraste und reduzierte Bewegung. CI prüft die Trennung von Test- und Produktionsartefakten.
+
 ## Abschlussstand am 03.12.2026
 
 Die manuelle N11-Prüfung ist abgeschlossen. Das Update auf `v0.1.0+5c1f052` und der anschließende Offline-Kaltstart bestanden auf iPhone und iPad. Der Nachweisverlust wurde in Chrome am PC geprüft. Der technische Rückbau liegt in `d7c2c9a` auf `feature/phase-01-foundation`. Die Testvereine A und B und ihre Nachweise sind bereinigt. Die Listen-RPC wurde mit Migration `20261203211000` entfernt. Historische Zugangsanleitungen sind außer Betrieb. Die unabhängige HTTP-Abschlussprüfung auf der geschützten Branch-Vorschau (Commit `4417ed6`) ist bestanden. Beide kurzlebigen Testvereine sind bereinigt, der temporäre Vercel-Freigabelink ist widerrufen. Phase 01 liegt zur persönlichen Abnahme vor. Ergebnisse stehen im [Prüfbericht](docs/reports/PHASE-01-REPORT.md).

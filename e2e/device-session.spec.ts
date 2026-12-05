@@ -9,6 +9,7 @@ test.use({ trace: 'off' })
 
 async function authorize(page: Page) {
   await page.goto('/')
+  await expect(page.getByText('Gerät ohne gültige Freigabe')).toBeVisible()
   const grant = await page.evaluate(async (id) => {
     const response = await fetch('/api/session', {
       method: 'POST',
@@ -44,11 +45,11 @@ test('renews an expired cookie once across tabs and keeps private cookies and de
   expect(originalSessionExpires).toBeLessThan(originalProofExpires)
   expect(originalSessionExpires - Date.now() / 1000).toBeLessThanOrEqual(24 * 60 * 60)
 
-  await context.clearCookies({ name: sessionCookie })
   let renewals = 0
   context.on('request', (request) => {
     if (new URL(request.url()).searchParams.get('renew') === '1') renewals++
   })
+  await context.clearCookies({ name: sessionCookie })
   const otherTab = await context.newPage()
   await Promise.all([page.reload(), otherTab.goto('/')])
   for (const tab of [page, otherTab]) {

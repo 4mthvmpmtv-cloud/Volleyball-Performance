@@ -21,7 +21,7 @@ export function configureSessionStore(environment: NodeJS.ProcessEnv) {
     },
   })
 
-  return { appOrigin, store: createSupabaseSessionStore(client) }
+  return { appOrigin, client, store: createSupabaseSessionStore(client) }
 }
 
 export function createSupabaseSessionStore(client: SupabaseClient): SessionStore {
