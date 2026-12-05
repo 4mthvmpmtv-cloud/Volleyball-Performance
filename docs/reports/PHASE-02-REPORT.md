@@ -1,5 +1,9 @@
 # Phase 02 · Entwicklungsbericht für GPT Work
 
+## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
+
+Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
+
 ## Unabhängige V3.0-Abschlussprüfung · 05.12.2026
 
 Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
@@ -20,7 +24,7 @@ Auf iPad quer und iPhone hochkant dieselben Schritte separat durchführen. Je Ge
 4. In Dunkel/Intensiv zehnmal zwischen Dashboard und Spielbetrieb wechseln und den Darstellungsdialog wiederholt öffnen und schließen. Erwartet: jeder Tipp wird verarbeitet; reproduzierbare Hänger, verspätete Eingaben oder Scrollruckler mit Gerät und Motiv protokollieren.
 5. In der **installierten Phase-02-PWA** online Motiv und Glasstufe speichern. Flugmodus aktivieren, WLAN ausschalten, App vollständig schließen und über das Symbol neu öffnen. Erwartet: Oberfläche, Motiv und Einstellungen bleiben verfügbar; der Live-Fokus bleibt neutral. Nach Wiederverbindung aktualisiert sich der Status.
 
-Endgültige persönliche Phase-02-Abnahme und Mergeentscheidung stehen aus. Einzelne Gerätetestpunkte gelten erst nach ausdrücklicher Rückmeldung als bestanden.
+Die endgültige persönliche Abnahme ist erteilt. Die Mergeentscheidung steht aus. Einzelne Gerätetestpunkte gelten erst nach ausdrücklicher Rückmeldung als bestanden.
 
 Der aktuelle Stand zur verbindlichen Materialumsetzung, zur Zwölf-Bilder-Matrix und zu den technischen Prüfungen liegt im [Entwicklungsbericht Liquid Glass V3.0](LIQUID-GLASS-V3.md).
 

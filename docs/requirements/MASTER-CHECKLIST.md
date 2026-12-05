@@ -1,5 +1,9 @@
 # Master-Checkliste
 
+## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
+
+Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
+
 ## Verbindliche Nachprüfung in Phase 10 · Liquid Glass V3.0
 
 Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
@@ -11,7 +15,7 @@ Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Ma
 - [ ] Rendering und Navigation auf physischem iPhone und iPad messen; als Vergleich den dokumentierten Chromium-Verlauf 84,6 → 109,0 ms bei 1194×834 heranziehen.
 - [ ] Abschließende Designoptimierung dokumentieren und zur persönlichen visuellen Abnahme vorlegen.
 
-**Phase 02:** Material vorläufig akzeptiert. Physische V3-Geräteprüfung und endgültige persönliche Entscheidung offen.
+**Phase 02:** Material vorläufig akzeptiert. Persönliche Abnahme erteilt. Einzelbefunde zur physischen V3-Geräteprüfung sind nicht übermittelt.
 
 ## Persönliche Freigabe · 04.12.2026
 

@@ -1,10 +1,14 @@
 # Projektstatus
 
+## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
+
+Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
+
 ## V3.0 · Bereit zur persönlichen Geräteprüfung · 05.12.2026
 
 Der Projektinhaber hat das Dashboard persönlich begutachtet und die aktuelle Materialoptik für die weitere Entwicklung vorläufig akzeptiert. Die acht freigegebenen Originalreferenzen und das Designregelwerk V3.0 bleiben das verbindliche Endziel. Die abschließende optische Feinabstimmung ist Phase 10 zugeordnet. In Phase 02 sind nur funktionale, sicherheitsrelevante oder erhebliche Performanceprobleme Anlass für Nachbesserungen.
 
-Prüfstand `3c7781a`, PR #2 offen. Die physischen V3-Prüfungen und die endgültige persönliche Entscheidung stehen aus. Im lokalen Chromium-Vergleich Dunkel/Intensiv, je zehn Wechsel Dashboard/Spielbetrieb, stieg der Navigationsmedian bei 1194×834 von 84,6 auf 109,0 ms (rund 85 → 109 ms, +24,4 ms bzw. +28,8 %). Maximum 182,6 ms. Bei 390×844 stieg der Median von 60,5 auf 70,5 ms. Gemessen wurde bis zum sichtbaren Ziel plus zwei Animationsframes. Keine Long Tasks ab 50 ms im Lauf. Die Messung begründet eine gezielte Geräteprüfung; sie belegt keine Safari-Leistung auf physischer Hardware. [Prüfbericht und Anleitung](../reports/PHASE-02-REPORT.md)
+Prüfstand `3c7781a`, PR #2 offen. Die persönliche Abnahme ist erteilt. Die physischen V3-Einzelprüfungen sind ohne Ergebnisrückmeldung dokumentiert. Im lokalen Chromium-Vergleich Dunkel/Intensiv, je zehn Wechsel Dashboard/Spielbetrieb, stieg der Navigationsmedian bei 1194×834 von 84,6 auf 109,0 ms (rund 85 → 109 ms, +24,4 ms bzw. +28,8 %). Maximum 182,6 ms. Bei 390×844 stieg der Median von 60,5 auf 70,5 ms. Gemessen wurde bis zum sichtbaren Ziel plus zwei Animationsframes. Keine Long Tasks ab 50 ms im Lauf. Die Messung begründet eine gezielte Geräteprüfung; sie belegt keine Safari-Leistung auf physischer Hardware. [Prüfbericht und Anleitung](../reports/PHASE-02-REPORT.md)
 
 ## Phase 02 · Liquid Glass V3.0
 
