@@ -1,5 +1,7 @@
 # Verbindliche Agentenanweisungen
 
+Ab 06.12.2026 gilt der [Entwicklungs- und Abnahmeprozess V4.0](docs/development/ENTWICKLUNG-UND-ABNAHME.md). GPT Work entscheidet über Zwischenabnahmen, Merge nach develop und Folgestart. Codex entwickelt und testet. Frühere persönliche Zwischenfreigaben und Geräteprüfungen sind als historische Vorgaben zu lesen.
+
 Vor der Arbeit README, [Übergabe](docs/handover/CODEX_HANDOVER.md), Master-Spezifikation und Checkliste, Architektur, Datenmodell, Designsystem, Roadmap, Entscheidungen, Projektstatus, Phasenbericht und Testplan lesen. Die letzte ausdrückliche Freigabe des Projektinhabers hat Vorrang. Bestehende Änderungen zuerst inventarisieren.
 
 - Jede Phase im zugehörigen Feature-Branch bearbeiten und den Pull Request auf `develop` führen. Kleine, thematisch getrennte Commits verwenden. `main` ist für persönlich freigegebene Versionen reserviert. In diesem Auftrag bleiben Änderungen und Merges auf `main` gesperrt. Phase 02 setzt die ausdrückliche Abnahme von Phase 01 voraus.
@@ -14,4 +16,4 @@ Vor der Arbeit README, [Übergabe](docs/handover/CODEX_HANDOVER.md), Master-Spez
 
 GPT Work führt die Anforderungen und Aufträge, koordiniert Migrationen ausschließlich im bestätigten Testprojekt, überprüft den tatsächlichen Diff und führt die unabhängige Qualitätsprüfung. Codex verantwortet Code, Migrationen, automatisierte Tests und technische Dokumentation im beauftragten Umfang. Nur ein Bearbeiter darf gleichzeitig denselben Code ändern. Bei einem unerwarteten Remote-Commit zuerst den Diff prüfen und die Arbeitspakete abgleichen.
 
-Die Aufträge für Phase 01 stehen unter [docs/development/tasks](docs/development/tasks/). Alle 17 iPad-Freigaben gelten als Gestaltungsgrundlage. Phase 02 beginnt nach persönlicher Freigabe. Physische iPad-/iPhone-Abnahmen getrennt vom technischen Status führen und unabhängige Arbeiten fortsetzen. Sicherheitsentscheidungen, Bewertungsänderungen, Kosten und Freigaben des Produktivbetriebs durch den Projektinhaber entscheiden lassen.
+Die Aufträge für Phase 01 stehen unter [docs/development/tasks](docs/development/tasks/). Alle 17 iPad-Freigaben gelten als Gestaltungsgrundlage. Simulierte Gerätetests und physische Restrisiken getrennt ausweisen. Sicherheitsentscheidungen, Bewertungsänderungen, Kosten und Freigaben des Produktivbetriebs durch den Projektinhaber entscheiden lassen.

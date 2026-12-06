@@ -1,6 +1,6 @@
 # Roadmap · Elf Phasen des Masterauftrags
 
-Phase 01 ist persönlich abgenommen. Phase 02 ist in Entwicklung. Die Quellenfassungen enthalten jeweils einen zehnstufigen Planungsvorschlag. Für die Projektsteuerung gilt die ausdrücklich vorgegebene Elfphasenfolge. Fachliche Unterschiede und die zeitliche Einordnung der erweiterten Trainings- und Trackingvorgaben sind im [Spezifikationsindex](../spec/README.md) dokumentiert. Die persönliche Abnahme von Phase 01 ist im Entscheidungsregister dokumentiert.
+Phase 01 und Phase 02 sind abgenommen. Ab Phase 03 gilt der [autonome Entwicklungszyklus](ENTWICKLUNG-UND-ABNAHME.md). Die Quellenfassungen enthalten jeweils einen zehnstufigen Planungsvorschlag. Für die Projektsteuerung gilt die ausdrücklich vorgegebene Elfphasenfolge. Fachliche Unterschiede und die zeitliche Einordnung der erweiterten Trainings- und Trackingvorgaben sind im [Spezifikationsindex](../spec/README.md) dokumentiert. Die persönliche Abnahme von Phase 01 ist im Entscheidungsregister dokumentiert.
 
 | Phase | Lieferumfang | Abnahme |
 |---|---|---|

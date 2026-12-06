@@ -1,5 +1,9 @@
 # Entscheidungen
 
+## 06.12.2026 · Autonomer Entwicklungsprozess V4.0
+
+Der Projektinhaber delegiert technische, funktionale und visuelle Zwischenabnahmen sowie nachgewiesene Phasenmerges nach develop und den Start der nächsten Phase an GPT Work. Die dauerhaften Infrastrukturfreigaben, Eskalationsgrenzen und finale Produktivfreigabe sind im [verbindlichen Prozess](ENTWICKLUNG-UND-ABNAHME.md) festgehalten.
+
 ## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
 
 Beide persönlichen Freigaben wurden ausgeführt. PR #2 wurde per Merge-Commit mit beiden Eltern nach develop integriert. Die additive Migration 20261205162659 wurde ausschließlich im bestehenden Testprojekt cpwnbzumbysoaxvcbcoo ausgeführt und registriert. PR #3 bleibt bis zur persönlichen Abnahme offen.

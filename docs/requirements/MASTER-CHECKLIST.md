@@ -1,5 +1,9 @@
 # Master-Checkliste
 
+## Laufende Freigabekriterien ab Phase 03
+
+Je Phase den [V4.0-Nachweis](../development/ENTWICKLUNG-UND-ABNAHME.md) führen: geprüfter Commit, Anforderungsabdeckung, automatische Tests, unabhängige Stichprobe, simulierte Gerätebedingungen, tatsächliche Restrisiken, technischer Entscheid und kontrollierter Merge. Frühere offene persönliche Geräteprüfungen werden durch die zugehörigen automatisierten Fälle ersetzt. Der Status „bestanden“ setzt deren tatsächliche Ausführung voraus.
+
 Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
 
 ## 05.12.2026 · Ausgeführte Infrastrukturfreigaben

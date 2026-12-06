@@ -1,5 +1,9 @@
 # Phase 03 · Persönliche Geräteprüfung
 
+## Gültigkeit ab 06.12.2026
+
+Die folgenden Schritte dienen unter V4.0 als Szenarien für Codex und GPT Work. Die persönliche Ausführung entfällt. Automatisierte Ergebnisse, Abdeckungslücken und verbleibende physische Restrisiken sind im Phasenbericht nachzuführen.
+
 Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
 Stand 05.12.2026. Alle folgenden Fälle sind offen. Erst beginnen, wenn GPT Work den behobenen Roster-Endpunkt, die Testmigration und den geschützten Lese-/Schreibpfad für beide Vereine bestätigt. Im Protokoll pro Zeile Gerät, OS, Safari/PWA, geprüften Commit, Ergebnis und Abweichung festhalten. Ein Browser-Viewport ersetzt keinen Gerätetest.
 

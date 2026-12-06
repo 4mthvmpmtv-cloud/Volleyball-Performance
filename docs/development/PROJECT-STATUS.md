@@ -1,5 +1,9 @@
 # Projektstatus
 
+## 06.12.2026 · Phase 03 unter V4.0
+
+Phase 02 ist in develop integriert. Phase 03 steht in der unabhängigen Prüfung. Mit V4.0 übernimmt GPT Work die Zwischenabnahme. Der gehostete A/B-Schreibtest und die automatisierte Abdeckung der bisherigen Geräteprüfschritte sind beauftragt. Ergebnis und Folgephase erst nach Prüfung festhalten.
+
 Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
 
 ## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
