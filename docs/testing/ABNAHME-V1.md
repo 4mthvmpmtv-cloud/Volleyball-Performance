@@ -1,6 +1,6 @@
 # Schlussabnahme Version 1.0 · Spiel- und Turniertag
 
-Version `1.0.0-rc.1` · Testadresse: **noch offen** (siehe Checkpoint) · Alle Daten in der Testumgebung sind erfunden.
+Version `1.0.0-rc.1` · Testadresse: https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app · Alle Daten in der Testumgebung sind erfunden.
 
 ## Installation auf iPad und iPhone
 
@@ -33,9 +33,13 @@ Version `1.0.0-rc.1` · Testadresse: **noch offen** (siehe Checkpoint) · Alle D
 | 17 | Hell, Dunkel, Vereinsfarbe | Gut lesbar | ☐ |
 | 18 | Turnier abschließen | Status „abgeschlossen“ | ☐ |
 
+## Automatisierte Ergebnisse
+
+GitHub-CI vom 07.12.2026 (Stand `3bfa65a`, in `develop` als `eadbd43`): Lint, Unit-Tests, Build, Prüfung des Produktions-Builds, Oberflächentests, `npm audit` sowie Datenbank-, Anmelde-, Kader- und Spiel-Tests in Chromium und WebKit bestanden. Der Spiel-Test läuft nur in Chromium.
+
 ## Noch nicht geprüft
 
-Echte Geräte (iPad, iPhone, Safari), Installation als Home-Bildschirm-App, Teilen-Dialog von iOS, Bedienung während eines laufenden Spiels, Akku und Hallen-WLAN. Bisherige Prüfungen liefen simuliert in Chromium.
+Echte Geräte (iPad, iPhone, Safari), Installation als Home-Bildschirm-App, Teilen-Dialog von iOS, Bedienung während eines laufenden Spiels, Akku und Hallen-WLAN. Bisherige Prüfungen liefen nur simuliert.
 
 ## Bekannte Einschränkungen
 
