@@ -1,5 +1,32 @@
 # Master-Checkliste
 
+## Ergänzung V4.1 vom 07.12.2026
+
+Die [Schlussabnahme-Checkliste](../testing/FINAL-ACCEPTANCE-CHECKLIST.md) ergänzt diese Anforderungsmatrix um konkrete Bedienwege. Je Phase fachliche IDs, automatisierte Ergebnisse und zugehörigen Prüfstand abgleichen. Persönliche Bewertungen bleiben bis zur Schlussabnahme offen.
+
+## Laufende Freigabekriterien ab Phase 03
+
+Je Phase den [V4.0-Nachweis](../development/ENTWICKLUNG-UND-ABNAHME.md) führen: geprüfter Commit, Anforderungsabdeckung, automatische Tests, unabhängige Stichprobe, simulierte Gerätebedingungen, tatsächliche Restrisiken, technischer Entscheid und kontrollierter Merge. Frühere offene persönliche Geräteprüfungen werden durch die zugehörigen automatisierten Fälle ersetzt. Der Status „bestanden“ setzt deren tatsächliche Ausführung voraus.
+
+Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
+
+## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
+
+- [x] Phase-02-Merge mit erhaltener Historie und grüner Merge-CI kontrolliert.
+- [x] Testmigration 20261205162659 sowie RLS und Funktionsrechte nach Ausführung geprüft.
+- [x] Mandanten A und B über die reguläre Datenbank-RPC mit separaten Gerätesitzungen lesen und schreiben, fremde Zuordnung ablehnen und alte Revision als Konflikt erkennen.
+- [ ] Gleiche Pfade über die bereitgestellte Vercel-API bestätigen.
+- [ ] Persönliche Geräteabnahme auf iPad und iPhone.
+
+## 05.12.2026 · Unabhängige Prüfung P03-MV
+- [x] Phase-03-Vorschau für den geprüften Implementierungscommit aa6743d im geschützten Testprojekt bereitgestellt.
+- [x] Vorhandene CI-Nachweise am Commit und zwei aktive synthetische Vereinsfreigaben kontrolliert.
+- [ ] Hosted-Endpunkt für Kader lesen/schreiben, Mandantentrennung und Revisionskonflikt auf der Test-Origin bestätigen. HTTP 500 beim Start der Funktion blockiert diese Prüfung.
+- [ ] Additive Testmigration bestätigen und tatsächliche Registrierung, RLS und Funktionsrechte nach Ausführung prüfen.
+- [ ] Physische Prüfung auf iPad und iPhone und persönliche Abnahme. [Geräteprotokoll](../reports/PHASE-03-GERAETETESTS.md).
+
+VP-04-001 bis VP-04-007 bleiben bis zur jeweils erforderlichen Prüfung offen. Der turniergebundene Teil von VP-04-006 ist P11 zugeordnet.
+
 ## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
 
 Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.
@@ -126,6 +153,8 @@ Persönliche Geräteabnahme und fachliche Integration sind weiterhin Teil der je
 - [ ] VP-03-008 — Siehe DESIGN-SYSTEM.md.
 
 ## 04 Mannschaften und Spieler
+
+Der Phase-03-Bericht ordnet die lokalen Nachweise zu Mannschaft und Saison, stabiler Profil-ID, Athletik, CSV-Vorschau und Vereinsgrenzen zu. Gastspieler bleiben an das Turniermodul gebunden. Gehostete Prüfung und Geräteabnahme stehen aus. [Phase-03-Nachweise](../reports/PHASE-03-REPORT.md)
 - [ ] VP-04-001 — Mehrere Vereine/Mannschaften, zentraler Wechsel, Kader je Saison, aktive/inaktive Spieler, Suche, historische Profile archivieren statt unbedacht löschen; Datenschutzlöschung gesondert.
 - [ ] VP-04-002 — Vor-/Nachname, optional Anzeigename, Nummer, Bild, regelrelevante Geschlechtskategorie, Haupt-/Nebenpositionen AA, MB, DIA, Z, L, UNI.
 - [ ] VP-04-003 — Tatsächliche Rolle spielbezogen; Libero optional.

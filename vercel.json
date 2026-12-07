@@ -1,5 +1,6 @@
 {
   "framework": "vite",
+  "ignoreCommand": "test \"$VERCEL_ENV\" != preview || { test \"$VERCEL_GIT_COMMIT_REF\" != develop && test \"$VERCEL_GIT_COMMIT_REF\" != feature/v1-rapid-release; }",
   "headers": [
     {
       "source": "/(.*)",
@@ -9,7 +10,7 @@
         { "key": "X-Content-Type-Options", "value": "nosniff" },
         {
           "key": "Content-Security-Policy",
-          "value": "default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
+          "value": "default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'"
         }
       ]
     }

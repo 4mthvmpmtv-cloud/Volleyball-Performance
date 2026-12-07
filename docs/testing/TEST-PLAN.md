@@ -1,5 +1,13 @@
 # Testplan
 
+## Ergänzung V4.1 vom 07.12.2026
+
+Vor Übergabe der fertigen Anwendung das vollständige Testprogramm am Releasekandidaten ausführen und die Ergebnisse mit der [Schlussabnahme-Checkliste](FINAL-ACCEPTANCE-CHECKLIST.md) verknüpfen. Pflichtumfang: Unit-, Integrations-, HTTP- und End-to-End-Fälle, Chromium/WebKit, Touch und responsive Viewports, PWA/Offline/Neustart, mehrere Geräte und Vereine, DB-Rechte, Synchronisation, Statistik mit bekannten Sollwerten, PDF-Inhalte, Performance und visuelle Regression aller 17 Oberflächen. Fehlende Bildoriginale und nicht simulierte physische Eigenschaften separat ausweisen.
+
+## Teststrategie ab Phase 03
+
+Pro Phase Vitest und Integrationsfälle anhand der betroffenen Anforderungen auswählen. Playwright prüft Chromium und WebKit, iPad quer, iPhone hochkant, Desktop, Touch-Eingabe und responsive Darstellung. PWA-Neustart, Offlinebetrieb, Netzverlust und Wiederverbindung mit isolierten Browserkontexten prüfen. Mehrere Geräte und Vereine getrennt simulieren. Für geänderte Datenpfade reguläre HTTP-API, DB/RLS, Sitzungen, Revisionskonflikte und Mandantenisolation nachweisen. Für visuelle Änderungen Screenshots mit freigegebenen Vorlagen abgleichen und Abweichungen prüfen. Performance und später PDF-Struktur, Seiteninhalt und vollständige End-to-End-Abläufe überprüfen, sobald der Funktionsumfang existiert. GPT Work übernimmt vorhandene SHA-bezogene Evidenz und prüft risikobasiert nach. Simulierte Geräte kennzeichnen und physische Restrisiken im Bericht führen.
+
 ## Phase 02 · Designsystem und Navigation
 
 Den Testbuild mit `VITE_APP_ENV=test npm run check` erstellen. `npm run test:e2e` prüft Dashboard und Analyse bei 320×844, 390×844, 1024×768 und 1194×834, die Touchziele bei beiden iPhone-Breiten, Kontrast in Hell/Dunkel mit vier Akzenten, reduzierte Bewegung, Darstellungsdialog und Offline-Kaltstart. Die drei visuellen Varianten sichern isolierte Karten und Navigation in Linux-Chromium. Bei Abweichungen die erwarteten und aktuellen Bilder sowie den Differenzbildschirm im CI-Artefakt prüfen. Baselines nur nach Sichtvergleich anpassen.

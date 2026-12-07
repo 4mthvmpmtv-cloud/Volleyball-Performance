@@ -1,5 +1,9 @@
 # Architektur
 
+## Phase 03 · Vereinsbestand
+
+Mannschaft und Spielerprofil nutzen `/api/roster` mit der vorhandenen Geräteautorisierung. Der Browser speichert Snapshot und ausstehende Mutation verschlüsselt in Dexie. Der Server vergleicht die erwartete Revision und validiert die Vereins- und Gerätebindung in PostgreSQL. Die Anwendung zeigt Konflikte an und hält den lokalen Entwurf. Der Umfang betrifft ausschließlich Stammdaten dieser Phase. [Phase-03-Bericht](../reports/PHASE-03-REPORT.md)
+
 ## Aktualisierung vom 01.12.2026
 
 Der aktive Stand nutzt die Same-Origin-Session-API. Die Trennung von dauerhafter Gerätefreigabe und erneuerbarer Sitzung ist eine offene Sicherheitsentscheidung (N11).

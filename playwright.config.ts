@@ -16,7 +16,7 @@ export default defineConfig({
   ],
   webServer: {
     command: process.env.TEST_POSTGREST_URL
-      ? 'node tests/support/sessionPreview.ts'
+      ? 'tsc -p tsconfig.api-test.json && node .api-test/tests/support/sessionPreview.js'
       : 'npm run preview -- --host 127.0.0.1 --port 4173 --strictPort --bypass-lock',
     port: 4173,
     reuseExistingServer: !process.env.CI && !process.env.TEST_POSTGREST_URL,

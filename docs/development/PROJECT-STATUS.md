@@ -1,5 +1,30 @@
 # Projektstatus
 
+## Ergänzung V4.1 vom 07.12.2026
+
+Phase 02 ist in develop integriert. Phase 03 wird in PR #3 geprüft. Die gehostete A/B-Prüfung ist bestanden. Die Datenbankfälle für Chromium und WebKit waren auf 78216b4 erfolgreich. Der visuelle CI-Vergleich wird vor der Zwischenabnahme erneut geprüft. Der Projektinhaber muss dafür keine Tests durchführen. Die [Schlussabnahme-Checkliste](../testing/FINAL-ACCEPTANCE-CHECKLIST.md) wird ab jetzt mit den Phasenberichten fortgeschrieben.
+
+## 06.12.2026 · Phase 03 unter V4.0
+
+Phase 02 ist in develop integriert. Phase 03 steht in der unabhängigen Prüfung. Mit V4.0 übernimmt GPT Work die Zwischenabnahme. Der gehostete A/B-Schreibtest und die automatisierte Abdeckung der bisherigen Geräteprüfschritte sind beauftragt. Ergebnis und Folgephase erst nach Prüfung festhalten.
+
+Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
+
+## 05.12.2026 · Ausgeführte Infrastrukturfreigaben
+
+Phase 02 ist in develop integriert (ebe5a2f). Die beiden Jobs der [Merge-CI](https://github.com/4mthvmpmtv-cloud/Volleyball-Performance/actions/runs/47546779476) sind erfolgreich. Phase 03 hat die Datenbankprüfung im Testprojekt bestanden. Die gehostete API-Prüfung und die persönliche Geräteabnahme sind offen.
+
+## 05.12.2026 · Phase 03 in unabhängiger Prüfung
+Die geschützte Branchenvorschau für aa6743d ist bereitgestellt. Die Startseite antwortet mit HTTP 200 und der Sitzungsendpunkt ohne Gerätesitzung mit 401. Die Mannschafts-API scheitert beim Laden mit HTTP 500. [Befund und Zuständigkeit](../reports/PHASE-03-REPORT.md) · [Nachbesserungsauftrag](tasks/P03-MV-N01.md). Physische Abnahme ausstehend.
+
+## Phase 03 · Implementierung und Nachweise
+
+Der Entwicklungsbranch enthält Mannschaften, Saisons, Kader, Profile und datierte Athletik, Gegner sowie CSV-Vorschau und kontrollierte Dublettenpflege. Die gehostete Prüfung und die persönliche Geräteabnahme sind im [Phase-03-Bericht](../reports/PHASE-03-REPORT.md) beschrieben.
+
+## Phase 03 · Startfreigabe am 05.12.2026
+
+Phase 02 ist persönlich abgenommen. Phase 03 Mannschaftsverwaltung ist freigegeben. Der [Codex-Auftrag P03-MV](tasks/P03-MV.md) liegt im Branch `feature/phase-03-team-management` auf Basis von `b5a6ed6`. Die Implementierung und ihre Tests stehen aus. PR #2 bleibt offen. Die optische Feinabstimmung ist weiterhin Phase 10 zugeordnet.
+
 ## Endgültige persönliche Abnahme von Phase 02 · 05.12.2026
 
 Der Projektinhaber hat Phase 02 auf Grundlage der V3.0-Abschlussprüfung zum Implementierungsstand `3c7781a` endgültig abgenommen. Für die Materialoptik gilt die vorläufige Akzeptanz bis zur verbindlichen Feinabstimmung in Phase 10 anhand des Designregelwerks V3.0 und der acht Originalreferenzen. Gerätespezifische Einzelbefunde wurden mit der Abnahme nicht gemeldet. Merge und Start von Phase 03 erfordern eine gesonderte Freigabe.

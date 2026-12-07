@@ -1,6 +1,10 @@
 # Volleyball Performance · Fachquellen und ursprüngliche Spezifikation
 
-Der aktuelle Arbeitsauftrag umfasst die technische Projektgrundlage. Für Quellen, Freigaberegister und fachliche Widersprüche gilt der [Spezifikationsindex](../spec/README.md). Codex implementiert die freigegebenen Arbeitspakete; GPT Work leitet das Projekt und prüft unabhängig. Die folgenden VP-Abschnitte dokumentieren die ursprüngliche Übergabe. Bei fachlichen Abweichungen ist vor betroffener Umsetzung die dokumentierte Auflösung oder Entscheidung des Projektinhabers einzuholen.
+## Ergänzung V4.1 vom 07.12.2026
+
+Ziel ist die vollständige Anwendung gemäß fachlichen Anforderungs-IDs und sämtlichen 17 Oberflächen. V3.0 gilt für die Materialwirkung. Der Entwicklungsauftrag läuft bis zur technischen Abnahme der Phase 11. GPT Work und Codex übernehmen die Zwischenprüfungen. Der Projektinhaber erhält danach das vollständige Abnahmepaket und bewertet die [Szenarien A–I](../testing/FINAL-ACCEPTANCE-CHECKLIST.md).
+
+Der Arbeitsauftrag umfasst die autonome Entwicklung bis einschließlich Phase 11 nach dem [Verfahren V4.0](../development/ENTWICKLUNG-UND-ABNAHME.md). Die abschließende Produktiventscheidung trifft der Projektinhaber. Für Quellen, Freigaberegister und fachliche Widersprüche gilt der [Spezifikationsindex](../spec/README.md). Codex implementiert die freigegebenen Arbeitspakete; GPT Work leitet das Projekt und prüft unabhängig. Die folgenden VP-Abschnitte dokumentieren die ursprüngliche Übergabe. Bei fachlichen Abweichungen ist vor betroffener Umsetzung die dokumentierte Auflösung oder Entscheidung des Projektinhabers einzuholen.
 
 ## Ausgangsdokument vom 28.11.2026
 

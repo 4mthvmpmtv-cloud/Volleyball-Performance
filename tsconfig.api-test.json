@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.node.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "allowImportingTsExtensions": false,
+    "rootDir": ".",
+    "outDir": ".api-test"
+  },
+  "include": ["api/**/*.ts", "tests/support/apiSmoke.ts", "tests/support/sessionPreview.ts"]
+}
