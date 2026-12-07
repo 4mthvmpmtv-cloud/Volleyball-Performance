@@ -1,5 +1,13 @@
 # Entwicklung und Abnahme · V4.0 vom 06.12.2026
 
+## Ergänzung V4.1 vom 07.12.2026
+
+GPT Work pflegt während der Entwicklung die [persönliche Schlussabnahme A–I](../testing/FINAL-ACCEPTANCE-CHECKLIST.md). Pro Phase neue Funktionen ihren fachlichen IDs und persönlichen Prüfpunkten zuordnen, Schritte an die reale Oberfläche anpassen und automatisierte Ergebnisse am geprüften Commit belegen.
+
+Zur Übergabe nach Phase 11 gehören die geschützte Vorschau, getrennte synthetische Testvereine, Beispielkader, Spiele und Turniere, die aktuelle Checkliste als Markdown und druckbare PDF, eine Installationsanleitung für iPhone und iPad, der gemessene Zeitbedarf eines Probedurchlaufs als Grundlage der Schätzung, Versionsnummer und Commit-ID. Dazu die vollständige Anforderungs- und Testmatrix, bekannte Einschränkungen und verbleibende technische Restrisiken bereitstellen. Vorher die komplette Regressionssuite und den Designabgleich kontrollieren.
+
+Während der persönlichen Schlussabnahme erfasst der Projektinhaber Befunde direkt an den Prüfnummern. GPT Work priorisiert die Befunde, übergibt Codex reproduzierbare Nachbesserungsaufträge und prüft die Regressionen. Erneut vorzulegen sind betroffene Fälle und nachweislich betroffene Folgeabläufe. Eine vollständige Wiederholung erfordert erhebliche übergreifende Änderungen. Die technische Zwischenabnahme erteilt GPT Work. Die Entscheidung zur Produktivveröffentlichung liegt beim Projektinhaber.
+
 ## Verantwortlichkeit und Freigabe
 
 GPT Work leitet das Projekt und entscheidet anhand der Nachweise über die technische, funktionale und visuelle Zwischenabnahme. Codex implementiert und testet. Die persönliche Freigabe des Projektinhabers bleibt für Änderungen an main und die Produktivveröffentlichung erforderlich. Die ursprünglichen persönlichen Zwischenabnahmen und physischen Pflichtprüfungen sind ab Phase 03 durch diesen Ablauf ersetzt. Historische Abnahmen bleiben als solche erhalten.

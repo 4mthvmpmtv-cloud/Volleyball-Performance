@@ -1,5 +1,9 @@
 # Verbindliche Agentenanweisungen
 
+## Ergänzung V4.1 vom 07.12.2026
+
+GPT Work übergibt Codex-Arbeitspakete direkt und kontrolliert den tatsächlichen PR-Diff, das Deployment und die Nachweise je Anforderung. Die einzige reguläre persönliche Abnahme folgt auf Phase 11. Bei jeder Übergabe die [zentrale Schlussabnahme-Checkliste](docs/testing/FINAL-ACCEPTANCE-CHECKLIST.md) und den [Abnahmeprozess](docs/development/ENTWICKLUNG-UND-ABNAHME.md) beachten.
+
 Ab 06.12.2026 gilt der [Entwicklungs- und Abnahmeprozess V4.0](docs/development/ENTWICKLUNG-UND-ABNAHME.md). GPT Work entscheidet über Zwischenabnahmen, Merge nach develop und Folgestart. Codex entwickelt und testet. Frühere persönliche Zwischenfreigaben und Geräteprüfungen sind als historische Vorgaben zu lesen.
 
 Vor der Arbeit README, [Übergabe](docs/handover/CODEX_HANDOVER.md), Master-Spezifikation und Checkliste, Architektur, Datenmodell, Designsystem, Roadmap, Entscheidungen, Projektstatus, Phasenbericht und Testplan lesen. Die letzte ausdrückliche Freigabe des Projektinhabers hat Vorrang. Bestehende Änderungen zuerst inventarisieren.

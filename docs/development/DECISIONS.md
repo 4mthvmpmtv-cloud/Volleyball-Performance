@@ -1,5 +1,9 @@
 # Entscheidungen
 
+## Ergänzung V4.1 vom 07.12.2026
+
+V4.1 ergänzt V4.0. Der Projektinhaber delegiert alle Zwischenabnahmen einschließlich funktionaler und visueller Qualitätssicherung. Die persönliche Schlussabnahme folgt erst auf den vollständigen Abschluss von Phase 11. Bei Fehlern betroffene Prüfpunkte gezielt erneut vorlegen. Kosten, produktive Infrastruktur und main bleiben gesondert freigabepflichtig.
+
 ## 06.12.2026 · Autonomer Entwicklungsprozess V4.0
 
 Der Projektinhaber delegiert technische, funktionale und visuelle Zwischenabnahmen sowie nachgewiesene Phasenmerges nach develop und den Start der nächsten Phase an GPT Work. Die dauerhaften Infrastrukturfreigaben, Eskalationsgrenzen und finale Produktivfreigabe sind im [verbindlichen Prozess](ENTWICKLUNG-UND-ABNAHME.md) festgehalten.

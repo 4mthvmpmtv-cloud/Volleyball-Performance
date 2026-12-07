@@ -1,5 +1,20 @@
 # Phase 03 · Mannschafts- und Spielerverwaltung
 
+## 07.12.2026 · Gehostete Abschlussprüfung mit zwei Vereinen
+
+Codex hat den regulären HTTP-Pfad am geschützten Branch-Alias in zwei getrennten Sitzungen geprüft. Vor der Ausführung war der Alias dem Deployment dpl_G1QJCYXuMB8iwawqQy7br1cQTbWD für fd33a4e zugeordnet. Bei der späteren Widerrufskontrolle zeigte er auf einen neueren Teststand. Die Nachweise beziehen sich auf den Alias und die unveränderte Anwendungsimplementierung eddb502. Eine requestgenaue Deployment-Zuordnung ist nicht belegt.
+
+| Vorgang | Tatsächliches Ergebnis |
+|---|---|
+| Ohne App-Sitzung, danach autorisieren | Beide Sitzungen zuerst 401. Gerätefreigaben A und B je 201. |
+| Eigenen Bestand lesen und schreiben | GET und PUT je Verein 200. Nach erneutem Laden war nur die jeweils eigene synthetische Gegnermarkierung sichtbar. |
+| Veraltete Revision schreiben | Beide Schreibversuche ergaben 409. |
+| Abmelden und erneut abrufen | Beide Abmeldungen 204, danach GET jeweils 401. |
+| Temporäre Vercel-Freigabe | Codex bestätigte Widerruf und leere Freigabeliste. Anonymer Aufruf anschließend 302 zur Anmeldung. |
+| Unabhängige DB-Stichprobe | Die beiden dedizierten Testvereine hatten jeweils einen archivierten synthetischen Gegner. Revision A 6, B 2. |
+
+Weitere technische Zwischenabnahme gemäß V4.1. WebKit- und Chromium-Datenbankjobs für 78216b4 erfolgreich. Der CI-Lauf 47765938680 meldete Abweichungen bei den visuellen Tests. Die Zwischenabnahme bleibt bis zur geprüften Korrektur offen. S12/S13 werden anhand der schriftlichen Freigaben und V3-Materialreferenzen bewertet. Physische Geräte wurden für diese Phase nicht geprüft.
+
 Laufzeitfix eddb502 auf PR #3. Die geschützte Vercel-Vorschau dpl_3BK99PWDMCCTNFvQ5GaiQCBFrj4Z ist READY. Interne HTTP-Prüfung am Branch-Alias: Startseite 200, /api/session und /api/roster ohne Gerätesitzung jeweils 401. Der bisherige Modulstartfehler ist damit behoben. Die HTTP-Prüfung mit autorisierten A/B-Gerätesitzungen steht noch aus.
 
 ## 05.12.2026 · Ausgeführte Infrastrukturfreigaben

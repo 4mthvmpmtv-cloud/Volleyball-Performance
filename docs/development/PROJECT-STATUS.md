@@ -1,5 +1,9 @@
 # Projektstatus
 
+## Ergänzung V4.1 vom 07.12.2026
+
+Phase 02 ist in develop integriert. Phase 03 wird in PR #3 geprüft. Die gehostete A/B-Prüfung ist bestanden. Die Datenbankfälle für Chromium und WebKit waren auf 78216b4 erfolgreich. Der visuelle CI-Vergleich wird vor der Zwischenabnahme erneut geprüft. Der Projektinhaber muss dafür keine Tests durchführen. Die [Schlussabnahme-Checkliste](../testing/FINAL-ACCEPTANCE-CHECKLIST.md) wird ab jetzt mit den Phasenberichten fortgeschrieben.
+
 ## 06.12.2026 · Phase 03 unter V4.0
 
 Phase 02 ist in develop integriert. Phase 03 steht in der unabhängigen Prüfung. Mit V4.0 übernimmt GPT Work die Zwischenabnahme. Der gehostete A/B-Schreibtest und die automatisierte Abdeckung der bisherigen Geräteprüfschritte sind beauftragt. Ergebnis und Folgephase erst nach Prüfung festhalten.

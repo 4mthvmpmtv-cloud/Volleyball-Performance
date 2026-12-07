@@ -1,5 +1,9 @@
 # Master-Checkliste
 
+## Ergänzung V4.1 vom 07.12.2026
+
+Die [Schlussabnahme-Checkliste](../testing/FINAL-ACCEPTANCE-CHECKLIST.md) ergänzt diese Anforderungsmatrix um konkrete Bedienwege. Je Phase fachliche IDs, automatisierte Ergebnisse und zugehörigen Prüfstand abgleichen. Persönliche Bewertungen bleiben bis zur Schlussabnahme offen.
+
 ## Laufende Freigabekriterien ab Phase 03
 
 Je Phase den [V4.0-Nachweis](../development/ENTWICKLUNG-UND-ABNAHME.md) führen: geprüfter Commit, Anforderungsabdeckung, automatische Tests, unabhängige Stichprobe, simulierte Gerätebedingungen, tatsächliche Restrisiken, technischer Entscheid und kontrollierter Merge. Frühere offene persönliche Geräteprüfungen werden durch die zugehörigen automatisierten Fälle ersetzt. Der Status „bestanden“ setzt deren tatsächliche Ausführung voraus.
