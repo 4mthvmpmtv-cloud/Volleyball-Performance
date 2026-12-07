@@ -1,27 +1,15 @@
 # Checkpoint · V5.1 Rapid Release
 
-Stand 07.12.2026, abends.
+Stand 07.12.2026, ca. 18:45.
 
-- **Branch:** `feature/v1-rapid-release` (lokal, noch nicht auf GitHub). Letzter Commit: `git log -1`.
-- **Fertig (Pakete 1–4 im Code):** Spieleinrichtung, Turniere, Live-Erfassung, Wiederaufnahme, Archiv, Analyse, Dashboard, PDF, geschütztes Cloud-Archiv, Testdaten.
-- **Datenbank:** Migration `20261207165034_club_records` in Supabase-Testprojekt eingespielt; Security Advisor nur INFO (RLS ohne Policy, beabsichtigt).
-- **Blockade:** Kein Schreibzugriff auf GitHub. Dadurch weder CI noch Vercel-Build noch Testadresse.
+- **Branch:** `develop`, Merge-Commit `eadbd43` (PR #7). `main` unverändert.
+- **Testadresse:** https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app (Vercel-Zugang erforderlich).
+- **Fertig:** Pakete 1–4, CI grün, Testverein „Testverein Abnahme“ im Supabase-Testprojekt (Schlüssel nur persönlich übergeben, nicht im Repository).
+- **Datenbank:** Migration `20261207165034_club_records` eingespielt; Security Advisor nur INFO (RLS ohne Policy, beabsichtigt).
 
-## Letzte Prüfungen (lokal, ohne `npm ci`)
+## Offen
 
-Ersatzaufbau mit esbuild, TypeScript 6 und Ersatzmodulen für Dexie, Icons, Service Worker; PostgreSQL 16 statt PostgREST. **Kein** Ersatz für die CI.
-
-- 11 Unit-Tests Spiel-Logik und PDF: bestanden.
-- Migrationen und Berechtigungstests inklusive Mandantentrennung: bestanden.
-- `e2e/match-operation.spec.ts` (Spiel, 21 Bewertungen, Wiederaufnahme, Turnier, PDF, Papierkorb, zweites Gerät, fremder Verein): bestanden.
-- Vorhandene Tests Anmeldung, Kader, Layout: bestanden bis auf Artefakte des Ersatzaufbaus (Manifest fehlt, Rundung der Cookie-Laufzeit). Bildvergleiche nicht aussagekräftig.
-- Nicht gelaufen: ESLint, Vite-Build, Vitest, TypeScript 5.9 mit echten Typen, npm audit, WebKit.
-
-## Nächste Schritte
-
-1. GitHub-Zugang, dann `git push -u origin feature/v1-rapid-release`, PR nach `develop`.
-2. CI grün bekommen (voraussichtlich Lint, Typen, Bildvergleiche der Navigation).
-3. Vercel-Vorschau: `APP_ORIGIN` für den Branch setzen, „Ignored Build Step“ prüfen.
-4. Testverein und Zugangsschlüssel im Testprojekt anlegen (Schlüssel nur persönlich übergeben).
-5. Testadresse in `docs/testing/ABNAHME-V1.md` eintragen, PDF neu erzeugen.
-6. Nach `develop` mergen. `main` bleibt bis zur Schlussabnahme unverändert.
+1. Gerätefreigabe und Spielablauf auf der veröffentlichten Test-App prüfen (Teil der Schlussabnahme). Belegt am 07.12.: Startseite 200, `/api/records` ohne Sitzung 401, Ausführungsrechte der Datenbankfunktionen nur für `service_role`.
+2. Persönliche Schlussabnahme auf iPad und iPhone nach `docs/testing/ABNAHME-V1.md`.
+3. Design mit den freigegebenen Referenzen vergleichen (neue Spiel-Oberflächen wurden nicht einzeln gegen die 17 Entwürfe geprüft).
+4. Freigabe nach `main` erst nach der Schlussabnahme.
