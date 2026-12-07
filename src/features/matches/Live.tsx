@@ -67,9 +67,9 @@ function Board({ stored: match }: { stored: MatchDoc }) {
     if (winnerKey) setDialog('setEnd')
   }
 
-  function rate(discipline: Discipline, grade: Grade) {
+  function rate(discipline: Discipline, grade: Grade, time: number) {
     if (!selected) return
-    const result = tapRating(latest(), tap.current, selected, discipline, grade, attack, performance.now())
+    const result = tapRating(latest(), tap.current, selected, discipline, grade, attack, time)
     tap.current = result.tap
     commit(() => result.match)
     const rating = active(result.match).at(-1)
@@ -163,7 +163,7 @@ function Board({ stored: match }: { stored: MatchDoc }) {
             const label = gradeInfo(discipline, button.grade)!.label
             const double = button.double && gradeInfo(discipline, button.double)!.label
             return <button type="button" key={button.grade} disabled={!selected} className={'vp-rate vp-rate-' + button.grade} data-testid={`rate-${discipline}-${button.grade}`}
-              aria-label={`${disciplineLabels[discipline]} ${label}${double ? `, doppelt ${double}` : ''}`} onClick={() => rate(discipline, button.grade)}>
+              aria-label={`${disciplineLabels[discipline]} ${label}${double ? `, doppelt ${double}` : ''}`} onClick={event => rate(discipline, button.grade, event.timeStamp)}>
               <b>{label}</b>{double && <small>2× {double}</small>}
             </button>
           })}
