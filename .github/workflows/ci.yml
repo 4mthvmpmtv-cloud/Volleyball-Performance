@@ -106,6 +106,7 @@ jobs:
           if [[ "${{ matrix.engine }}" == chromium ]]; then
             npm run test -- server/session.rest.test.ts server/roster.rest.test.ts
             npm run test:e2e -- e2e/device-session.spec.ts e2e/team-management.spec.ts --workers=1
+            npm run test:e2e -- e2e/match-operation.spec.ts --workers=1
           else
             export TEST_PREVIEW_KEY="$RUNNER_TEMP/loopback.key"
             export TEST_PREVIEW_CERT="$RUNNER_TEMP/loopback.pem"
