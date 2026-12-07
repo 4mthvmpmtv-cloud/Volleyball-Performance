@@ -11,4 +11,4 @@ for migration in supabase/migrations/*.sql; do
     psql -v ON_ERROR_STOP=1 -f "$migration"
   fi
 done
-psql -v ON_ERROR_STOP=1 -f supabase/tests/permissions.sql -f supabase/tests/n11.sql
+psql -v ON_ERROR_STOP=1 -f supabase/tests/permissions.sql -f supabase/tests/n11.sql -f supabase/tests/records.sql

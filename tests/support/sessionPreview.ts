@@ -3,6 +3,7 @@ import { buffer } from 'node:stream/consumers'
 import { preview } from 'vite'
 import { createSessionHandler } from '../../server/session.js'
 import { createRosterHandler, createSupabaseRosterStore } from '../../server/roster.js'
+import { createRecordHandler, createSupabaseRecordStore } from '../../server/records.js'
 import { createSupabaseSessionStore } from '../../server/supabase.js'
 import { localPostgrestClient } from './localPostgrest.js'
 
@@ -16,6 +17,8 @@ const origin = (https ? 'https' : 'http') + '://127.0.0.1:4173'
 const handle = createSessionHandler(createSupabaseSessionStore(localPostgrestClient()), origin)
 const handleRoster = createRosterHandler(createSupabaseRosterStore(localPostgrestClient()), origin)
 
+const handleRecords = createRecordHandler(createSupabaseRecordStore(localPostgrestClient()), origin)
+
 await preview({
   preview: { host: '127.0.0.1', port: 4173, strictPort: true, https },
   plugins: [{
@@ -23,7 +26,7 @@ await preview({
     configurePreviewServer(server) {
       server.middlewares.use((request, response, next) => {
         const path = new URL(request.url ?? '/', origin).pathname
-        if (path !== '/api/session' && path !== '/api/roster') return next()
+        if (path !== '/api/session' && path !== '/api/roster' && path !== '/api/records') return next()
         void (async () => {
           const method = request.method ?? 'GET'
           const body = method === 'POST' || method === 'PUT' ? await buffer(request) : undefined
@@ -31,7 +34,7 @@ await preview({
           for (const [name, value] of Object.entries(request.headers)) {
             if (value !== undefined && !name.startsWith(':')) headers.set(name, Array.isArray(value) ? value.join(', ') : value)
           }
-          const route = path === '/api/roster' ? handleRoster : handle
+          const route = path === '/api/roster' ? handleRoster : path === '/api/records' ? handleRecords : handle
           const result = await route(new Request(new URL(request.url ?? '/', origin), { method, headers, body }))
           for (const [name, value] of result.headers) {
             if (name !== 'set-cookie') response.setHeader(name, value)
