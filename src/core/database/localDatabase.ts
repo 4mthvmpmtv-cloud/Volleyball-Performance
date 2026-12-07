@@ -1,5 +1,6 @@
 import Dexie, { type EntityTable } from 'dexie'
 import type { RosterVaultRecord } from '../../features/teams/vault'
+import type { SealedRecord } from '../../features/matches/store'
 
 export type LocalCommand = {
   id: string
@@ -15,6 +16,7 @@ export class VolleyballDatabase extends Dexie {
   outbox!: EntityTable<LocalCommand, 'id'>
   appMeta!: EntityTable<LocalMeta, 'key'>
   rosterVault!: EntityTable<RosterVaultRecord, 'id'>
+  records!: EntityTable<SealedRecord, 'id'>
 
   constructor(name = databaseName()) {
     super(name)
@@ -23,6 +25,7 @@ export class VolleyballDatabase extends Dexie {
       appMeta: 'key, updatedAt',
     })
     this.version(2).stores({ rosterVault: 'id' })
+    this.version(3).stores({ records: 'id, organizationId' })
   }
 }
 

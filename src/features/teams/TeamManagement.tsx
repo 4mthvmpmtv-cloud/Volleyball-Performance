@@ -18,7 +18,7 @@ function replace<T extends { id: string }>(rows: T[], value: T) {
   else rows[index] = value
 }
 
-function DeviceForm({ label = 'Gerät freigeben', done }: { label?: string; done?: () => void }) {
+export function DeviceForm({ label = 'Gerät freigeben', done }: { label?: string; done?: () => void }) {
   return <SubmitForm label={label} submit={async data => {
     await authorizeRoster(formString(data, 'organization'), formString(data, 'key'))
     done?.()
