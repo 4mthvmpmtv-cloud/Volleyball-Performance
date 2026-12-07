@@ -2,7 +2,8 @@ import { defineConfig } from '@playwright/test'
 import shared from './playwright.config'
 
 // The DB job supplies a loopback-only HTTPS server for Secure cookies in WebKit.
-export default defineConfig(shared, {
+export default defineConfig({
+  ...shared,
   projects: [{
     name: 'webkit-touch',
     testMatch: /team-management\.spec\.ts/,
