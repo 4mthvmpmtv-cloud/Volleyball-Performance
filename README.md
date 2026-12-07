@@ -28,7 +28,7 @@ npm run dev
 npm run check
 ```
 
-Die lokale Oberfläche enthält noch keine Spielerverwaltung oder Live-Erfassung. Phase 01 richtet Projektstruktur, installierbare PWA und transaktionale lokale Datenhaltung ein.
+Aktueller Stand: [Checkpoint](docs/development/CHECKPOINT.md). Abnahme: [Checkliste V1](docs/testing/ABNAHME-V1.md).
 
 ## Umgebungen und Daten
 

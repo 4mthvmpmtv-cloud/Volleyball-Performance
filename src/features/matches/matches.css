@@ -107,12 +107,11 @@
 .vp-matches { list-style:none; padding:0; margin:10px 0 0; display:grid; gap:8px }
 .vp-match-row { display:flex; gap:8px; align-items:center; min-width:0 }
 .vp-match-row > input { width:24px; height:24px; accent-color:var(--accent); flex:none }
-.vp-match-row > button { flex:1; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:14px; align-items:center; text-align:left; min-height:56px; padding:8px 12px; border-radius:14px; border:1px solid var(--edge); background:color-mix(in srgb,var(--surface) 70%,transparent) }
-.vp-match-row span { display:grid; min-width:0 }
+.vp-match-open { flex:1; min-width:0; display:grid; grid-template-columns:minmax(0,1fr) auto auto; gap:14px; align-items:center; text-align:left; min-height:56px; padding:8px 12px; border-radius:14px; border:1px solid var(--edge); background:color-mix(in srgb,var(--surface) 70%,transparent) }
+.vp-match-open span { display:grid; min-width:0 }
 .vp-result { justify-items:end }
 .vp-tag-Sieg { color:var(--success) }
 .vp-tag-Niederlage { color:var(--danger) }
-.vp-archive-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px; align-items:center }
 .vp-tiles { display:grid; grid-template-columns:repeat(auto-fill,minmax(210px,1fr)); gap:8px; margin-top:10px }
 .vp-tiles button { display:grid; text-align:left; gap:2px; padding:12px; border-radius:14px; border:1px solid var(--edge); background:color-mix(in srgb,var(--surface) 70%,transparent) }
 
@@ -162,8 +161,8 @@
   .vp-live-bar .vp-action { justify-content:center }
   .vp-live-bar .vp-sync { margin:0; justify-content:center }
   .vp-live-bar > .vp-action:first-child { position:fixed; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); z-index:4; background:var(--surface); box-shadow:0 6px 24px #0006; border-color:var(--accent) }
-  .vp-match-row > button { grid-template-columns:minmax(0,1fr) auto; gap:8px }
-  .vp-match-row > button > .vp-result:last-child { display:none }
+  .vp-match-open { grid-template-columns:minmax(0,1fr) auto; gap:8px }
+  .vp-match-open > .vp-result:last-child { display:none }
   .vp-distribution > div { grid-template-columns:86px minmax(0,1fr) }
 }
 

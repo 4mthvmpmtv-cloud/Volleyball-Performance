@@ -8,17 +8,18 @@ import { chronological, formatPercent, ratings, record, runningMatches, teamSumm
 import { resolveConflict, saveMatch, saveTournament, useRecords } from './store'
 import { dateText, go, Kpi, Segments, today } from './ui'
 
-export function MatchRow({ match, children }: { match: MatchDoc; children?: ReactNode }) {
+export function MatchRow({ match, children, after }: { match: MatchDoc; children?: ReactNode; after?: ReactNode }) {
   const state = replay(match)
   const open = state.status !== 'finished'
   const result = open ? 'läuft' : state.incomplete ? 'unvollständig' : state.setsWon.us > state.setsWon.them ? 'Sieg' : state.setsWon.us < state.setsWon.them ? 'Niederlage' : 'Unentschieden'
   return <li className="vp-match-row">
     {children}
-    <button type="button" onClick={() => go(open ? 'matches/live/' + match.id : 'analysis/match/' + match.id)}>
+    <button type="button" className="vp-match-open" onClick={() => go(open ? 'matches/live/' + match.id : 'analysis/match/' + match.id)}>
       <span><b>{match.teamName} – {match.opponentName}</b><small>{dateText(match.date)} · {state.sets.map(set => `${set.score.us}:${set.score.them}`).join('  ') || 'noch ohne Punkte'}</small></span>
       <span className="vp-result"><strong>{state.setsWon.us}:{state.setsWon.them}</strong><small className={'vp-tag vp-tag-' + result}>{result}</small></span>
       <span className="vp-result"><strong>{formatPercent(teamSummary(ratings(match)).performance)}</strong><small>Leistung</small></span>
     </button>
+    {after}
   </li>
 }
 
@@ -161,15 +162,12 @@ export function Archive() {
     {selection.length > 0 && folder !== 'trash' && <Action className="vp-primary" onClick={() => go('analysis/selection/' + selection.join(','))}>{selection.length} Spiel(e) zusammenfassen</Action>}
     <Card title={`${shown.length} Spiel(e)`}>
       {!shown.length && <p>{loaded ? 'Keine passenden Spiele.' : 'Lädt …'}</p>}
-      <ul className="vp-matches">{shown.map(match => <div key={match.id} className="vp-archive-item">
-        <MatchRow match={match}>
+      <ul className="vp-matches">{shown.map(match => <MatchRow key={match.id} match={match} after={<button type="button" className="vp-link" onClick={() => {
+          if (match.deleted || window.confirm('Spiel in den Papierkorb legen?')) void saveMatch({ ...match, deleted: !match.deleted, updatedAt: new Date().toISOString() })
+        }}>{match.deleted ? 'Wiederherstellen' : 'Papierkorb'}</button>}>
           {folder !== 'trash' && <input type="checkbox" aria-label={'Spiel gegen ' + match.opponentName + ' auswählen'} checked={chosen.includes(match.id)}
             onChange={event => setChosen(event.target.checked ? [...chosen, match.id] : chosen.filter(id => id !== match.id))} />}
-        </MatchRow>
-        <button type="button" className="vp-link" onClick={() => {
-          if (match.deleted || window.confirm('Spiel in den Papierkorb legen?')) void saveMatch({ ...match, deleted: !match.deleted, updatedAt: new Date().toISOString() })
-        }}>{match.deleted ? 'Wiederherstellen' : 'Papierkorb'}</button>
-      </div>)}</ul>
+        </MatchRow>)}</ul>
     </Card>
   </div>
 }

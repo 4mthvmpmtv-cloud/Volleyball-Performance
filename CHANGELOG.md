@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc.1 · 07.12.2026 (noch nicht veröffentlicht)
+
+- Spiele und Turniere einrichten, live erfassen (21 Bewertungen), unterbrechen und fortsetzen.
+- Analyse, Dashboard, Archiv mit Papierkorb, PDF-Berichte.
+- Geschütztes vereinsgebundenes Cloud-Archiv (`club_records`).
+- Stand und Einschränkungen: [Checkpoint](docs/development/CHECKPOINT.md), [Abnahme](docs/testing/ABNAHME-V1.md).
+
 ## Phase 03 · Mannschafts- und Spielerverwaltung
 
 - Vereinsgebundene Mannschaften, Saisons, Kader und Gegner. Stabile Spielerprofile mit archivierter Historie und datierten Athletikmessungen.
