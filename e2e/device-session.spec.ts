@@ -10,6 +10,8 @@ test.use({ trace: 'off' })
 async function authorize(page: Page) {
   await page.goto('/')
   await expect(page.getByText('Gerät ohne gültige Freigabe')).toBeVisible()
+  // Das Dashboard prüft die Freigabe auch nachgeladen; erst danach Cookies verändern.
+  await page.waitForLoadState('networkidle')
   const grant = await page.evaluate(async (id) => {
     const response = await fetch('/api/session', {
       method: 'POST',

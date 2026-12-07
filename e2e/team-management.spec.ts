@@ -25,6 +25,7 @@ async function save(page: Page, action = 'Speichern') {
 }
 
 test('creates a squad, rolls over a season, preserves measurements and imports only previewed rows on iPad', async ({ page }) => {
+  test.slow() // WebKit braucht auf langsamen CI-Rechnern mehr als 30 Sekunden
   await page.setViewportSize({ width: 1194, height: 834 })
   await openClub(page, 'A')
   await page.getByRole('button', { name: 'Mannschaften', exact: true }).click()
