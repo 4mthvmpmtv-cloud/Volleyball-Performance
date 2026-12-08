@@ -1,4 +1,4 @@
-import { buttons, doubleTapMs, type AttackType, type Discipline, type EventInput, type Grade, type MatchDoc, type MatchEvent, type MatchPlayer, type Side } from './model.js'
+import { buttons, doubleTapMs, type Discipline, type EventInput, type Grade, type MatchDoc, type MatchEvent, type MatchPlayer, type Side } from './model.js'
 
 // Der Spielstand wird ausschließlich durch Abspielen der nicht zurückgenommenen Ereignisse berechnet.
 // Rücknahmen und Korrekturen bleiben dadurch automatisch konsistent.
@@ -216,14 +216,14 @@ export type Tap = { eventId: string; playerId: string; discipline: Discipline; b
 
 /** Erster Tipp speichert sofort; der zweite Tipp auf dieselbe Taste wandelt dasselbe Ereignis um. */
 export function tapRating(match: MatchDoc, previous: Tap | null, playerId: string, discipline: Discipline, button: Grade,
-  attackType: AttackType, time: number): { match: MatchDoc; tap: Tap | null } {
+  time: number): { match: MatchDoc; tap: Tap | null } {
   const double = buttons[discipline].find(entry => entry.grade === button)?.double
   if (double && previous && previous.playerId === playerId && previous.discipline === discipline && previous.button === button &&
       time - previous.time <= doubleTapMs && lastEvent(match)?.id === previous.eventId) {
     return { match: patch(match, previous.eventId, event => event.type === 'rating' ? { ...event, grade: double } : event), tap: null }
   }
   const id = crypto.randomUUID()
-  const next = append(match, { type: 'rating', playerId, discipline, grade: button, attackType: discipline === 'attack' ? attackType : null }, id)
+  const next = append(match, { type: 'rating', playerId, discipline, grade: button, attackType: null, v: 2 }, id)
   return { match: next, tap: { eventId: id, playerId, discipline, button, time } }
 }
 

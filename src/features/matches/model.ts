@@ -14,25 +14,43 @@ export const disciplineLabels: Record<Discipline, string> = {
 }
 export const attackLabels: Record<AttackType, string> = { power: 'Starker Angriff', lob: 'Lob', tip: 'PowerTip', blockout: 'BlockOut' }
 
-/** Die 21 freigegebenen Bewertungen (VP-07 / VP-08), je Disziplin von schlecht nach gut. */
-export const scale: Record<Discipline, { grade: Grade; label: string; points: number }[]> = {
-  serve: [{ grade: 'error', label: 'Fehler', points: 0 }, { grade: 'good', label: 'Gut', points: 50 }, { grade: 'very', label: 'Sehr gut', points: 75 }, { grade: 'max', label: 'Ass', points: 100 }],
-  block: [{ grade: 'error', label: 'Fehler', points: 0 }, { grade: 'good', label: 'Gut', points: 50 }, { grade: 'very', label: 'Sehr gut', points: 75 }, { grade: 'max', label: 'Killblock', points: 100 }],
-  reception: [{ grade: 'error', label: 'Fehler', points: 0 }, { grade: 'bad', label: 'Schlecht', points: 25 }, { grade: 'good', label: 'Gut', points: 75 }, { grade: 'max', label: 'Perfekt', points: 100 }],
-  set: [{ grade: 'error', label: 'Fehler', points: 0 }, { grade: 'bad', label: 'Schlecht', points: 25 }, { grade: 'good', label: 'Gut', points: 75 }, { grade: 'max', label: 'Perfekt', points: 100 }],
-  attack: [{ grade: 'error', label: 'Fehler', points: 0 }, { grade: 'blocked', label: 'Geblockt', points: 0 }, { grade: 'bad', label: 'Schlecht', points: 25 }, { grade: 'good', label: 'Gut', points: 75 }, { grade: 'max', label: 'Perfekt', points: 100 }],
+export type ScaleEntry = { grade: Grade; label: string; points: number }
+
+// Seit 1.0.0-rc.3: vier einheitliche Stufen je Disziplin. Sonderbewertungen (Doppeltipp) bleiben eigene Werte.
+const failed: ScaleEntry = { grade: 'error', label: 'Fehler', points: 0 }
+const regular: ScaleEntry[] = [{ grade: 'bad', label: 'Schlecht', points: 25 }, { grade: 'good', label: 'Gut', points: 75 }, { grade: 'very', label: 'Sehr gut', points: 100 }]
+const special = (label: string): ScaleEntry => ({ grade: 'max', label, points: 100 })
+
+export const scale: Record<Discipline, ScaleEntry[]> = {
+  serve: [failed, ...regular, special('Ass')],
+  block: [failed, ...regular, special('Killblock')],
+  reception: [failed, ...regular],
+  set: [failed, ...regular],
+  attack: [failed, { grade: 'blocked', label: 'Geblockt', points: 0 }, ...regular, special('Direkter Angriffspunkt')],
 }
 
-/** 15 sichtbare Tasten; `double` ist die Wertung beim zweiten Tipp. */
+/**
+ * Bewertungen aus Spielen bis 1.0.0-rc.2 (Ereignisse ohne `v`). Sie werden unverändert mit
+ * ihren damaligen Punktwerten gerechnet. Zuordnung: docs/development/BEWERTUNGSSKALA.md
+ */
+export const legacyScale: Record<Discipline, ScaleEntry[]> = {
+  serve: [failed, { grade: 'good', label: 'Gut', points: 50 }, { grade: 'very', label: 'Sehr gut', points: 75 }, special('Ass')],
+  block: [failed, { grade: 'good', label: 'Gut', points: 50 }, { grade: 'very', label: 'Sehr gut', points: 75 }, special('Killblock')],
+  reception: [failed, regular[0], regular[1], special('Perfekt')],
+  set: [failed, regular[0], regular[1], special('Perfekt')],
+  attack: [failed, { grade: 'blocked', label: 'Geblockt', points: 0 }, regular[0], regular[1], special('Perfekt')],
+}
+
+/** Die 20 sichtbaren Tasten; `double` ist die Wertung beim zweiten Tipp. */
 export const buttons: Record<Discipline, { grade: Grade; double?: Grade }[]> = {
-  serve: [{ grade: 'error' }, { grade: 'good' }, { grade: 'very', double: 'max' }],
-  block: [{ grade: 'error' }, { grade: 'good' }, { grade: 'very', double: 'max' }],
-  reception: [{ grade: 'error' }, { grade: 'bad' }, { grade: 'good', double: 'max' }],
-  set: [{ grade: 'error' }, { grade: 'bad' }, { grade: 'good', double: 'max' }],
-  attack: [{ grade: 'error', double: 'blocked' }, { grade: 'bad' }, { grade: 'good', double: 'max' }],
+  serve: [{ grade: 'error' }, { grade: 'bad' }, { grade: 'good' }, { grade: 'very', double: 'max' }],
+  block: [{ grade: 'error' }, { grade: 'bad' }, { grade: 'good' }, { grade: 'very', double: 'max' }],
+  reception: [{ grade: 'error' }, { grade: 'bad' }, { grade: 'good' }, { grade: 'very' }],
+  set: [{ grade: 'error' }, { grade: 'bad' }, { grade: 'good' }, { grade: 'very' }],
+  attack: [{ grade: 'error', double: 'blocked' }, { grade: 'bad' }, { grade: 'good' }, { grade: 'very', double: 'max' }],
 }
 export const doubleTapMs = 300
-export const gradeInfo = (discipline: Discipline, grade: Grade) => scale[discipline].find(entry => entry.grade === grade)
+export const gradeInfo = (discipline: Discipline, grade: Grade, v?: 2) => (v === 2 ? scale : legacyScale)[discipline].find(entry => entry.grade === grade)
 
 /** Positionsgewichte (VP-08). Für UNI ist keine Gewichtung freigegeben. */
 export const roleWeights: Record<Exclude<Role, 'UNI'>, Record<Discipline, number>> = {
@@ -71,7 +89,7 @@ type Base = { id: string; at: string; voided?: boolean }
 export type MatchEvent = Base & (
   | { type: 'setStart'; lineup: string[]; serving: Side; side: 'left' | 'right'; libero: string | null }
   | { type: 'point'; team: Side }
-  | { type: 'rating'; playerId: string; discipline: Discipline; grade: Grade; attackType: AttackType | null }
+  | { type: 'rating'; playerId: string; discipline: Discipline; grade: Grade; attackType: AttackType | null; v?: 2 }
   | { type: 'substitution'; out: string; in: string }
   | { type: 'libero'; out: string }
   | { type: 'liberoOut' }
@@ -139,8 +157,8 @@ function validEvent(event: unknown, players: Set<string>) {
     case 'setStart': return only('lineup', 'serving', 'side', 'libero') && isLineup(event.lineup, players) && isSide(event.serving) &&
       (event.side === 'left' || event.side === 'right') && (event.libero === null || (known(event.libero) && !(event.lineup as string[]).includes(event.libero as string)))
     case 'point': case 'timeout': case 'serving': return only('team') && isSide(event.team)
-    case 'rating': return only('playerId', 'discipline', 'grade', 'attackType') && known(event.playerId) &&
-      disciplines.includes(event.discipline as Discipline) && Boolean(gradeInfo(event.discipline as Discipline, event.grade as Grade)) &&
+    case 'rating': return only('playerId', 'discipline', 'grade', 'attackType', 'v') && known(event.playerId) && (event.v === undefined || event.v === 2) &&
+      disciplines.includes(event.discipline as Discipline) && Boolean(gradeInfo(event.discipline as Discipline, event.grade as Grade, event.v as 2 | undefined)) &&
       (event.attackType === null || (event.discipline === 'attack' && attackTypes.includes(event.attackType as AttackType)))
     case 'substitution': return only('out', 'in') && known(event.out) && known(event.in) && event.out !== event.in
     case 'libero': return only('out') && known(event.out)

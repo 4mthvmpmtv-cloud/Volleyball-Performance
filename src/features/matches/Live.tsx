@@ -1,14 +1,16 @@
-import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, BarChart3, BookOpen, Flag, ListChecks, Pause, Repeat, RotateCcw, RotateCw, ArrowLeftRight, Undo2, Users } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowLeft, ArrowLeftRight, BarChart3, BookOpen, Ellipsis, Flag, ListChecks, Pause, Repeat, RotateCcw, RotateCw, Undo2, Users } from 'lucide-react'
 import { Action, GlassDialog } from '../../design/components'
 import { Court, CourtPicker } from './Court'
-import { active, append, correctRating, frontRow, matchDecided, mixedProblem, needsSideSwitch, removePoint, reopenLastSet, replay, setTarget, setWinner, substitutionOptions, tapRating, undo, voidEvent, type MatchState, type SetState, type Tap } from './engine'
-import { attackLabels, attackTypes, buttons, disciplineLabels, disciplines, gradeInfo, scale, type AttackType, type Discipline, type EventInput, type Grade, type MatchDoc, type MatchEvent, type Side } from './model'
+import { active, append, correctRating, matchDecided, mixedProblem, needsSideSwitch, removePoint, reopenLastSet, replay, rotate, setTarget, setWinner, substitutionOptions, tapRating, undo, voidEvent, type MatchState, type SetState, type Tap } from './engine'
+import { attackLabels, disciplineLabels, disciplines, gradeInfo, legacyScale, scale, type Discipline, type EventInput, type Grade, type MatchDoc, type MatchEvent, type Side } from './model'
 import { disciplineStats, formatPercent, playerSummary, ratings, teamSummary } from './stats'
 import { currentMatch, saveMatch, useRecords } from './store'
 import { go, Sample, Segments, SyncBadge } from './ui'
+import { PlayerCards, PointButton, RatingMatrix, TeamRings } from './LiveParts'
+import './live.css'
 
-type Dialog = 'subs' | 'lineup' | 'timeout' | 'log' | 'legend' | 'stats' | 'finish' | 'setEnd' | null
+type Dialog = 'subs' | 'lineup' | 'timeout' | 'log' | 'legend' | 'more' | 'finish' | 'setEnd' | null
 
 export default function Live({ id }: { id: string }) {
   const { matches, loaded } = useRecords()
@@ -37,8 +39,9 @@ function Board({ stored: match }: { stored: MatchDoc }) {
   const set = state.current
   const [dialog, setDialog] = useState<Dialog>(null)
   const [chosen, setChosen] = useState<string | null>(null)
-  const [attack, setAttack] = useState<AttackType>('power')
+  const [panel, setPanel] = useState<'rate' | 'stats'>('rate')
   const [flash, setFlash] = useState('')
+  const rows = useMemo(() => ratings(match), [match])
   const tap = useRef<Tap | null>(null)
 
   // Neues eigenes Aufschlagrecht wählt den Aufschläger vor.
@@ -69,13 +72,13 @@ function Board({ stored: match }: { stored: MatchDoc }) {
 
   function rate(discipline: Discipline, grade: Grade, time: number) {
     if (!selected) return
-    const result = tapRating(latest(), tap.current, selected, discipline, grade, attack, time)
+    const result = tapRating(latest(), tap.current, selected, discipline, grade, time)
     tap.current = result.tap
     commit(() => result.match)
     const rating = active(result.match).at(-1)
     if (rating?.type === 'rating') {
       const player = match.players.find(entry => entry.id === rating.playerId)
-      setFlash(`${player?.name}: ${disciplineLabels[rating.discipline]} ${gradeInfo(rating.discipline, rating.grade)!.label}`)
+      setFlash(`${player?.name}: ${disciplineLabels[rating.discipline]} ${gradeInfo(rating.discipline, rating.grade, rating.v)!.label}`)
     }
   }
   function select(player: string) {
@@ -94,93 +97,127 @@ function Board({ stored: match }: { stored: MatchDoc }) {
   if (state.status === 'finished') return <Finished match={match} state={state} reopen={() => commit(reopenLastSet)} />
   if (!set) return <SetBreak match={match} state={state} error={error} add={add} reopen={() => commit(reopenLastSet)} />
 
-  const summary = teamSummary(ratings(match))
+  const summary = teamSummary(rows)
   const name = (player: string) => match.players.find(entry => entry.id === player)
   const mixed = mixedProblem(match, set.lineup)
   const setsText = `${state.setsWon.us} : ${state.setsWon.them}`
+  const results = state.sets.filter(entry => entry.closed).map(entry => `${entry.score.us}:${entry.score.them}`).join('  ')
+  const teamName = (team: Side) => team === 'us' ? match.teamName : match.opponentName
 
-  const teamBlock = (team: Side) => <div className={'vp-score-team vp-score-' + team}>
-    <span className="vp-score-name">{set.serving === team && <i title="Aufschlag" aria-label="Aufschlag">●</i>}{team === 'us' ? match.teamName : match.opponentName}</span>
-    <div>
-      <button type="button" className="vp-minus" aria-label={`Punkt ${team === 'us' ? 'für uns' : 'Gegner'} zurücknehmen`} disabled={!set.score[team]} onClick={() => { tap.current = null; commit(current => removePoint(current, team)) }}>−</button>
-      <strong data-testid={'score-' + team}>{set.score[team]}</strong>
-      <button type="button" className="vp-plus" aria-label={`Punkt ${team === 'us' ? 'für uns' : 'für Gegner'}`} onClick={() => { tap.current = null; add({ type: 'point', team }) }}>+1</button>
-    </div>
-  </div>
+  function point(team: Side) {
+    tap.current = null
+    add({ type: 'point', team })
+    setFlash('Punkt ' + teamName(team))
+  }
+  function takeBack(team: Side) {
+    tap.current = null
+    const current = latest()
+    const next = removePoint(current, team)
+    if (next === current) return setFlash(`${teamName(team)}: kein Punkt zum Abziehen`)
+    commit(() => next)
+    navigator.vibrate?.(30)
+    setFlash(`−1 Punkt ${teamName(team)}`)
+  }
+  function timeout() {
+    if (set!.timeouts.us >= match.rules.timeouts && !window.confirm('Auszeiten verbraucht. Trotzdem erfassen?')) return
+    add({ type: 'timeout', team: 'us' })
+    setDialog('timeout')
+  }
+
+  const teamLabel = (team: Side) => <p className={'vp-score-name vp-score-' + team}>
+    <i className={set.serving === team ? 'is-serving' : ''} aria-hidden="true" />
+    <span>{teamName(team)}</span>
+    {set.serving === team && <span className="vp-sr">hat Aufschlag</span>}
+  </p>
 
   return <section className="vp-live" aria-label="Live-Erfassung">
     <header className="vp-live-top">
-      <button type="button" className="vp-icon" aria-label="Spiel unterbrechen" onClick={() => go('matches')}><ArrowLeft /></button>
-      {teamBlock('us')}
-      <div className="vp-score-sets"><small>Satz {set.number} · bis {setTarget(match, set.number)}</small><strong aria-label={'Satzstand ' + setsText}>{setsText}</strong>
-        <small>{state.sets.filter(entry => entry.closed).map(entry => `${entry.score.us}:${entry.score.them}`).join('  ') || 'Sätze'}</small></div>
-      {teamBlock('them')}
+      <button type="button" className="vp-round" aria-label="Spiel unterbrechen" onClick={() => go('matches')}><ArrowLeft /></button>
+      <div className="vp-pane vp-scoreboard">
+        {teamLabel('us')}
+        <PointButton label="Punkt für uns" onAdd={() => point('us')} onRemove={() => takeBack('us')} />
+        <div className="vp-score">
+          <small>Satz {set.number} • bis {setTarget(match, set.number)}</small>
+          <p><strong data-testid="score-us" key={'us' + set.score.us}>{set.score.us}</strong><span aria-hidden="true">:</span><strong data-testid="score-them" key={'them' + set.score.them}>{set.score.them}</strong></p>
+          <small aria-label={'Satzstand ' + setsText}>Sätze {setsText}{results && <span> ({results.replaceAll('  ', ', ')})</span>}</small>
+        </div>
+        <PointButton label="Punkt für Gegner" onAdd={() => point('them')} onRemove={() => takeBack('them')} />
+        {teamLabel('them')}
+      </div>
+      <SyncBadge compact />
     </header>
 
-    <div className="vp-live-bar">
-      <Action onClick={stepBack}><Undo2 />Rückgängig</Action>
-      <Action onClick={() => { if (set.timeouts.us < match.rules.timeouts || window.confirm('Auszeiten verbraucht. Trotzdem erfassen?')) { add({ type: 'timeout', team: 'us' }); setDialog('timeout') } }}><Pause />Auszeit {set.timeouts.us}/{match.rules.timeouts}</Action>
-      <Action onClick={() => add({ type: 'timeout', team: 'them' })}>Gegner-Auszeit {set.timeouts.them}</Action>
-      <Action onClick={() => setDialog('subs')}><Repeat />Wechsel {set.substitutions}/{match.rules.substitutions}</Action>
-      <Action onClick={() => setDialog('lineup')}><Users />Aufstellung</Action>
-      <Action onClick={() => setDialog('log')}><ListChecks />Verlauf</Action>
-      <Action onClick={() => setDialog('stats')}><BarChart3 />Team {formatPercent(summary.performance)}</Action>
-      <Action onClick={() => setDialog('legend')}><BookOpen />Legende</Action>
-      <Action onClick={() => setDialog('finish')}><Flag />Beenden</Action>
-      <SyncBadge />
+    <div className="vp-live-alerts">
+      {error && <p role="alert" className="vp-live-alert">{error}</p>}
+      {mixed && match.rules.mixedMode !== 'off' && <p role="alert" className="vp-live-alert">{mixed}</p>}
+      {needsSideSwitch(match, set) && <p role="alert" className="vp-live-alert">Seitenwechsel im Entscheidungssatz. <Action onClick={() => add({ type: 'sides' })}>Seiten gewechselt</Action></p>}
+      {winner && dialog !== 'setEnd' && <p role="alert" className="vp-live-alert">Satzende erreicht. <Action onClick={() => add({ type: 'setEnd' })}>Satz abschließen</Action></p>}
     </div>
 
-    {error && <p role="alert" className="vp-live-alert">{error}</p>}
-    {mixed && match.rules.mixedMode !== 'off' && <p role="alert" className="vp-live-alert">{mixed}</p>}
-    {needsSideSwitch(match, set) && <p role="alert" className="vp-live-alert">Seitenwechsel im Entscheidungssatz. <Action onClick={() => add({ type: 'sides' })}>Seiten gewechselt</Action></p>}
-    {winner && dialog !== 'setEnd' && <p role="alert" className="vp-live-alert">Satzende erreicht. <Action onClick={() => add({ type: 'setEnd' })}>Satz abschließen</Action></p>}
-
-    <div className="vp-live-main">
-      <div className="vp-live-court">
-        <Court lineup={set.lineup} players={match.players} selected={selected} serving={set.serving === 'us'} libero={set.libero} mirrored={set.side === 'right'} onSelect={select} />
-        <div className="vp-row vp-court-tools">
-          <Action aria-label="Rotation zurück" onClick={() => add({ type: 'rotate', step: -1 })}><RotateCcw /></Action>
-          <span>Rotation {set.rotation}</span>
-          <Action aria-label="Rotation vor" onClick={() => add({ type: 'rotate', step: 1 })}><RotateCw /></Action>
-          <Action aria-label="Aufschlagrecht wechseln" onClick={() => add({ type: 'serving', team: set.serving === 'us' ? 'them' : 'us' })}><ArrowLeftRight />Aufschlag</Action>
-          <Action onClick={() => add({ type: 'sides' })}>Seitenwechsel</Action>
-        </div>
-        {set.libero && <div className="vp-row vp-libero">
-          {set.liberoFor
-            ? <Action onClick={() => add({ type: 'liberoOut' })}>Libero zurück für {name(set.liberoFor)?.name}</Action>
-            : selected && [0, 4, 5].includes(set.lineup.indexOf(selected)) && !(set.lineup[0] === selected && set.serving === 'us')
-              ? <Action onClick={() => { add({ type: 'libero', out: selected }); setChosen(set.libero) }}>Libero für {name(selected)?.name}</Action>
-              : <small>Libero: {name(set.libero)?.name} · Hinterfeldspieler wählen</small>}
-        </div>}
-      </div>
-
-      <div className="vp-matrix" role="group" aria-label="Bewertung">
-        <p className="vp-matrix-player">{selected ? <><b>{name(selected)?.jersey}</b> {name(selected)?.name} <small>{name(selected)?.role} · P{set.lineup.indexOf(selected) + 1}{frontRow.includes(set.lineup.indexOf(selected)) ? ' Vorderfeld' : ''}</small></> : 'Spieler im Feld antippen'}
-          <span role="status">{flash}</span></p>
-        {disciplines.map(discipline => <div key={discipline} className="vp-matrix-row" role="group" aria-label={disciplineLabels[discipline]}>
-          <h2>{disciplineLabels[discipline]}</h2>
-          {buttons[discipline].map(button => {
-            const label = gradeInfo(discipline, button.grade)!.label
-            const double = button.double && gradeInfo(discipline, button.double)!.label
-            return <button type="button" key={button.grade} disabled={!selected} className={'vp-rate vp-rate-' + button.grade} data-testid={`rate-${discipline}-${button.grade}`}
-              aria-label={`${disciplineLabels[discipline]} ${label}${double ? `, doppelt ${double}` : ''}`} onClick={event => rate(discipline, button.grade, event.timeStamp)}>
-              <b>{label}</b>{double && <small>2× {double}</small>}
-            </button>
-          })}
-        </div>)}
-        <div className="vp-attack-types"><span>Angriffsart</span>
-          <Segments label="Angriffsart" value={attack} onChange={setAttack} options={attackTypes.map(type => ({ value: type, label: attackLabels[type] }))} /></div>
-      </div>
+    <div className="vp-pane vp-live-court">
+      <Court lineup={set.lineup} players={match.players} selected={selected} serving={set.serving === 'us'} libero={set.libero} liberoFor={set.liberoFor} mirrored={set.side === 'right'} onSelect={select} />
+      {set.libero && <div className="vp-libero">
+        {set.liberoFor
+          ? <Action onClick={() => add({ type: 'liberoOut' })}>Libero zurück für {name(set.liberoFor)?.name}</Action>
+          : selected && [0, 4, 5].includes(set.lineup.indexOf(selected)) && !(set.lineup[0] === selected && set.serving === 'us')
+            ? <Action onClick={() => { add({ type: 'libero', out: selected }); setChosen(set.libero) }}>Libero für {name(selected)?.name}</Action>
+            : <small>Libero: {name(set.libero)?.name} · Hinterfeldspieler wählen</small>}
+      </div>}
     </div>
 
+    <div className="vp-pane vp-live-rating">
+      <div className="vp-tabs" role="group" aria-label="Ansicht">
+        <button type="button" aria-pressed={panel === 'rate'} onClick={() => setPanel('rate')}><ListChecks aria-hidden="true" />Aktion bewerten</button>
+        <button type="button" aria-pressed={panel === 'stats'} onClick={() => setPanel('stats')}><BarChart3 aria-hidden="true" />Statistik</button>
+      </div>
+      <p className="vp-live-status">
+        <span>{selected ? <><b>{name(selected)?.jersey} {name(selected)?.name}</b> · P{set.lineup.indexOf(selected) + 1}</> : <b>Spieler im Feld antippen</b>}</span>
+        <span role="status">{flash}</span>
+      </p>
+      {panel === 'rate'
+        ? <RatingMatrix disabled={!selected} onRate={rate} />
+        : <div className="vp-live-stats"><PlayerTable match={match} /><Action onClick={() => go('analysis/match/' + match.id)}>Vollständige Analyse</Action></div>}
+    </div>
+
+    <div className="vp-pane vp-live-bar" role="toolbar" aria-label="Spielsteuerung">
+      <button type="button" className="vp-control vp-undo" onClick={stepBack}><Undo2 aria-hidden="true" />Rückgängig</button>
+      <button type="button" className="vp-control" onClick={() => { tap.current = null; add({ type: 'rotate', step: 1 }) }}><RotateCw aria-hidden="true" />Rotation<em data-testid="rotation">{set.rotation}</em></button>
+      <button type="button" className="vp-control" onClick={() => add({ type: 'sides' })}><ArrowLeftRight aria-hidden="true" />Seitenwechsel</button>
+      <i className="vp-divider" aria-hidden="true" />
+      <button type="button" className="vp-control" onClick={timeout}><Pause aria-hidden="true" />Auszeit {set.timeouts.us}/{match.rules.timeouts}</button>
+      <button type="button" className="vp-control" onClick={() => setDialog('subs')}><Repeat aria-hidden="true" />Wechsel {set.substitutions}/{match.rules.substitutions}</button>
+      <button type="button" className="vp-control" onClick={() => setDialog('lineup')}><Users aria-hidden="true" />Aufstellung</button>
+      <button type="button" className="vp-control" onClick={() => setDialog('more')}><Ellipsis aria-hidden="true" />Mehr</button>
+    </div>
+
+    <section className="vp-pane vp-live-players" aria-label="Einzelspielerperformance">
+      <h2><i aria-hidden="true" />Einzelspieler – {match.teamName}</h2>
+      <PlayerCards lineup={set.lineup} players={match.players} rows={rows} selected={selected} onSelect={select} />
+    </section>
+    <section className="vp-pane vp-live-team" aria-label="Teamperformance">
+      <h2><BarChart3 aria-hidden="true" />Teamperformance – {match.teamName}</h2>
+      <TeamRings summary={summary} />
+    </section>
+
+    {dialog === 'more' && <GlassDialog title="Weitere Aktionen" onClose={() => setDialog(null)}>
+      <div className="vp-stack">
+        <Action onClick={() => { add({ type: 'timeout', team: 'them' }); setFlash('Auszeit ' + match.opponentName); setDialog(null) }}><Pause />Gegner-Auszeit erfassen ({set.timeouts.them})</Action>
+        <Action onClick={() => { add({ type: 'serving', team: set.serving === 'us' ? 'them' : 'us' }); setDialog(null) }}><ArrowLeftRight />Aufschlagrecht wechseln</Action>
+        <Action onClick={() => { add({ type: 'rotate', step: -1 }); setDialog(null) }}><RotateCcw />Rotation zurück</Action>
+        <Action onClick={() => setDialog('log')}><ListChecks />Spielverlauf und Korrektur</Action>
+        <Action onClick={() => setDialog('legend')}><BookOpen />Legende</Action>
+        <Action onClick={() => setDialog('finish')}><Flag />Satz oder Spiel beenden</Action>
+      </div>
+    </GlassDialog>}
     {dialog === 'subs' && <Substitutions match={match} set={set} close={() => setDialog(null)} apply={(out, into) => { add({ type: 'substitution', out, in: into }); setChosen(into); setDialog(null) }} />}
     {dialog === 'lineup' && <LineupEditor match={match} set={set} close={() => setDialog(null)} apply={lineup => { add({ type: 'lineup', lineup }); setDialog(null) }} />}
     {dialog === 'timeout' && <Timeout match={match} set={set} close={() => setDialog(null)} />}
     {dialog === 'log' && <Log match={match} state={state} close={() => setDialog(null)} remove={event => commit(current => voidEvent(current, event))} correct={(event, change) => commit(current => correctRating(current, event, change))} />}
-    {dialog === 'stats' && <GlassDialog title="Leistung im Spiel" onClose={() => setDialog(null)}><PlayerTable match={match} /><Action onClick={() => go('analysis/match/' + match.id)}>Vollständige Analyse</Action></GlassDialog>}
     {dialog === 'legend' && <GlassDialog title="Legende" onClose={() => setDialog(null)}>
       {disciplines.map(key => <p key={key}><b>{disciplineLabels[key]}:</b> {scale[key].map(entry => `${entry.label} ${entry.points}`).join(' · ')}</p>)}
       <p>Zweiter Tipp innerhalb von 0,3 Sekunden wandelt dieselbe Bewertung um. Bewertungen vergeben keine Spielpunkte.</p>
+      <p>+1 gedrückt halten zieht genau einen Punkt ab.</p>
+      <p className="vp-hint">Bewertungen aus älteren Spielen behalten ihre damaligen Punktwerte, zum Beispiel Aufschlag und Block „Gut“ 50 und „Sehr gut“ 75.</p>
     </GlassDialog>}
     {dialog === 'setEnd' && <GlassDialog title={`Satz ${set.number} beenden?`} onClose={() => setDialog(null)}>
       <p className="vp-big">{set.score.us} : {set.score.them}</p>
@@ -200,7 +237,7 @@ function Board({ stored: match }: { stored: MatchDoc }) {
 function describe(match: MatchDoc, event: MatchEvent) {
   const name = (id: string) => match.players.find(player => player.id === id)?.name ?? '?'
   switch (event.type) {
-    case 'rating': return `${name(event.playerId)} · ${disciplineLabels[event.discipline]} ${gradeInfo(event.discipline, event.grade)!.label}${event.attackType ? ' · ' + attackLabels[event.attackType] : ''}`
+    case 'rating': return `${name(event.playerId)} · ${disciplineLabels[event.discipline]} ${gradeInfo(event.discipline, event.grade, event.v)!.label}${event.attackType ? ' · ' + attackLabels[event.attackType] : ''}`
     case 'point': return `Punkt ${event.team === 'us' ? match.teamName : match.opponentName}`
     case 'substitution': return `Wechsel ${name(event.out)} → ${name(event.in)}`
     case 'libero': return `Libero für ${name(event.out)}`
@@ -233,7 +270,7 @@ function Log({ match, state, close, remove, correct }: {
         <label>Spieler<select value={event.playerId} onChange={e => correct(event.id, { playerId: e.target.value, grade: event.grade })}>
           {match.players.map(player => <option key={player.id} value={player.id}>{player.jersey} {player.name}</option>)}</select></label>
         <label>Bewertung<select value={event.grade} onChange={e => correct(event.id, { playerId: event.playerId, grade: e.target.value as Grade })}>
-          {scale[event.discipline].map(entry => <option key={entry.grade} value={entry.grade}>{entry.label}</option>)}</select></label>
+          {(event.v === 2 ? scale : legacyScale)[event.discipline].map(entry => <option key={entry.grade} value={entry.grade}>{entry.label}</option>)}</select></label>
       </div>}
     </li>)}</ul>
   </GlassDialog>
@@ -243,7 +280,7 @@ function Substitutions({ match, set, close, apply }: { match: MatchDoc; set: Set
   const [out, setOut] = useState<string | null>(null)
   const options = out ? substitutionOptions(match, set, out) : []
   return <GlassDialog title={out ? 'Wer kommt?' : 'Wer geht?'} onClose={close}>
-    {!out ? <Court lineup={set.lineup} players={match.players} selected={null} libero={set.libero} onSelect={player => setOut(player)} />
+    {!out ? <Court lineup={set.lineup} players={match.players} selected={null} libero={set.libero} mirrored={set.side === 'right'} onSelect={player => setOut(player)} />
       : <div className="vp-stack">
         <p>Raus: {match.players.find(player => player.id === out)?.name}</p>
         {!options.length && <p>Keine Bankspieler vorhanden.</p>}
@@ -262,10 +299,15 @@ function LineupEditor({ match, set, close, apply }: { match: MatchDoc; set: SetS
   const mixed = mixedProblem(match, lineup)
   return <GlassDialog title="Aufstellung korrigieren" onClose={close}>
     <p className="vp-hint">Korrektur ohne Wechselzählung. Die Änderung wird protokolliert.</p>
-    <CourtPicker lineup={lineup} players={match.players} libero={set.libero} onChange={setLineup} />
+    <RotateRow onRotate={step => setLineup(rotate(lineup, step))} />
+    <CourtPicker lineup={lineup} players={match.players} libero={set.libero} mirrored={set.side === 'right'} onChange={setLineup} />
     {mixed && <p role="alert">{mixed}</p>}
     <Action className="vp-primary" disabled={Boolean(mixed) && match.rules.mixedMode === 'block'} onClick={() => apply(lineup)}>Übernehmen</Action>
   </GlassDialog>
+}
+
+function RotateRow({ onRotate }: { onRotate: (step: 1 | -1) => void }) {
+  return <div className="vp-row"><Action onClick={() => onRotate(-1)}><RotateCcw />Zurückrotieren</Action><Action onClick={() => onRotate(1)}><RotateCw />Weiterrotieren</Action></div>
 }
 
 function Timeout({ match, set, close }: { match: MatchDoc; set: SetState; close: () => void }) {
@@ -312,8 +354,9 @@ function SetBreak({ match, state, add, reopen, error }: { match: MatchDoc; state
     {!decided && number <= match.rules.bestOf && <>
       <h2>Aufstellung Satz {number}</h2>
       <div className="vp-setup-court">
-        <CourtPicker lineup={lineup} players={match.players} libero={last.libero} onChange={setLineup} />
+        <CourtPicker lineup={lineup} players={match.players} libero={last.libero} mirrored={side === 'right'} onChange={setLineup} />
         <div className="vp-fields vp-one">
+          <RotateRow onRotate={step => setLineup(rotate(lineup, step))} />
           <Action onClick={() => setLineup(last.lineup.map(id => id === last.libero ? last.liberoFor! : id))}>Letzte Rotation übernehmen</Action>
           <p>Erster Aufschlag</p>
           <Segments label="Erster Aufschlag" value={serving} onChange={setServing} options={[{ value: 'us', label: 'Wir' }, { value: 'them', label: match.opponentName }]} />

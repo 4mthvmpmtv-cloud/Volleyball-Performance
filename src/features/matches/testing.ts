@@ -1,6 +1,6 @@
 // Synthetische Daten ausschließlich für automatisierte Tests.
 import { append, setWinner, replay, tapRating } from './engine.js'
-import { buttons, disciplines, rulePresets, attackTypes, type MatchDoc, type Role, type Side } from './model.js'
+import { buttons, disciplines, rulePresets, type MatchDoc, type Role, type Side } from './model.js'
 
 export function sampleMatch(): MatchDoc {
   const roles: Role[] = ['AA', 'MB', 'Z', 'AA', 'MB', 'DIA', 'L', 'AA', 'Z']
@@ -24,11 +24,10 @@ export function playedMatch(seed: number, base: MatchDoc = shared): MatchDoc {
       const court = replay(match).current!.lineup
       for (let i = 0; i <= random(3); i++) {
         const discipline = disciplines[random(5)]
-        const button = buttons[discipline][random(3)]
+        const button = buttons[discipline][random(4)]
         const player = court[random(6)]
-        const type = attackTypes[random(4)]
-        const first = tapRating(match, null, player, discipline, button.grade, type, time += 1000)
-        match = button.double && random(100) < 30 ? tapRating(first.match, first.tap, player, discipline, button.grade, type, time += 100).match : first.match
+        const first = tapRating(match, null, player, discipline, button.grade, time += 1000)
+        match = button.double && random(100) < 30 ? tapRating(first.match, first.tap, player, discipline, button.grade, time += 100).match : first.match
       }
       const team: Side = random(100) < 52 ? 'us' : 'them'
       match = append(match, { type: 'point', team })

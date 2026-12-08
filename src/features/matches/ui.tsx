@@ -11,7 +11,7 @@ export const today = () => {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`
 }
 
-export function SyncBadge() {
+export function SyncBadge({ compact }: { compact?: boolean }) {
   const { sync, pending, conflicts, localError } = useRecords()
   const text = localError ? 'Speichern auf dem Gerät fehlgeschlagen'
     : conflicts.length ? `${conflicts.length} Konflikt(e)`
@@ -22,7 +22,10 @@ export function SyncBadge() {
     : pending ? 'Gespeichert · Übertragung folgt' : 'In der Cloud gespeichert'
   const bad = localError || conflicts.length > 0 || sync === 'error' || sync === 'unauthorized'
   const Icon = bad ? AlertTriangle : sync === 'offline' ? CloudOff : sync === 'synced' ? Check : RefreshCw
-  return <button type="button" className={'vp-sync' + (bad ? ' vp-sync-bad' : '')} onClick={() => void syncNow()} aria-live="polite" title="Jetzt synchronisieren"><Icon aria-hidden="true" />{text}</button>
+  // Im Live-Spiel nur Symbol und Kurzwort; der volle Wortlaut bleibt für Vorleser und als Hinweis erhalten.
+  const short = localError ? 'Fehler' : conflicts.length ? 'Konflikt' : sync === 'offline' ? 'Offline' : sync === 'syncing' || pending ? 'Sync' : bad ? 'Lokal' : 'Cloud'
+  return <button type="button" className={(compact ? 'vp-round vp-sync-compact' : 'vp-sync') + (bad ? ' vp-sync-bad' : '')} onClick={() => void syncNow()} aria-live="polite"
+    aria-label={compact ? text : undefined} title={compact ? text : 'Jetzt synchronisieren'}><Icon aria-hidden="true" />{compact ? <small>{short}</small> : text}</button>
 }
 
 export function Segments<T extends string | number>({ label, value, options, onChange }: {

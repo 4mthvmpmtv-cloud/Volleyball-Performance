@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.0.0-rc.3 · 08.12.2026 (noch nicht veröffentlicht)
+
+- Live-Spielbereich nach Referenzbild neu aufgebaut: Spielstandleiste, Holzspielfeld mit seitlichem Netz, 20 Bewertungstasten, Steuerleiste, Einzelspielerkarten, fünf Teamringe.
+- +1 gedrückt halten zieht genau einen Punkt ab; Minus-Tasten entfallen.
+- Rotation gleitet in 400 ms, auch bei Rückgängig und im Aufstellungseditor.
+- Einheitliche Bewertungsskala 0/25/75/100; ältere Spiele behalten ihre Werte ([Zuordnung](docs/development/BEWERTUNGSSKALA.md)). Angriffsarten werden nicht mehr erfasst.
+- Kompatibilität: **alle Geräte vor der nächsten Erfassung aktualisieren** – rc.2 kann neue Spiele nicht auswerten. Keine Datenbankmigration.
+- [Abnahme rc.3](docs/testing/ABNAHME-RC3.md).
+
 ## 1.0.0-rc.2 · 08.12.2026 (noch nicht veröffentlicht)
 
 - Saisonverwaltung, CSV, Schnellstart, Bereich „Mehr“ und Designvorschau-Button aus der Oberfläche entfernt. Gespeicherte Daten bleiben erhalten.
