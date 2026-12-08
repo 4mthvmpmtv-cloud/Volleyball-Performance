@@ -147,7 +147,7 @@ export default function Analysis({ kind, id }: { kind?: string; id?: string }) {
     {view !== 'rotation' && <>
       <div className="vp-kpis">
         <Kpi label={view === 'team' ? 'Teamperformance' : 'Gesamtperformance'} value={formatPercent(summary.performance)}
-          hint={(view === 'player' && selected?.summary.note) || (summary.missing.length ? `${summary.missing.length} Disziplin(en) ohne Daten` : view === 'player' ? 'positionsgewichtet · ' + selected?.summary.role : 'je Disziplin 20 %')} />
+          hint={(view === 'player' && selected?.summary.note) || (summary.missing.length ? `${summary.missing.length} Disziplin(en) ohne Daten` : view === 'player' ? 'positionsgewichtet · ' + selected?.summary.roleLabel : 'je Disziplin 20 %')} />
         <Kpi label="Positivquote" value={formatPercent(summary.positive)} />
         <Kpi label="Ballkontakte" value={String(summary.n)} hint={summary.n < 10 ? 'geringe Stichprobe' : undefined} />
         <Kpi label="Sätze" value={`${balance.sets.us}:${balance.sets.them}`} hint={matches.length > 1 ? `Siegquote ${formatPercent(balance.winRate)}` : undefined} />
@@ -170,7 +170,7 @@ export default function Analysis({ kind, id }: { kind?: string; id?: string }) {
         <div className="vp-table-wrap"><table><thead><tr><th>Spieler</th><th>Rolle</th><th>Gesamt</th><th>Aktionen</th></tr></thead>
           <tbody>{players.filter(entry => entry.summary.n).sort((a, b) => (b.summary.performance ?? -1) - (a.summary.performance ?? -1)).map(entry =>
             <tr key={entry.id}><th scope="row"><button type="button" className="vp-link" onClick={() => { setPlayer(entry.id); setView('player') }}>{entry.name}</button></th>
-              <td>{entry.summary.role}</td><td>{formatPercent(entry.summary.performance)}</td><td><Sample n={entry.summary.n} /></td></tr>)}</tbody></table></div>
+              <td>{entry.summary.roleLabel}</td><td>{formatPercent(entry.summary.performance)}</td><td><Sample n={entry.summary.n} /></td></tr>)}</tbody></table></div>
       </Card>}
     </>}
 

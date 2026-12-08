@@ -161,7 +161,7 @@ export function teamReport(input: MatchDoc[], title: string) {
     ...disciplines.map(key => ({ title: shortNames[key], width: 47, right: true }))],
     [...players.values()].map(player => ({ player, summary: playerSummary(rows.filter(row => row.playerId === player.id)) }))
       .filter(entry => entry.summary.n).sort((a, b) => (b.summary.performance ?? -1) - (a.summary.performance ?? -1))
-      .map(({ player, summary: own }) => [player.name, own.role ?? 'div.', formatPercent(own.performance), String(own.n),
+      .map(({ player, summary: own }) => [player.name, own.roleLabel, formatPercent(own.performance), String(own.n),
         ...disciplines.map(key => formatPercent(own.byDiscipline[key].performance))]))
   if (matches.length > 1) {
     layout.heading('Leistungsentwicklung (je Spiel und kumuliert)')
@@ -182,7 +182,7 @@ export function playerReport(input: MatchDoc[], title: string, playerIds: string
     const rows = matches.flatMap(match => ratings(match)).filter(row => row.playerId === id)
     const summary = playerSummary(rows)
     const own = matches.filter(match => match.players.some(entry => entry.id === id))
-    layout.page(`${player.name} · ${title}`, `Spielerbericht · ${player.jersey ? 'Nr. ' + player.jersey + ' · ' : ''}${summary.role ?? player.role} · ${period(own)} · ${own.length} Spiel(e)`)
+    layout.page(`${player.name} · ${title}`, `Spielerbericht · ${player.jersey ? 'Nr. ' + player.jersey + ' · ' : ''}${summary.roleLabel || player.role} · ${period(own)} · ${own.length} Spiel(e)`)
     layout.tiles([
       { label: 'Gesamtperformance', value: formatPercent(summary.performance), hint: summary.note || (summary.missing.length ? `${summary.missing.length} Disziplin(en) ohne Daten` : 'positionsgewichtet') },
       { label: 'Positivquote', value: formatPercent(summary.positive), hint: '' },

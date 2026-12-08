@@ -52,13 +52,14 @@ export const buttons: Record<Discipline, { grade: Grade; double?: Grade }[]> = {
 export const doubleTapMs = 300
 export const gradeInfo = (discipline: Discipline, grade: Grade, v?: 2) => (v === 2 ? scale : legacyScale)[discipline].find(entry => entry.grade === grade)
 
-/** Positionsgewichte (VP-08). Für UNI ist keine Gewichtung freigegeben. */
-export const roleWeights: Record<Exclude<Role, 'UNI'>, Record<Discipline, number>> = {
+/** Positionsgewichte der Spielerperformance (VP-08; Universal freigegeben mit 1.0.0-rc.4). */
+export const roleWeights: Record<Role, Record<Discipline, number>> = {
   AA: { serve: 15, block: 10, reception: 35, set: 5, attack: 35 },
   MB: { serve: 15, block: 40, reception: 10, set: 5, attack: 30 },
   DIA: { serve: 15, block: 25, reception: 10, set: 5, attack: 45 },
   Z: { serve: 15, block: 10, reception: 10, set: 60, attack: 5 },
   L: { serve: 0, block: 0, reception: 80, set: 20, attack: 0 },
+  UNI: { serve: 20, block: 20, reception: 20, set: 20, attack: 20 },
 }
 export const teamWeights: Record<Discipline, number> = { serve: 20, block: 20, reception: 20, set: 20, attack: 20 }
 

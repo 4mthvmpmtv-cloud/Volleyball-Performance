@@ -71,7 +71,8 @@ export function PlayerCards({ lineup, players, rows, selected, onSelect }: {
         <b>{player.jersey || '–'}</b>
         <span>{player.name}</span>
         <strong>{summary.performance === null ? '–' : formatPercent(summary.performance)}</strong>
-        {summary.performance === null && summary.n > 0 && <small>{summary.n} Akt.</small>}
+        {/* kleine Stichprobe bleibt gekennzeichnet */}
+        {summary.n > 0 && (summary.n < 5 || summary.performance === null) && <small>{summary.n} Akt.</small>}
       </button>
     </li>
   })}</ul>
