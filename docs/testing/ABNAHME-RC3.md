@@ -54,7 +54,15 @@ Einzelne Ausreißer bis 129 ms.
 
 ## Automatisierte Ergebnisse
 
-CI_PLATZHALTER
+GitHub-CI vom 08.12.2026 (Code-Stand `fda786a`), alles bestanden:
+
+| Prüfung | Ergebnis |
+|---|---|
+| Codeprüfung, Build, Produktionsausschluss, Paket-Audit | bestanden, 0 Schwachstellen |
+| Unit-Tests (u. a. Skala, alte Spiele, Farbgrenzen) | 37 bestanden, 6 ohne Datenbank übersprungen |
+| Oberflächentests Chromium inkl. Bildvergleich | 32 bestanden, 7 ohne Datenbank übersprungen |
+| Mit Datenbank, Chromium: Server, Teams, Spielbetrieb, freie Kader, Live-Bereich | 6 + 7 bestanden |
+| Mit Datenbank, WebKit (Safari-Engine): Teams, Einstellungen, Live-Bereich | 10 bestanden |
 
 ## Nicht geprüft
 
