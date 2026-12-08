@@ -2,15 +2,20 @@
 .vp-app.vp-is-live { padding:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)); background:var(--glass-scene) }
 .vp-is-live .vp-main { max-width:none }
 .vp-live {
-  --pane:linear-gradient(118deg,#fff0 28%,#ffffff55 44%,#fff0 62%),linear-gradient(170deg,#ffffffdb,#eef5f9c4 55%,#dce9f1cc);
+  --pane-sheen:color-mix(in srgb,#fff calc(var(--glass-reflection) * .75),transparent);
+  --pane-body:linear-gradient(170deg,#fffffff0,#eef5f9de 55%,#d3e3eee6);
   --pane-edge:#ffffffd9; --chip:#ffffffe8; --chip-edge:#ffffff; --rule:#2c47562b; --active:#d3f3d2; --active-edge:#12742f; --shine:#ffffffd0;
   position:relative; display:flex; flex-direction:column; gap:8px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 :root:not([data-theme=light]) .vp-live {
-  --pane:linear-gradient(118deg,#fff0 28%,#ffffff14 44%,#fff0 62%),linear-gradient(170deg,#2f424fe0,#1a2833d4 55%,#141f28db);
+  --pane-sheen:color-mix(in srgb,#fff calc(var(--glass-reflection) * .17),transparent);
+  --pane-body:linear-gradient(170deg,#344a59e6,#1b2a36de 55%,#121c25eb);
   --pane-edge:#ffffff38; --chip:#ffffff1c; --chip-edge:#ffffff30; --rule:#ffffff1f; --active:#1f5a34; --active-edge:#7fd695; --shine:#ffffff30 }
-.vp-pane { min-width:0; border-radius:22px; border:1px solid var(--pane-edge); background:var(--pane);
-  box-shadow:0 14px 30px -16px #05121f99,inset 0 1px var(--shine),inset 0 -1px #00000012;
-  -webkit-backdrop-filter:blur(var(--glass-blur)) saturate(1.25); backdrop-filter:blur(var(--glass-blur)) saturate(1.25) }
+/* Ohne Foto im Hintergrund entsteht das Glas aus Verläufen und Kantenlicht, ganz ohne Filter: Schrift bleibt scharf. */
+.vp-pane { min-width:0; border-radius:22px; border:1px solid var(--pane-edge);
+  background:linear-gradient(118deg,#fff0 26%,var(--pane-sheen) 44%,#fff0 60%),var(--pane-body);
+  box-shadow:0 0 0 1px var(--glass-edge-dark),0 16px 32px -18px #05121fb0,inset 1px 1.5px 0 var(--shine),inset -1px -1px 0 var(--shine),
+    inset 0 0 calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -.9) var(--shine),
+    inset 0 calc(var(--glass-refract) * -1.2) calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -1.4) #0a1c2a70 }
 .vp-live h2 { font-size:.9rem }
 
 /* Spielstand */
@@ -20,17 +25,19 @@
 .vp-sync-compact svg { width:18px; height:18px; color:var(--success) }
 .vp-sync-compact small { font-size:.6rem; font-weight:700; line-height:1.1 }
 .vp-sync-compact.vp-sync-bad svg { color:var(--warning) }
+.vp-pane.vp-scoreboard { background:var(--pane-body) }
 .vp-scoreboard { display:grid; grid-template-columns:minmax(0,1fr) auto minmax(190px,auto) auto minmax(0,1fr); gap:8px clamp(8px,2vw,28px); align-items:center; padding:4px 14px; min-height:88px }
 .vp-score-name { display:flex; align-items:center; justify-content:center; gap:10px; min-width:0; font-size:clamp(1rem,1.9vw,1.45rem); font-weight:750 }
 .vp-score-name i { flex:none; width:18px; height:18px; border-radius:50%; background:#9aa4ab; box-shadow:inset 0 1px 2px #0004 }
 .vp-score-name i.is-serving { background:#17913a; box-shadow:0 0 0 4px #17913a40 }
 .vp-score-name span:not(.vp-sr) { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; overflow:hidden; line-height:1.15; overflow-wrap:anywhere; hyphens:auto }
 .vp-score { display:grid; justify-items:center; line-height:1.15 }
-.vp-score small { font-size:.78rem; font-weight:600; white-space:nowrap }
-.vp-score small span { color:var(--muted) }
+.vp-score small { font-size:.78rem; font-weight:650; white-space:nowrap }
+.vp-score small span { font-weight:600 }
 .vp-score p { display:grid; grid-template-columns:2ch auto 2ch; gap:.25ch; align-items:center; text-align:center; font-size:clamp(2.4rem,6.2dvh,3.5rem); font-weight:800; line-height:1; font-variant-numeric:tabular-nums }
 .vp-score p strong { animation:vp-count .25s ease-out }
-@keyframes vp-count { from { transform:scale(1.25); color:var(--active-edge) } }
+/* Nur die Farbe blitzt auf: skalierte Schrift würde unscharf gezeichnet. */
+@keyframes vp-count { from { color:var(--active-edge) } }
 .vp-plus { position:relative; overflow:hidden; width:clamp(68px,7vw,96px); height:58px; border-radius:16px; color:#fff; font-size:1.5rem; font-weight:800; touch-action:manipulation;
   background:linear-gradient(180deg,color-mix(in srgb,var(--club) 88%,#000),color-mix(in srgb,var(--club) 58%,#000)); border:1px solid #ffffff55; box-shadow:0 8px 18px -8px #05121fa0,inset 0 1px #ffffff55 }
 .vp-plus span { position:relative; z-index:1 }
@@ -73,7 +80,7 @@
 /* Spielsteuerung */
 .vp-live-bar { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:18px }
 .vp-control { flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; min-width:0; padding:4px 8px; border-radius:14px; white-space:nowrap; font-weight:650; font-size:.9rem;
-  background:var(--chip); border:1px solid var(--chip-edge); box-shadow:0 5px 12px -8px #05121f90 }
+  background:linear-gradient(180deg,var(--pane-sheen),#fff0 55%),var(--chip); border:1px solid var(--chip-edge); box-shadow:inset 0 1px var(--shine),0 6px 14px -8px #05121fa0 }
 .vp-control:active { filter:brightness(.92); transform:scale(.97) }
 .vp-control em { font-style:normal; font-size:.72rem; min-width:20px; padding:0 5px; border-radius:10px; background:var(--active) }
 .vp-divider { align-self:stretch; width:1px; margin:6px 4px; background:var(--rule) }
@@ -85,7 +92,7 @@
 .vp-player-cards,.vp-gauges { list-style:none; margin:0; padding:0 }
 .vp-player-cards { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
 .vp-player-cards button { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; min-height:72px; padding:3px 2px; border-radius:15px; line-height:1.2;
-  background:var(--chip); border:2px solid var(--chip-edge); box-shadow:0 5px 12px -8px #05121f90 }
+  background:linear-gradient(180deg,var(--pane-sheen),#fff0 55%),var(--chip); border:2px solid var(--chip-edge); box-shadow:inset 0 1px var(--shine),0 6px 14px -8px #05121fa0 }
 .vp-player-cards button[aria-pressed=true] { background:var(--active); border-color:var(--active-edge) }
 .vp-player-cards b { font-size:1.35rem; line-height:1.1; font-variant-numeric:tabular-nums }
 .vp-player-cards span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; font-size:.72rem; font-weight:600; line-height:1.15; max-width:100%; overflow:hidden; overflow-wrap:anywhere; text-align:center }
@@ -137,7 +144,7 @@
 
 /* Hochformat und schmale Geräte */
 @media (max-width:899px), (orientation:portrait) {
-  .vp-live-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); -webkit-backdrop-filter:none; backdrop-filter:none }
+  .vp-live-bar { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)) }
   .vp-divider { display:none }
   .vp-gauges { --gauge:min(100px,27vw) }
 }
@@ -145,7 +152,8 @@
   .vp-live-top { position:sticky; top:-56px; z-index:3; grid-template-columns:48px minmax(0,1fr) 56px; grid-template-areas:'back . sync' 'board board board' }
   .vp-live-top > .vp-round:first-child { grid-area:back }
   .vp-live-top > .vp-sync-compact { grid-area:sync }
-  .vp-scoreboard { grid-area:board; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:'us score them' 'plus-us score plus-them'; gap:4px 6px; padding:6px 8px; background-color:var(--bg) }
+  .vp-scoreboard { grid-area:board; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr); grid-template-areas:'us score them' 'plus-us score plus-them'; gap:4px 6px; padding:6px 8px }
+  .vp-pane.vp-scoreboard { background:var(--pane-body),var(--bg) }
   .vp-scoreboard > .vp-score-us { grid-area:us }
   .vp-scoreboard > .vp-score-them { grid-area:them }
   .vp-scoreboard > .vp-plus { justify-self:center; width:76px; height:48px }
