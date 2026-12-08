@@ -94,13 +94,16 @@ test('selects, adjusts and restores backgrounds, also offline', async ({ page, c
   }
 })
 
-for (const width of [390, 1180]) {
+for (const width of [320, 390, 1180]) {
   test(`shows four destinations and no duplicate actions at ${width}`, async ({ page }) => {
     await page.setViewportSize({ width, height: 820 })
     await page.goto('/#app/dashboard')
     const links = page.getByRole('navigation').getByRole('link')
     await expect(links).toHaveCount(4)
     for (const name of ['Dashboard', 'Spielbetrieb', 'Analyse', 'Teams & Spieler']) await expect(page.getByRole('link', { name, exact: true })).toBeVisible()
+    // Beschriftungen bleiben einzeilig und innerhalb ihrer Schaltfläche.
+    expect(await links.evaluateAll(items => items.filter(item => item.scrollWidth > item.clientWidth + 1
+      || item.querySelector('span')!.getBoundingClientRect().height > 20).map(item => item.textContent))).toEqual([])
     await expect(page.getByText(/Schnellstart|Designvorschau|Geräteeinstellungen/)).toHaveCount(0)
     await page.goto('/#app/more')
     await expect(page.getByRole('heading', { level: 1, name: 'Volleyball-Performance' })).toBeVisible()
