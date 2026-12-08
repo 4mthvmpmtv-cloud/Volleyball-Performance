@@ -1,7 +1,8 @@
-import { memo, useEffect, useRef, useState, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type PointerEvent } from 'react'
 import { ArrowUpFromDot, Hand, Shield, Volleyball, Zap } from 'lucide-react'
 import { buttons, disciplineLabels, disciplines, gradeInfo, type Discipline, type Grade, type MatchPlayer } from './model'
-import { formatPercent, playerSummary, toneOf, type Rating, type Summary } from './stats'
+import { PerformanceRing } from './PerformanceRing'
+import { playerSummary, type Rating, type Summary } from './stats'
 
 const holdMs = 600
 
@@ -68,31 +69,22 @@ export function PlayerCards({ lineup, players, rows, selected, onSelect }: {
     const summary = playerSummary(rows.filter(row => row.playerId === player.id))
     return <li key={player.id}>
       <button type="button" aria-pressed={selected === player.id} onClick={() => onSelect(player.id)} title={summary.note || undefined}>
-        <b>{player.jersey || '–'}</b>
-        <span>{player.name}</span>
-        <strong>{summary.performance === null ? '–' : formatPercent(summary.performance)}</strong>
-        {/* kleine Stichprobe bleibt gekennzeichnet */}
-        {summary.n > 0 && (summary.n < 5 || summary.performance === null) && <small>{summary.n} Akt.</small>}
+        <em>
+          <b>{player.jersey || '–'}</b>
+          {/* kleine Stichprobe bleibt gekennzeichnet */}
+          {summary.n > 0 && (summary.n < 5 || summary.performance === null) && <small>{summary.n} Akt.</small>}
+        </em>
+        <span className="vp-card-name">{player.name}</span>
+        <span className="vp-ring-fit"><PerformanceRing value={summary.performance} label={'Gesamtperformance ' + player.name} /></span>
       </button>
     </li>
   })}</ul>
 }
 
-const ringNames: Record<Discipline, string> = { ...disciplineLabels, reception: 'Annahme' }
-const circumference = 2 * Math.PI * 44
-
-const Ring = memo(function Ring({ discipline, value }: { discipline: Discipline; value: number | null }) {
-  const share = value === null ? 0 : Math.min(100, Math.max(0, value))
-  return <li className={'vp-gauge' + (value === null ? '' : ' vp-tone-' + toneOf(value))} data-testid={'ring-' + discipline}
-    aria-label={`${disciplineLabels[discipline]}: ${value === null ? 'keine Daten' : formatPercent(value)}`}>
-    <svg viewBox="0 0 100 100" aria-hidden="true">
-      <circle className="vp-gauge-track" cx="50" cy="50" r="44" />
-      <circle className="vp-gauge-value" cx="50" cy="50" r="44" strokeDasharray={circumference} strokeDashoffset={circumference * (1 - share / 100)} />
-    </svg>
-    <span aria-hidden="true"><small>{ringNames[discipline]}</small><strong>{formatPercent(value)}</strong></span>
-  </li>
-})
+export const ringNames: Record<Discipline, string> = { ...disciplineLabels, reception: 'Annahme' }
 
 export function TeamRings({ summary }: { summary: Summary }) {
-  return <ul className="vp-gauges">{disciplines.map(key => <Ring key={key} discipline={key} value={summary.byDiscipline[key].performance} />)}</ul>
+  return <ul className="vp-gauges">{disciplines.map(key => <li key={key}>
+    <PerformanceRing testId={'ring-' + key} value={summary.byDiscipline[key].performance} label={disciplineLabels[key]}><small>{ringNames[key]}</small></PerformanceRing>
+  </li>)}</ul>
 }

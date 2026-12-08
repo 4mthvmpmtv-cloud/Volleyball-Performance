@@ -141,7 +141,13 @@ export function mergePlayers(data: Roster, sourceId: string, targetId: string) {
   const openTeams = new Set(data.teams.filter(row => !row.archived).map(row => row.id))
   const additions = data.memberships.filter(row => row.playerId === source.id && openTeams.has(row.teamId) &&
     !existing.has(row.teamId + '/' + row.seasonId))
-  data.memberships.push(...additions.map(row => ({ ...row, id: crypto.randomUUID(), playerId: target.id })))
+  // Je Mannschaft höchstens eine aktive Zuordnung; weitere werden inaktiv übernommen.
+  const joined = new Set(data.memberships.filter(row => row.playerId === target.id && row.active).map(row => row.teamId))
+  data.memberships.push(...additions.map(row => {
+    const active = row.active && !joined.has(row.teamId)
+    if (active) joined.add(row.teamId)
+    return { ...row, id: crypto.randomUUID(), playerId: target.id, active }
+  }))
   source.status = 'archived'
   source.mergedInto = target.id
 }
@@ -154,6 +160,18 @@ export function playerHistory(data: Roster, targetId: string) {
     for (const row of data.players) if (row.mergedInto && ids.has(row.mergedInto)) ids.add(row.id)
   }
   return ids
+}
+
+/** Paare aus Mannschaft und Spieler mit mehr als einer aktiven Zuordnung. */
+export function doubleMemberships(data: Roster) {
+  const seen = new Set<string>()
+  const double = new Set<string>()
+  for (const row of data.memberships) if (row.active) {
+    const key = row.teamId + '/' + row.playerId
+    if (seen.has(key)) double.add(key)
+    seen.add(key)
+  }
+  return double
 }
 
 export function preservesHistory(before: Roster, after: Roster) {
@@ -173,7 +191,9 @@ export function preservesHistory(before: Roster, after: Roster) {
   const oldAssignments = new Set(before.memberships.map(row => row.id))
   const oldMeasurements = new Set(before.measurements.map(row => row.id))
   const validEdges = after.players.every(row => !row.mergedInto || !playerHistory(after, row.id).has(row.mergedInto))
-  return validEdges &&
+  // Neue Doppelzuordnungen werden abgewiesen; Altbestände bleiben speicherbar.
+  const known = doubleMemberships(before)
+  return validEdges && [...doubleMemberships(after)].every(key => known.has(key)) &&
     kept(before.teams, after.teams, (a, b) => !a.archived || frozen(a, b)) &&
     kept(before.seasons, after.seasons, (a, b) => !a.archived || frozen(a, b)) &&
     kept(before.players, after.players, (a, b) => !a.mergedInto || frozen(a, b)) &&

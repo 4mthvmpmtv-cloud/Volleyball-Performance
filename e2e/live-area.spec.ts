@@ -210,5 +210,6 @@ test('live area: score, long press, rotation, ratings, performance and offline e
       expect(box.width).toBeGreaterThanOrEqual(44)
     }
   }
-  await expect(page.locator('.vp-gauge')).toHaveCount(5)
+  await expect(page.locator('.vp-live-team .vp-gauge')).toHaveCount(5)
+  await expect(page.locator('.vp-live-players .vp-gauge')).toHaveCount(6)
 })
