@@ -1,0 +1,29 @@
+# Einmalig: erneuert die Referenzbilder in derselben Umgebung wie die CI. Dieser Branch wird danach gelöscht.
+name: Snapshots einmalig
+on:
+  push:
+    branches: [chore/rc2-snapshots]
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      VITE_APP_ENV: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e -- e2e/design-system.spec.ts e2e/roster-visual.spec.ts --update-snapshots
+      - name: Referenzbilder auf diesem Branch speichern
+        run: |
+          git config user.name github-actions
+          git config user.email 41898282+github-actions[bot]@users.noreply.github.com
+          git add e2e/design-system.spec.ts-snapshots e2e/roster-visual.spec.ts-snapshots
+          git commit -m "Referenzbilder für rc.2 erneuert"
+          git push
