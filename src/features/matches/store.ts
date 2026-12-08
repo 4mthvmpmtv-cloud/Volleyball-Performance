@@ -198,13 +198,19 @@ export async function syncNow() {
     for (const entry of [...entries.values()]) await push(entry.id, session)
     const index = (await api('')).data as { organizationId: string; deviceId: string; records: { id: string; kind: RecordKind; revision: number }[] }
     if (index.organizationId !== session.organizationId) throw new Unauthorized()
-    for (const row of index.records) {
+    const outdated = index.records.filter(row => {
       const local = entries.get(row.id)
-      if (local && (local.mutationId || local.revision >= row.revision)) continue
-      const full = (await api('?id=' + row.id)).data as Remote
+      return !local || (!local.mutationId && local.revision < row.revision)
+    })
+    // Mehrere Einträge gleichzeitig laden, damit ein neues Gerät nicht Spiel für Spiel wartet.
+    for (let start = 0; start < outdated.length; start += 6) {
+      const batch = await Promise.all(outdated.slice(start, start + 6).map(async row => (await api('?id=' + row.id)).data as Remote))
       if (club?.organizationId !== session.organizationId) return
-      // Während des Abrufs entstandene lokale Änderungen behalten Vorrang.
-      if (!entries.get(row.id)?.mutationId) await adopt(full, session.organizationId)
+      for (const full of batch) {
+        // Während des Abrufs entstandene lokale Änderungen behalten Vorrang.
+        if (!entries.get(full.id)?.mutationId) await adopt(full, session.organizationId)
+      }
+      publish()
     }
     remote = 'synced'
   } catch (error) {

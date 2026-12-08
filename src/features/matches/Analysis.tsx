@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Download, Share2 } from 'lucide-react'
+import { ChevronDown, ChevronLeft, ChevronRight, Download, Share2 } from 'lucide-react'
 import { Action, Card } from '../../design/components'
 import { replay } from './engine'
 import { attackLabels, disciplineLabels, disciplines, scale, type Discipline, type MatchDoc } from './model'
@@ -91,8 +91,10 @@ export default function Analysis({ kind, id }: { kind?: string; id?: string }) {
   const rows = matches.flatMap(match => ratings(match, setNumber))
   const players = [...new Map(matches.flatMap(match => match.players).map(entry => [entry.id, entry])).values()]
     .map(entry => ({ ...entry, summary: playerSummary(rows.filter(row => row.playerId === entry.id)) }))
-    .sort((a, b) => b.summary.n - a.summary.n)
-  const selected = players.find(entry => entry.id === player) ?? players[0]
+    // Feste Reihenfolge nach Trikotnummer, damit Blättern auch nach einem Filterwechsel gleich bleibt.
+    .sort((a, b) => Number(a.jersey || 999) - Number(b.jersey || 999) || a.name.localeCompare(b.name, 'de'))
+  const selected = players.find(entry => entry.id === player) ?? players.toSorted((a, b) => b.summary.n - a.summary.n)[0]
+  const step = (offset: number) => setPlayer(players[(players.indexOf(selected) + offset + players.length) % players.length].id)
   const team = teamSummary(rows)
   const balance = record(matches)
   const rally = rallySummary(matches, setNumber)
@@ -120,17 +122,28 @@ export default function Analysis({ kind, id }: { kind?: string; id?: string }) {
   }
 
   return <div className="vp-flow">
-    <div className="vp-row">
-      <h2>{scope.title}</h2>
-      {single && <small>{dateText(single.date)} · {state!.sets.map(entry => `${entry.score.us}:${entry.score.them}`).join('  ')}{state!.status !== 'finished' ? ' · läuft' : state!.incomplete ? ' · unvollständig' : ''}</small>}
-      {single && state!.status !== 'finished' && <Action onClick={() => go('matches/live/' + single.id)}>Zur Erfassung</Action>}
-      {single && state!.status === 'finished' && <Action onClick={() => go('matches/live/' + single.id)}>Korrigieren</Action>}
-      {scope.teams.length > 1 && <select aria-label="Mannschaft" value={scope.teamId} onChange={event => scope.setTeam(event.target.value)}>{scope.teams.map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select>}
+    <div className={'vp-analysis-head' + (view === 'player' && selected ? ' has-player' : '')}>
+      <div className="vp-analysis-controls">
+        <div className="vp-row">
+          <h2>{scope.title}</h2>
+          {single && <small>{dateText(single.date)} · {state!.sets.map(entry => `${entry.score.us}:${entry.score.them}`).join('  ')}{state!.status !== 'finished' ? ' · läuft' : state!.incomplete ? ' · unvollständig' : ''}</small>}
+          {single && <Action onClick={() => go('matches/live/' + single.id)}>{state!.status !== 'finished' ? 'Zur Erfassung' : 'Korrigieren'}</Action>}
+          {scope.teams.length > 1 && <select aria-label="Mannschaft" value={scope.teamId} onChange={event => scope.setTeam(event.target.value)}>{scope.teams.map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select>}
+        </div>
+        <Segments label="Ansicht" value={view} onChange={setView} options={[{ value: 'team', label: 'Mannschaft' }, { value: 'player', label: 'Spieler' }, { value: 'rotation', label: 'Rotationen' }]} />
+        {single && state!.sets.length > 1 && <Segments label="Satz" value={set} onChange={setSet} options={[{ value: 0, label: 'Gesamtes Spiel' }, ...state!.sets.map(entry => ({ value: entry.number, label: 'Satz ' + entry.number }))]} />}
+      </div>
+      {view === 'player' && selected && <div className="vp-switcher vp-card">
+        <button type="button" className="vp-icon" aria-label="Vorheriger Spieler" disabled={players.length < 2} onClick={() => step(-1)}><ChevronLeft /></button>
+        <label className="vp-switcher-select">
+          <strong aria-hidden="true">{selected.name} <ChevronDown size={18} /></strong>
+          <small aria-live="polite">{selected.summary.n} Aktionen{selected.jersey ? ' · Nr. ' + selected.jersey : ''}</small>
+          <select aria-label="Spieler" value={selected.id} onChange={event => setPlayer(event.target.value)}>
+            {players.map(entry => <option key={entry.id} value={entry.id}>{entry.jersey} {entry.name} · {entry.summary.n} Aktionen</option>)}</select>
+        </label>
+        <button type="button" className="vp-icon" aria-label="Nächster Spieler" disabled={players.length < 2} onClick={() => step(1)}><ChevronRight /></button>
+      </div>}
     </div>
-    <Segments label="Ansicht" value={view} onChange={setView} options={[{ value: 'team', label: 'Mannschaft' }, { value: 'player', label: 'Spieler' }, { value: 'rotation', label: 'Rotationen' }]} />
-    {single && state!.sets.length > 1 && <Segments label="Satz" value={set} onChange={setSet} options={[{ value: 0, label: 'Gesamtes Spiel' }, ...state!.sets.map(entry => ({ value: entry.number, label: 'Satz ' + entry.number }))]} />}
-    {view === 'player' && <label className="vp-player-select">Spieler<select value={selected?.id} onChange={event => setPlayer(event.target.value)}>
-      {players.map(entry => <option key={entry.id} value={entry.id}>{entry.jersey} {entry.name} · {entry.summary.n} Aktionen</option>)}</select></label>}
 
     {view !== 'rotation' && <>
       <div className="vp-kpis">

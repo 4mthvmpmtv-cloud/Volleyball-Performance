@@ -1,7 +1,11 @@
 import { useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Action, Bento, Card, DataTable } from '../../design/components'
+import { disciplineLabels, disciplines } from '../matches/model'
+import { formatPercent, playerSummary, ratings } from '../matches/stats'
+import { useRecords } from '../matches/store'
 import { Avatar } from './forms'
-import { jumpHeight, measurementKinds, playerHistory, playerName, states, tests, type Measurement, type Player, type Roster } from './model'
+import { jerseyOf, jumpHeight, measurementKinds, playerHistory, playerName, states, teamsOf, tests, type Measurement, type Player, type Roster } from './model'
 
 function shown(value: number | null | undefined, unit = 'cm') {
   return value == null ? '—' : new Intl.NumberFormat('de-DE', { maximumFractionDigits: 1 }).format(value) + ' ' + unit
@@ -58,9 +62,24 @@ function Trend({ entries }: { entries: Measurement[] }) {
   </>
 }
 
-export function PlayerProfile({ data, player, back, edit, measure, manage }: {
-  data: Roster; player: Player; back: () => void; edit: () => void
-  measure: (correction?: Measurement) => void; manage: boolean
+const genders = { '': 'Keine Angabe', F: 'Weiblich', M: 'Männlich', X: 'Divers' }
+
+function Performance({ profiles }: { profiles: Set<string> }) {
+  const { matches, loaded } = useRecords()
+  const played = matches.filter(match => !match.deleted).map(match => ratings(match).filter(row => profiles.has(row.playerId))).filter(rows => rows.length)
+  const summary = playerSummary(played.flat())
+  if (!played.length) return <p>{loaded ? 'Noch keine erfassten Spielaktionen.' : 'Lädt …'}</p>
+  return <dl className="vp-team-metrics">
+    <div><dt>Gesamtperformance</dt><dd>{formatPercent(summary.performance)}</dd></div>
+    <div><dt>Spiele</dt><dd>{played.length}</dd></div>
+    <div><dt>Aktionen</dt><dd>{summary.n}</dd></div>
+    {disciplines.map(key => <div key={key}><dt>{disciplineLabels[key]}</dt><dd>{formatPercent(summary.byDiscipline[key].performance)}</dd></div>)}
+  </dl>
+}
+
+export function PlayerProfile({ data, player, origin, position, total, step, back, edit, measure, manage }: {
+  data: Roster; player: Player; origin: string; position: number; total: number; step: (offset: number) => void
+  back: () => void; edit: () => void; measure: (correction?: Measurement) => void; manage: boolean
 }) {
   const profiles = playerHistory(data, player.id)
   const history = data.measurements.filter(row => profiles.has(row.playerId)).toSorted((a, b) => a.date.localeCompare(b.date))
@@ -69,14 +88,27 @@ export function PlayerProfile({ data, player, back, edit, measure, manage }: {
   const latest = <K extends 'height' | 'weight' | 'standingOne' | 'standingTwo'>(field: K) =>
     current.findLast(row => row[field] !== null)?.[field] ?? null
   return <>
-    <div className="vp-team-actions"><Action onClick={back}>Zum Kader</Action>
+    <div className="vp-team-actions"><Action onClick={back}><ChevronLeft />Zurück: {origin}</Action>
       {manage && <><Action onClick={edit}>Profil bearbeiten</Action><Action onClick={() => measure()}>Messung erfassen</Action></>}
     </div>
-    <Bento>
-      <Card className="vp-team-full" title={<span className="vp-team-person"><Avatar player={player} />{playerName(player)}</span>}>
-        <p>{player.primary}{player.secondary ? ' · ' + player.secondary : ''} · {states[player.status]}</p>
-        <p>{Array.from(new Set(data.memberships.filter(row => profiles.has(row.playerId)).map(row =>
-          data.teams.find(team => team.id === row.teamId)?.name).filter(Boolean))).join(' · ') || 'Ohne Mannschaft'}</p>
+    <header className="vp-switcher vp-card">
+      <button type="button" className="vp-icon" aria-label="Vorheriger Spieler" disabled={total < 2} onClick={() => step(-1)}><ChevronLeft /></button>
+      <div aria-live="polite"><h2>{playerName(player)}</h2><small>{position} von {total} · {origin}</small></div>
+      <button type="button" className="vp-icon" aria-label="Nächster Spieler" disabled={total < 2} onClick={() => step(1)}><ChevronRight /></button>
+    </header>
+    <Bento key={player.id}>
+      <Card className="vp-wide" title={<span className="vp-team-person"><Avatar player={player} />Spielerdaten</span>}>
+        <dl className="vp-team-metrics">
+          <div><dt>Name</dt><dd>{player.firstName} {player.lastName}</dd></div>
+          <div><dt>Trikotnummer</dt><dd>{jerseyOf(data, player) || '—'}</dd></div>
+          <div><dt>Positionen</dt><dd>{player.primary}{player.secondary ? ' · ' + player.secondary : ''}</dd></div>
+          <div><dt>Geschlecht</dt><dd>{genders[player.gender]}</dd></div>
+          <div><dt>Status</dt><dd>{states[player.status]}</dd></div>
+          <div><dt>Mannschaften</dt><dd>{teamsOf(data, player.id).map(team => team.name).join(' · ') || 'Ohne Mannschaft'}</dd></div>
+        </dl>
+      </Card>
+      <Card className="vp-wide" title="Leistungsdaten aus Spielen"><Performance profiles={profiles} /></Card>
+      <Card className="vp-team-full" title="Athletik">
         <dl className="vp-team-metrics">
           <div><dt>Körpergröße</dt><dd>{shown(latest('height'))}</dd></div>
           <div><dt>Körpergewicht</dt><dd>{shown(latest('weight'), 'kg')}</dd></div>

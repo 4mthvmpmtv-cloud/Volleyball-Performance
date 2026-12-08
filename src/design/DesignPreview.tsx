@@ -1,8 +1,7 @@
 import { Activity, ArrowLeft, ArrowUpRight, CircleDot, Expand, Trophy, Users } from 'lucide-react'
 import { useEffect, useRef, type CSSProperties } from 'react'
-import { Action, Bento, Card, DataTable } from './components'
+import { Bento, Card, DataTable } from './components'
 import { MaterialComparison } from './MaterialComparison'
-import { de } from './strings'
 import type { Area } from './useLocation'
 
 const sample = {
@@ -27,7 +26,7 @@ function Trend() {
   </Card>
 }
 
-export default function DesignPreview({ area, focus, material, settings }: { area: Area; focus: boolean; material: boolean; settings: () => void }) {
+export default function DesignPreview({ area, focus, material }: { area: Area; focus: boolean; material: boolean }) {
   const focusLink = useRef<HTMLAnchorElement>(null)
   useEffect(() => { if (focus) focusLink.current?.focus() }, [focus])
   if (focus) return <section className="vp-focus"><a className="vp-action" href="#design/matches" ref={focusLink}><ArrowLeft /> Spielbetrieb</a>
@@ -42,6 +41,5 @@ export default function DesignPreview({ area, focus, material, settings }: { are
   </Bento>
   if (area === 'matches') return <Bento><Card title="Live-Layout" className="vp-wide"><p>Neutrale Spielfläche ohne Hauptnavigation.</p><a className="vp-action" href="#design/focus"><Expand /> Fokusansicht öffnen</a></Card></Bento>
   if (area === 'analysis') return <Bento><Trend /></Bento>
-  if (area === 'team') return <Bento><Card title={sample.team} className="vp-wide"><DataTable caption="Beispielkader" headings={['Trikot','Position']} rows={sample.athletes} /></Card></Bento>
-  return <Bento><Card title={de.settings} className="vp-wide"><Action onClick={settings}>{de.appearance}</Action></Card></Bento>
+  return <Bento><Card title={sample.team} className="vp-wide"><DataTable caption="Beispielkader" headings={['Trikot','Position']} rows={sample.athletes} /></Card></Bento>
 }

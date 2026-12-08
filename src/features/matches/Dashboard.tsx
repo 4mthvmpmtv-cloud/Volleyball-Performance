@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Play, Plus, Zap } from 'lucide-react'
+import { Play, Plus } from 'lucide-react'
 import { Action, Card } from '../../design/components'
 import { replay } from './engine'
 import { MatchRow } from './Hub'
@@ -31,7 +31,6 @@ export function Dashboard() {
       {teams.length > 1 && <select aria-label="Mannschaft" value={teamId} onChange={event => setTeam(event.target.value)}>{teams.map(([key, name]) => <option key={key} value={key}>{name}</option>)}</select>}
       <Segments label="Zeitraum" value={period} onChange={setPeriod} options={[{ value: 'all', label: 'Alle' }, { value: '90', label: '90 Tage' }, { value: '30', label: '30 Tage' }]} />
       <Action className="vp-primary" onClick={() => go('matches/setup')}><Plus />Neues Spiel</Action>
-      <Action disabled={!matches.length} onClick={() => go('matches/quick')}><Zap />Schnellstart</Action>
     </div>
     {!own.length ? <Card title={loaded ? 'Noch keine Spieldaten' : 'Spieldaten'}><p>{loaded ? 'Nach dem ersten erfassten Spiel erscheinen hier Leistung, Siegquote und Entwicklung.' : 'Lädt …'}</p></Card> : <>
       <div className="vp-kpis">

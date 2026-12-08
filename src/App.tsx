@@ -1,12 +1,12 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
-import { Action, Bento, Card, Status } from './design/components'
+import { Bento, Card, Status } from './design/components'
 import { AppearanceDialog } from './design/AppearanceDialog'
 import { useLocation } from './design/useLocation'
 import { Navigation } from './design/navigation'
 import { SceneBackdrop } from './design/SceneBackdrop'
 import { useAppearance } from './design/useAppearance'
 import { de } from './design/strings'
-import { Activity, ArrowUpRight, CloudOff, Database, Layers, ShieldCheck, SlidersHorizontal } from 'lucide-react'
+import { Activity, CloudOff, Database, Layers, ShieldCheck } from 'lucide-react'
 
 import { cancelSessionCheck, readSessionStatus } from './core/session/sessionStatus'
 
@@ -75,7 +75,7 @@ function App() {
   }, [])
 
   return <div className={'vp-app' + (focus ? ' vp-is-focus' : '') + (live ? ' vp-is-live' : '') + (showBackdrop ? ' vp-has-scene' : '')}>
-    {showBackdrop && <SceneBackdrop scene={appearance.scene} blur={appearance.backgroundBlur} dim={appearance.backgroundDim} />}
+    {showBackdrop && <SceneBackdrop appearance={appearance} />}
     {!focus && <Navigation area={area} preview={preview} settings={() => setSettings(true)} />}
     <main className="vp-main">
       {!focus && <header className="vp-header">
@@ -84,28 +84,24 @@ function App() {
         <Status icon={isOnline ? <Activity /> : <CloudOff />}>{isOnline ? de.online : de.offline}</Status>
       </header>}
       {preview && Preview
-        ? <Suspense fallback={<p role="status">Lädt …</p>}><Preview area={area} focus={focus} material={material} settings={()=>setSettings(true)} /></Suspense>
+        ? <Suspense fallback={<p role="status">Lädt …</p>}><Preview area={area} focus={focus} material={material} /></Suspense>
         : area === 'team'
           ? <Suspense fallback={<p role="status">Lädt …</p>}><TeamManagement /></Suspense>
         : area === 'matches' || area === 'analysis'
           ? <Suspense fallback={<p role="status">Lädt …</p>}><MatchArea area={area} page={page} param={param} /></Suspense>
-        : area === 'more'
-          ? <Bento><Card title={de.settings} className="vp-wide" icon={<SlidersHorizontal />}><Action onClick={()=>setSettings(true)}>{de.appearance}</Action></Card>
-              <Card title="Installation auf iPad und iPhone" className="vp-wide"><p>In Safari öffnen, „Teilen“ antippen und „Zum Home-Bildschirm“ wählen. Die App einmal online öffnen und das Gerät unter „Mannschaft“ freigeben.</p></Card>
-              {TestData && <Suspense fallback={null}><TestData /></Suspense>}
-            </Bento>
           : <>
               <Suspense fallback={<p role="status">Lädt …</p>}><MatchArea area="dashboard" /></Suspense>
               <h2 className="vp-section-title">{de.status}</h2><Bento>
                 <Card title={de.session} className="vp-wide" icon={<ShieldCheck />}><p role="status">{de.grants[sessionStatus]}</p>{sessionStatus === 'signedOut' && <a className="vp-action" href="#app/team">Gerät freigeben</a>}</Card>
-                <Card title={de.local} icon={<Database />}><p>{de.offlineStore}</p></Card>
-                <Card title={de.settings} icon={<SlidersHorizontal />}><Action onClick={()=>setSettings(true)}>{de.appearance}</Action></Card>
+                <Card title={de.local} className="vp-wide" icon={<Database />}><p>{de.offlineStore}</p></Card>
               </Bento>
             </>}
       {!focus && <footer className="vp-footer"><span>Volleyball Performance · v{__APP_VERSION__}</span>
-        {__APP_ENV__ === 'test' && <a className="vp-action" href={preview ? '#app/dashboard' : '#design/dashboard'}>{preview ? <Layers /> : <ArrowUpRight />}{preview ? de.exitPreview : de.preview}</a>}</footer>}
+        {preview && <a className="vp-action" href="#app/dashboard"><Layers />{de.exitPreview}</a>}</footer>}
     </main>
-    {settings && <AppearanceDialog value={appearance} change={change} saved={saved} onClose={()=>setSettings(false)} />}
+    {settings && <AppearanceDialog value={appearance} change={change} saved={saved} onClose={()=>setSettings(false)}>
+      {TestData && <Suspense fallback={null}><TestData /></Suspense>}
+    </AppearanceDialog>}
   </div>
 }
 export default App

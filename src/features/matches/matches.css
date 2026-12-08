@@ -7,7 +7,6 @@
 .vp-kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:12px }
 .vp-kpi strong { display:block; font-size:clamp(1.8rem,3.5vw,2.8rem); line-height:1.15; letter-spacing:-.04em; font-variant-numeric:tabular-nums; margin-top:6px }
 .vp-kpi small,.vp-hint,.vp-sample,.vp-match-row small,.vp-tiles small { color:var(--muted); font-size:.78rem }
-.vp-action.vp-primary,.vp-card .vp-action.vp-primary { background:linear-gradient(135deg,color-mix(in srgb,var(--club) 72%,var(--surface)),color-mix(in srgb,var(--club) 38%,var(--surface))); border-color:var(--accent) }
 .vp-action:disabled { opacity:.45 }
 .vp-card .vp-row .vp-action { margin-top:0 }
 .vp-link { text-decoration:underline; min-height:44px; padding:0 6px; color:var(--accent-ink) }
@@ -23,8 +22,8 @@
 
 .vp-fields { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:12px; align-items:end }
 .vp-fields.vp-one { grid-template-columns:1fr; align-content:start }
-.vp-fields label,.vp-player-select { display:grid; gap:4px; font-size:.85rem; font-weight:600 }
-.vp-fields input,.vp-fields select,.vp-player-select select,.vp-row select,.vp-pick select { min-height:44px; width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--edge); background:var(--bg); color:var(--text); font:inherit }
+.vp-fields label { display:grid; gap:4px; font-size:.85rem; font-weight:600 }
+.vp-fields input,.vp-fields select,.vp-row select,.vp-pick select { min-height:44px; width:100%; padding:8px 10px; border-radius:10px; border:1px solid var(--edge); background:var(--bg); color:var(--text); font:inherit }
 .vp-row select { width:auto }
 .vp-fields label.vp-check { display:flex; width:auto }
 .vp-fields label.vp-check input { width:20px; min-height:20px }
@@ -172,3 +171,12 @@
   .vp-flow table,.vp-dialog table,.vp-break table { font-size:.8rem }
   .vp-flow table th,.vp-flow table td,.vp-dialog table th,.vp-dialog table td,.vp-break table th,.vp-break table td { padding-left:6px; padding-right:6px }
 }
+
+.vp-analysis-head { display:grid; gap:var(--gap); align-items:start }
+.vp-analysis-controls { display:grid; gap:10px; min-width:0; justify-items:start }
+@media (min-width:900px) {
+  .vp-analysis-head.has-player { grid-template-columns:minmax(0,1fr) minmax(320px,440px) minmax(0,.35fr) }
+}
+
+/* Beschriftungen direkt auf dem Foto brauchen eine eigene Fläche. */
+.vp-has-scene .vp-analysis-controls > .vp-row { width:fit-content; max-width:100%; padding:8px 12px; border-radius:16px; background:color-mix(in srgb, var(--surface) 88%, transparent) }

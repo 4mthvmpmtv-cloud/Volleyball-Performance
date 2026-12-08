@@ -24,11 +24,30 @@ export function GlassDialog({ title, onClose, children }: { title: string; onClo
   useEffect(() => {
     const dialog = ref.current
     const opener = document.activeElement
+    const root = document.documentElement
+    const overflow = root.style.overflow
+    const position = [window.scrollX, window.scrollY] as const
     dialog?.showModal()
-    return () => { dialog?.close(); if (opener instanceof HTMLElement && opener.isConnected) opener.focus() }
+    root.style.overflow = 'hidden'
+    // iOS scrollt die Seite hinter dem Fenster sonst mit: Wischen nur im scrollbaren Inhalt zulassen.
+    const hold = (event: TouchEvent) => {
+      const target = event.target as Element
+      if (target.matches('input[type=range]')) return
+      const body = target.closest('.vp-dialog-body, textarea')
+      if (!body || body.scrollHeight <= body.clientHeight) event.preventDefault()
+    }
+    dialog?.addEventListener('touchmove', hold, { passive: false })
+    return () => {
+      dialog?.removeEventListener('touchmove', hold)
+      dialog?.close()
+      root.style.overflow = overflow
+      window.scrollTo(...position)
+      if (opener instanceof HTMLElement && opener.isConnected) opener.focus({ preventScroll: true })
+    }
   }, [])
   return <dialog ref={ref} className="vp-dialog" aria-labelledby={id} onCancel={onClose}>
-    <header><h2 id={id}>{title}</h2><button className="vp-icon" onClick={onClose} aria-label={de.done}><X /></button></header>{children}
+    <header><h2 id={id}>{title}</h2><button type="button" className="vp-icon" onClick={onClose} aria-label={de.done}><X /></button></header>
+    <div className="vp-dialog-body">{children}</div>
   </dialog>
 }
 export function Status({ children, icon }: { children: ReactNode; icon: ReactNode }) {

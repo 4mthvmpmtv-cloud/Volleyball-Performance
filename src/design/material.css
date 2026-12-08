@@ -105,12 +105,11 @@
   height: calc(100% + 36px);
   max-width: none;
   object-fit: cover;
-  object-position: 58% center;
+  object-position: var(--photo-x) var(--photo-y);
+  transform: scale(var(--photo-zoom));
+  transform-origin: var(--photo-x) var(--photo-y);
   filter: blur(var(--photo-blur));
 }
-
-.vp-backdrop[data-scene=attack] > img { object-position: 48% center }
-.vp-backdrop[data-scene=hall] > img { object-position: center }
 
 .vp-backdrop::after {
   content: "";
@@ -285,7 +284,6 @@
 
 @media (max-width: 700px) {
   .vp-rail { border-radius: 999px }
-  .vp-backdrop[data-scene=floor] > img { object-position: 57% center }
   .vp-lens::before {
     left: calc(50% - 5px);
     top: auto;

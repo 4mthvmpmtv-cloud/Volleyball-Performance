@@ -1,4 +1,3 @@
-import { readFile } from 'node:fs/promises'
 import { expect, test, type Page } from '@playwright/test'
 
 test.skip(!process.env.TEST_POSTGREST_URL, 'Requires the disposable PostgreSQL/PostgREST fixture')
@@ -8,7 +7,6 @@ const clubs = {
   A: '10000000-0000-4000-8000-000000000001',
   B: '20000000-0000-4000-8000-000000000002',
 }
-const csvHeader = 'Vorname;Nachname;Anzeigename;Geschlechtskategorie;Hauptposition;Nebenposition;Trikotnummer\n'
 
 async function openClub(page: Page, club: keyof typeof clubs) {
   await page.goto('/#app/team')
@@ -24,86 +22,83 @@ async function save(page: Page, action = 'Speichern') {
   await expect(dialog).toHaveCount(0)
 }
 
-test('creates a squad, rolls over a season, preserves measurements and imports only previewed rows on iPad', async ({ page }) => {
+async function addPlayer(page: Page, first: string, last: string, jersey = '') {
+  await page.getByRole('button', { name: 'Spieler hinzufügen' }).click()
+  await page.getByLabel('Vorname', { exact: true }).fill(first)
+  await page.getByLabel('Nachname', { exact: true }).fill(last)
+  await page.getByLabel('Trikotnummer').fill(jersey)
+  await save(page)
+}
+
+test('manages teams and players without seasons and preserves measurements on iPad', async ({ page }) => {
   test.slow() // WebKit braucht auf langsamen CI-Rechnern mehr als 30 Sekunden
   await page.setViewportSize({ width: 1194, height: 834 })
   await openClub(page, 'A')
-  await page.getByRole('button', { name: 'Mannschaften', exact: true }).click()
-  await page.getByRole('button', { name: 'Mannschaft anlegen' }).click()
+  const button = (name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' })
+
+  await button('Mannschaft anlegen').click()
   await page.getByLabel('Mannschaftsname').fill('P03 Testmannschaft')
   await save(page)
-  await page.getByRole('button', { name: 'Saison', exact: true }).click()
-  for (const season of ['2026/27', '2027/28']) {
-    await page.getByRole('button', { name: 'Saison anlegen' }).click()
-    await page.getByLabel('Saisonname').fill(season)
-    await save(page)
-  }
-  await page.getByRole('button', { name: 'Kader', exact: true }).click()
-  await page.getByRole('button', { name: 'Spieler anlegen' }).click()
+  await expect(page.getByRole('heading', { name: 'P03 Testmannschaft' })).toBeVisible()
+
+  await button('Spieler').click()
+  await addPlayer(page, 'Pia', 'Beispiel', '07')
+  await expect(page.getByText('Pia Beispiel wurde gespeichert.')).toBeVisible()
+  await expect(button(/Pia Beispiel.*Ohne Mannschaft/)).toBeVisible()
+  // Versehentliche Doppelanlage wird abgefangen.
+  await button('Spieler hinzufügen').click()
   await page.getByLabel('Vorname', { exact: true }).fill('Pia')
   await page.getByLabel('Nachname', { exact: true }).fill('Beispiel')
-  await save(page)
-  await page.getByRole('button', { name: 'Spieler zuordnen' }).click()
-  await page.getByLabel('Vereinsprofil').selectOption({ label: 'Pia Beispiel · UNI' })
-  await page.getByLabel('Trikotnummer').fill('07')
-  await save(page)
+  await page.getByRole('dialog').getByRole('button', { name: 'Speichern', exact: true }).click()
+  await expect(page.getByRole('dialog').getByRole('alert')).toContainText('gibt es bereits')
+  await button('Fertig').click()
+  await addPlayer(page, 'Éva', 'König', '02')
 
-  await page.getByRole('button', { name: /Pia Beispiel/ }).click()
-  await page.getByRole('button', { name: 'Messung erfassen' }).click()
+  await button('Mannschaften').click()
+  await button('Spieler hinzufügen').click()
+  await button('Pia Beispiel hinzufügen').tap()
+  await button('Éva König hinzufügen').tap()
+  await expect(button('Éva König entfernen')).toBeVisible()
+  await button('Fertig').click()
+  await button('Éva König aus der Mannschaft entfernen').tap()
+  await expect(button(/Éva König/)).toHaveCount(0)
+  await button('Spieler hinzufügen').click()
+  await button('Éva König hinzufügen').tap()
+  await button('Fertig').click()
+
+  await button(/^PB|Pia Beispiel.*Nr\. 07/).first().click()
+  await button('Messung erfassen').click()
   await page.getByLabel('Messart').selectOption('block')
   await page.getByLabel('Messdatum').fill('2026-12-05')
   await page.getByLabel('Standreichhöhe beidarmig (cm)').fill('220')
   await page.getByLabel('Erreichte Höhe (cm)').fill('270')
   await save(page)
   await expect(page.getByRole('row', { name: /Blocksprung 270 cm 50 cm/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Zum Kader' }).click()
-
-  await page.getByRole('button', { name: 'CSV', exact: true }).click()
-  const file = page.getByLabel('CSV-Datei')
-  await file.setInputFiles({ name: 'probe.csv', mimeType: 'text/csv', buffer: Buffer.from(csvHeader + 'Pia;Beispiel;;;AA;;07') })
-  await expect(page.getByText('Mögliches Duplikat', { exact: false })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Neue Profile übernehmen' })).toHaveCount(0)
-  await file.setInputFiles({ name: 'mixed.csv', mimeType: 'text/csv', buffer: Buffer.from(
-    csvHeader + 'Probe;Teilimport;;;Z;;12\nProbe;Ungültig;;;XYZ;;13',
-  ) })
-  await expect(page.getByText('1 neue Profile, 1 Hinweise')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Neue Profile übernehmen' })).toHaveCount(0)
-  await file.setInputFiles({ name: 'probe.csv', mimeType: 'text/csv', buffer: Buffer.from(csvHeader + 'Éva;König;;;AA;;02') })
-  await expect(page.getByRole('heading', { name: 'Importvorschau' })).toBeVisible()
-  await save(page, 'Neue Profile übernehmen')
-  await expect(page.getByRole('button', { name: /Éva König/ })).toBeVisible()
-  await page.getByRole('button', { name: 'CSV', exact: true }).click()
-  const downloaded = page.waitForEvent('download')
-  await page.getByRole('button', { name: 'Kader als CSV exportieren' }).click()
-  expect(await readFile(await (await downloaded).path(), 'utf8')).toContain('"Éva";"König"')
-  await page.getByRole('dialog').getByRole('button', { name: 'Fertig' }).click()
-
-  await page.getByRole('button', { name: 'Saison', exact: true }).click()
-  await page.getByRole('button', { name: 'Kader übernehmen' }).click()
-  await page.getByLabel('Zielsaison').selectOption({ label: '2027/28' })
-  await save(page, 'Aktive Zuordnungen übernehmen')
-  await page.getByLabel('Saison wählen').selectOption({ label: '2027/28' })
-  await page.getByRole('button', { name: 'Kader', exact: true }).click()
-  await page.getByRole('button', { name: /Pia Beispiel/ }).click()
-  await expect(page.getByRole('row', { name: /Blocksprung 270 cm 50 cm/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Korrigieren', exact: true }).tap()
+  await button('Korrigieren').tap()
   await page.getByLabel('Erreichte Höhe (cm)').fill('272')
   await save(page)
   await expect(page.getByRole('row', { name: /Blocksprung 270 cm 50 cm Korrigiert/ })).toBeVisible()
   await expect(page.getByRole('row', { name: /Blocksprung 272 cm 52 cm/ })).toBeVisible()
-  await page.getByRole('button', { name: 'Zum Kader' }).click()
-  await expect(page.getByRole('button', { name: /Probe Teilimport/ })).toHaveCount(0)
+  // Aus der Mannschaft geöffnet: nur deren Spieler.
+  await button('Nächster Spieler').tap()
+  await expect(page.getByRole('heading', { name: 'Éva König' })).toBeVisible()
+  await expect(page.getByRole('row', { name: /Blocksprung/ })).toHaveCount(0)
+  await button('Nächster Spieler').tap()
+  await expect(page.getByRole('heading', { name: 'Pia Beispiel' })).toBeVisible()
+  await button('Zurück: P03 Testmannschaft').click()
 
-  await page.getByRole('button', { name: 'Dubletten zusammenführen' }).click()
+  await button('Spieler').click()
+  await button('Dubletten zusammenführen').click()
   const source = page.getByLabel('Zu archivierende Dublette')
   await source.selectOption({ value: await source.getByRole('option', { name: /Pia Beispiel/ }).getAttribute('value') as string })
   const target = page.getByLabel('Beizubehaltendes Profil')
   await target.selectOption({ value: await target.getByRole('option', { name: /Éva König/ }).getAttribute('value') as string })
   await page.getByLabel('Zusammenführung bestätigen').check()
   await save(page, 'Profile zusammenführen')
-  await expect(page.getByRole('button', { name: /Pia Beispiel/ })).toHaveCount(0)
-  await page.getByRole('button', { name: /Éva König/ }).tap()
+  await expect(button(/Pia Beispiel/)).toHaveCount(0)
+  await button(/Éva König/).tap()
   await expect(page.getByRole('row', { name: /Blocksprung 272 cm 52 cm/ })).toBeVisible()
+  await expect(page.getByText('Synchronisiert', { exact: true })).toBeVisible()
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(1194)
 })
 
@@ -154,6 +149,7 @@ test('reopens an encrypted local opponent draft offline and sends it only to its
     await context.setOffline(true)
     await addOpponent(page, 'Nur im Entwurf')
     await addOpponent(tablet, 'Vom zweiten Gerät')
+    await expect(tablet.getByText('Synchronisiert', { exact: true })).toBeVisible()
     await context.setOffline(false)
     await expect(page.getByText('Ein anderes Gerät hat den Vereinsbestand geändert.', { exact: false })).toBeVisible()
     await page.getByRole('button', { name: 'Gegner', exact: true }).tap()

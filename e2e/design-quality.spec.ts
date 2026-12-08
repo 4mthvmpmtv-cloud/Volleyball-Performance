@@ -70,19 +70,18 @@ for (const viewport of viewports.slice(0, 2)) {
     test('keeps actionable controls at least 44 CSS pixels per axis', async ({ page }) => {
       await page.goto('/#design/dashboard')
       const links = await page.getByRole('navigation').getByRole('link').all()
-      expect(links).toHaveLength(5)
+      expect(links).toHaveLength(4)
       for (const link of links) {
         const box = await link.boundingBox()
         expect(box!.width).toBeGreaterThanOrEqual(44)
         expect(box!.height).toBeGreaterThanOrEqual(44)
       }
 
-      await page.getByRole('link', { name: 'Mehr', exact: true }).tap()
-      await page.getByRole('main').getByRole('button', { name: 'Darstellung' }).tap()
+      await page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' }).tap()
       const dialog = page.getByRole('dialog')
       await expect(dialog).toBeVisible()
       const targets = await dialog
-        .locator('button, .vp-choice label, .vp-form-row input, .vp-check, .vp-backdrop-options select, .vp-backdrop-options input')
+        .locator('button, .vp-choice label, .vp-form-row input, .vp-check, .vp-backdrop-options input')
         .evaluateAll((elements) => elements.map((element) => {
           const { width, height } = element.getBoundingClientRect()
           return { width, height }
@@ -189,7 +188,7 @@ test('preserves contrast of text, focus and selection with extreme custom accent
 test('suppresses dialog animation with the system or device motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
-  const open = page.getByRole('main').getByRole('button', { name: 'Darstellung', exact: true })
+  const open = page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' })
   const dialog = page.getByRole('dialog')
   await open.click()
   await expect(dialog).toHaveCSS('animation-name', 'vp-enter')
@@ -247,10 +246,9 @@ test('keeps backdrop controls local, applies photo filtering and leaves live sur
   await page.goto('/#design/dashboard')
   const photo = page.locator('.vp-app > .vp-backdrop')
   await expect(photo).toHaveAttribute('data-scene', 'floor')
-  await page.getByRole('link', { name: 'Mehr', exact: true }).click()
-  await page.getByRole('main').getByRole('button', { name: 'Darstellung' }).click()
+  await page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' }).click()
   const dialog = page.getByRole('dialog')
-  await dialog.getByLabel('Motiv').selectOption('attack')
+  await dialog.getByRole('group', { name: 'Motiv' }).getByRole('button', { name: 'Angriff am Netz' }).click()
   await dialog.getByRole('slider', { name: 'Hintergrundunschärfe' }).fill('9')
   await dialog.getByRole('slider', { name: 'Abdunklung' }).fill('24')
   await expect(dialog.getByRole('slider', { name: 'Abdunklung' })).toHaveAttribute('aria-valuetext', '24 Prozent')

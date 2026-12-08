@@ -2,8 +2,7 @@
 
 import { randomUUID } from 'node:crypto'
 import { describe, expect, it } from 'vitest'
-import { emptyRoster, mergePlayers, type RosterEnvelope } from '../src/features/teams/model.ts'
-import { previewRosterCsv } from '../src/features/teams/csv.ts'
+import { emptyRoster, mergePlayers, type Player, type RosterEnvelope } from '../src/features/teams/model.ts'
 import { fixtureJwt, localPostgrestClient, organizations } from '../tests/support/localPostgrest.ts'
 import { createRosterHandler, createSupabaseRosterStore } from './roster.ts'
 import { createSessionHandler } from './session.ts'
@@ -30,7 +29,7 @@ describe.skipIf(!endpoint || !process.env.TEST_POSTGREST_JWT_SECRET)('P03 club i
     expect(directServerRead.status).toBe(403)
   })
 
-  it('isolates imports and merges, rejects stale writes and prevents mutation replay from bypassing history', async () => {
+  it('isolates new profiles and merges, rejects stale writes and prevents mutation replay from bypassing history', async () => {
     const client = localPostgrestClient()
     const grant = createSessionHandler(createSupabaseSessionStore(client), origin)
     const roster = createRosterHandler(createSupabaseRosterStore(client), origin)
@@ -55,10 +54,8 @@ describe.skipIf(!endpoint || !process.env.TEST_POSTGREST_JWT_SECRET)('P03 club i
     const { organizationName: ignoredName, ...input } = initial
     expect(ignoredName).toBe('Testverein A')
     const surname = 'Probe ' + randomUUID()
-    const csv = 'Vorname;Nachname;Anzeigename;Geschlechtskategorie;Hauptposition;Nebenposition;Trikotnummer\nTia;' + surname + ';;;AA;;07'
-    const imported = previewRosterCsv(csv, initial.document.players)
-    expect(imported.errors).toEqual([])
-    const first = imported.valid[0].player
+    const first: Player = { id: randomUUID(), firstName: 'Tia', lastName: surname, displayName: '', gender: '', primary: 'AA',
+      secondary: '', status: 'active', photo: '', mergedInto: null, jersey: '07' }
     const second = { ...first, id: randomUUID() }
     const document = { ...initial.document, players: [...initial.document.players, first, second] }
     const body = { ...input, mutationId: randomUUID(), document }
