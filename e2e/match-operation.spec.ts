@@ -19,11 +19,11 @@ async function openClub(page: Page, club: keyof typeof clubs) {
 
 // Jeder Eintrag: Taste und die Bewertung, in die ein zweiter Tipp sie umwandelt.
 const matrix = {
-  serve: [['error'], ['good'], ['very', 'max']],
-  block: [['error'], ['good'], ['very', 'max']],
-  reception: [['error'], ['bad'], ['good', 'max']],
-  set: [['error'], ['bad'], ['good', 'max']],
-  attack: [['error', 'blocked'], ['bad'], ['good', 'max']],
+  serve: [['error'], ['bad'], ['good'], ['very', 'max']],
+  block: [['error'], ['bad'], ['good'], ['very', 'max']],
+  reception: [['error'], ['bad'], ['good'], ['very']],
+  set: [['error'], ['bad'], ['good'], ['very']],
+  attack: [['error', 'blocked'], ['bad'], ['good'], ['very', 'max']],
 }
 
 test('plays, resumes, finishes, analyses and shares a match across devices and clubs', async ({ page, browser, baseURL }) => {
@@ -63,12 +63,13 @@ test('plays, resumes, finishes, analyses and shares a match across devices and c
       }
     }
   }
-  await button('Verlauf', false).click()
+  const history = async () => { await button('Mehr').click(); await button('Spielverlauf und Korrektur', false).click() }
+  await history()
   await expect(page.locator('.vp-log li')).toHaveCount(events)
-  expect(events).toBe(21)
+  expect(events).toBe(24)
   await page.keyboard.press('Escape')
   await button('Rückgängig', false).click()
-  await button('Verlauf', false).click()
+  await history()
   await expect(page.locator('.vp-log li')).toHaveCount(events - 1)
   await page.keyboard.press('Escape')
 
@@ -76,11 +77,11 @@ test('plays, resumes, finishes, analyses and shares a match across devices and c
   const them = button('Punkt für Gegner')
   await them.tap()
   await us.tap()
-  await expect(page.locator('.vp-court-tools')).toContainText('Rotation 2')
+  await expect(page.getByTestId('rotation')).toHaveText('2')
   await button('Auszeit 0/', false).click()
   await button('Spiel fortsetzen').click()
   await button('Wechsel 0/', false).click()
-  await page.getByRole('dialog').locator('.vp-court button').nth(2).click()
+  await page.getByRole('dialog').locator('[data-position="3"] button').click()
   await page.getByRole('dialog').locator('.vp-stack .vp-action:enabled').first().click()
   await expect(button('Wechsel 1/', false)).toBeVisible()
 
@@ -140,7 +141,8 @@ test('plays, resumes, finishes, analyses and shares a match across devices and c
   await page.getByRole('group', { name: 'Erster Aufschlag' }).getByRole('button', { name: 'Wir' }).click()
   await button('Spiel starten').click()
   await button('Punkt für uns').tap()
-  await button('Beenden', false).click()
+  await button('Mehr').click()
+  await button('Satz oder Spiel beenden', false).click()
   await button('Spiel vorzeitig beenden (unvollständig)').click()
   await expect(page.getByRole('heading', { name: 'Spiel beendet · unvollständig' })).toBeVisible()
   await button('Zum Turnier').click()

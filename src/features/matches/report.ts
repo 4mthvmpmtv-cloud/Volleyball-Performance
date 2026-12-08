@@ -103,14 +103,14 @@ class Layout {
   distribution(summary: Summary) {
     this.heading('Bewertungsverteilung', 110)
     this.table(
-      [{ title: 'Disziplin', width: 120 }, ...['Fehler', 'Geblockt', 'Schlecht', 'Gut', 'Sehr gut', 'Ass / Kill / Perfekt'].map((title, i) => ({ title, width: i === 5 ? 111 : 56, right: true }))],
+      [{ title: 'Disziplin', width: 120 }, ...['Fehler', 'Geblockt', 'Schlecht', 'Gut', 'Sehr gut', 'Ass / Kill / Punkt'].map((title, i) => ({ title, width: i === 5 ? 111 : 56, right: true }))],
       disciplines.map(key => [disciplineLabels[key], ...(['error', 'blocked', 'bad', 'good', 'very', 'max'] as const).map(grade =>
         scale[key].some(entry => entry.grade === grade) ? String(summary.byDiscipline[key].counts[grade] ?? 0) : '–')]))
   }
   attacks(rows: Rating[]) {
     const entries = attackSummary(rows).filter(entry => entry.n)
     if (!entries.length) return
-    this.heading('Angriffsarten')
+    this.heading('Angriffsarten (ältere Erfassung)')
     this.table([{ title: 'Art', width: 150 }, { title: 'Angriffe', width: 80, right: true }, { title: 'Leistung', width: 90, right: true }, { title: 'Punktquote', width: 90, right: true }, { title: 'Effizienz', width: 90, right: true }],
       entries.map(entry => [entry.type ? attackLabels[entry.type] : 'ohne Angabe', String(entry.n), formatPercent(entry.performance), formatPercent(entry.pointRate), formatSigned(entry.efficiency)]))
   }

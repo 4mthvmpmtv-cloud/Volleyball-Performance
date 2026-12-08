@@ -81,7 +81,8 @@ test('players without teams, shared assignments, free squads and a hobby tournam
     await button('Spiel starten').click()
     await page.getByTestId('rate-serve-good').tap()
     await button('Punkt für uns').tap()
-    await button(/Beenden/).click()
+    await button('Mehr').click()
+    await button(/Satz oder Spiel beenden/).click()
     await button('Spiel vorzeitig beenden (unvollständig)').click()
     await expect(page.getByRole('heading', { name: 'Spiel beendet · unvollständig' })).toBeVisible()
   }

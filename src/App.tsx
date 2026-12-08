@@ -18,7 +18,7 @@ const TestData = __APP_ENV__ === 'test' ? lazy(() => import('./features/matches/
 function App() {
   const { area, preview, focus, material, page, param, live } = useLocation()
   const { appearance, change, saved } = useAppearance()
-  const showBackdrop = !focus && !material && (area === 'dashboard' || area === 'analysis') && appearance.scene !== 'neutral'
+  const showBackdrop = (live || (!focus && !material && (area === 'dashboard' || area === 'analysis'))) && appearance.scene !== 'neutral'
   const [settings, setSettings] = useState(false)
   const [isOnline, setIsOnline] = useState(navigator.onLine)
 
