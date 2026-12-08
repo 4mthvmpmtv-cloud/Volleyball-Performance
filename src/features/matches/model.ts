@@ -92,6 +92,7 @@ export type MatchDoc = {
   updatedAt: string
   teamId: string
   teamName: string
+  /** nur noch in älteren Spielen gefüllt */
   seasonId: string
   opponentName: string
   competition: 'league' | 'cup' | 'friendly' | 'tournament'
@@ -107,6 +108,8 @@ export type TournamentDoc = {
   id: string
   name: string
   teamId: string
+  /** Name einer frei zusammengestellten Turniermannschaft */
+  teamName?: string
   seasonId: string
   starts: string
   ends: string
@@ -157,9 +160,11 @@ export function validRules(rules: unknown): rules is Rules {
     ['block', 'warn', 'off'].includes(rules.mixedMode as string)
 }
 
+const isSeason = (value: unknown) => value === '' || isUuid(value)
+
 export function validMatch(doc: unknown): doc is MatchDoc {
   if (!isObject(doc) || !hasOnly(doc, ['id', 'date', 'createdAt', 'updatedAt', 'teamId', 'teamName', 'seasonId', 'opponentName', 'competition', 'tournamentId', 'system', 'rules', 'players', 'events', 'deleted'])) return false
-  if (!isUuid(doc.id) || !isUuid(doc.teamId) || !isUuid(doc.seasonId) || !/^\d{4}-\d{2}-\d{2}$/.test(String(doc.date)) ||
+  if (!isUuid(doc.id) || !isUuid(doc.teamId) || !isSeason(doc.seasonId) || !/^\d{4}-\d{2}-\d{2}$/.test(String(doc.date)) ||
       !isText(doc.createdAt, 40) || !isText(doc.updatedAt, 40) || !isText(doc.teamName) || !isText(doc.opponentName) || !isText(doc.system, 40) ||
       !['league', 'cup', 'friendly', 'tournament'].includes(doc.competition as string) ||
       !(doc.tournamentId === null || isUuid(doc.tournamentId)) || typeof doc.deleted !== 'boolean' || !validRules(doc.rules)) return false
@@ -172,7 +177,7 @@ export function validMatch(doc: unknown): doc is MatchDoc {
 }
 
 export function validTournament(doc: unknown): doc is TournamentDoc {
-  return isObject(doc) && hasOnly(doc, ['id', 'name', 'teamId', 'seasonId', 'starts', 'ends', 'preset', 'closed', 'deleted']) &&
-    isUuid(doc.id) && isUuid(doc.teamId) && isUuid(doc.seasonId) && isText(doc.name) && String(doc.name).trim().length > 0 &&
+  return isObject(doc) && hasOnly(doc, ['id', 'name', 'teamId', 'teamName', 'seasonId', 'starts', 'ends', 'preset', 'closed', 'deleted']) &&
+    isUuid(doc.id) && isUuid(doc.teamId) && isSeason(doc.seasonId) && (doc.teamName === undefined || isText(doc.teamName)) && isText(doc.name) && String(doc.name).trim().length > 0 &&
     isText(doc.starts, 10) && isText(doc.ends, 10) && isText(doc.preset, 20) && typeof doc.closed === 'boolean' && typeof doc.deleted === 'boolean'
 }

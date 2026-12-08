@@ -1,6 +1,6 @@
 import { cloneElement, useId, useState, type FormEvent, type ReactElement, type ReactNode } from 'react'
 import { Action, GlassDialog } from '../../design/components'
-import { measurementKinds, positions, playerStates, playerName, states, tests, type Measurement, type Membership, type Opponent, type Player, type Season, type Team } from './model'
+import { measurementKinds, nameKey, positions, playerStates, playerName, states, tests, type Measurement, type Opponent, type Player, type Team } from './model'
 
 export function Field({ label, children }: { label: string; children: ReactElement<{ id?: string }> }) {
   const id = useId()
@@ -71,18 +71,6 @@ export function TeamForm({ team, save }: { team?: Team; save: (value: Team) => P
   </SubmitForm>
 }
 
-export function SeasonForm({ season, save }: { season?: Season; save: (value: Season) => Promise<void> }) {
-  return <SubmitForm submit={data => save({
-    id: season?.id ?? crypto.randomUUID(), name: string(data, 'name'), starts: string(data, 'starts'),
-    ends: string(data, 'ends'), archived: checked(data, 'archived'),
-  })}>
-    <Text label="Saisonname" name="name" value={season?.name} required max={100} />
-    <Text label="Beginn" name="starts" value={season?.starts} type="date" />
-    <Text label="Ende" name="ends" value={season?.ends} type="date" />
-    {season && <Field label="Archiviert"><input type="checkbox" name="archived" defaultChecked={season.archived} /></Field>}
-  </SubmitForm>
-}
-
 function Position({ label, name, value, optional = false }: { label: string; name: string; value?: string; optional?: boolean }) {
   return <Field label={label}><select name={name} defaultValue={value ?? (optional ? '' : 'UNI')}>
     {optional && <option value="">Keine</option>}
@@ -95,45 +83,43 @@ export function Avatar({ player }: { player: Player }) {
     <span className="vp-team-avatar" aria-hidden="true">{player.firstName[0]}{player.lastName[0]}</span>
 }
 
-export function PlayerForm({ player, save }: { player?: Player; save: (value: Player) => Promise<void> }) {
-  return <SubmitForm submit={async data => save({
-    id: player?.id ?? crypto.randomUUID(), firstName: string(data, 'firstName'), lastName: string(data, 'lastName'),
-    displayName: string(data, 'displayName'), gender: string(data, 'gender') as Player['gender'],
-    primary: string(data, 'primary') as Player['primary'], secondary: string(data, 'secondary') as Player['secondary'],
-    status: string(data, 'status') as Player['status'], mergedInto: null,
-    photo: checked(data, 'remove') ? '' : await readPhoto(data.get('photo'), player?.photo ?? ''),
-  })}>
-    <Text label="Vorname" name="firstName" value={player?.firstName} required max={100} />
-    <Text label="Nachname" name="lastName" value={player?.lastName} required max={100} />
-    <Text label="Anzeigename" name="displayName" value={player?.displayName} />
-    <Field label="Regelrelevante Geschlechtskategorie"><select name="gender" defaultValue={player?.gender ?? ''}>
-      <option value="">Keine Angabe</option><option value="F">Weiblich</option><option value="M">Männlich</option><option value="X">Divers</option>
-    </select></Field>
-    <Position label="Hauptposition" name="primary" value={player?.primary} />
-    <Position label="Nebenposition" name="secondary" value={player?.secondary} optional />
-    <Field label="Status"><select name="status" defaultValue={player?.status ?? 'active'}>
-      {playerStates.map(status => <option key={status} value={status}>{states[status]}</option>)}
-    </select></Field>
-    <Field label="Spielerbild"><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></Field>
-    {player?.photo && <Field label="Bild entfernen"><input name="remove" type="checkbox" /></Field>}
-  </SubmitForm>
-}
-
-export function AssignmentForm({ members, players, save }: {
-  members: Membership[]; players: Player[]
-  save: (id: string, jersey: string, active: boolean) => Promise<void>
+export function PlayerForm({ player, jersey, existing, save }: {
+  player?: Player; jersey: string; existing: Player[]; save: (value: Player) => Promise<void>
 }) {
-  const [chosen, setChosen] = useState('')
-  const member = members.find(row => row.playerId === chosen)
-  return <SubmitForm submit={data => save(chosen, string(data, 'jersey'), checked(data, 'active'))}>
-    <Field label="Vereinsprofil"><select required value={chosen} onChange={event => setChosen(event.target.value)}>
-      <option value="">Auswählen</option>{players.map(player => <option key={player.id} value={player.id}>
-        {playerName(player)} · {player.primary}{member?.playerId === player.id ? ' · im Kader' : ''}
-      </option>)}
-    </select></Field>
-    <div key={chosen}>
-      <Field label="Trikotnummer"><input name="jersey" inputMode="numeric" pattern="[0-9]{1,3}" maxLength={3} defaultValue={member?.jersey} /></Field>
-      <Field label="Aktiv im Kader"><input name="active" type="checkbox" defaultChecked={member?.active ?? true} /></Field>
+  const [newId] = useState(() => crypto.randomUUID())
+  const [warned, setWarned] = useState('')
+  return <SubmitForm submit={async data => {
+    const next: Player = {
+      id: player?.id ?? newId, firstName: string(data, 'firstName'), lastName: string(data, 'lastName'),
+      displayName: string(data, 'displayName'), gender: string(data, 'gender') as Player['gender'],
+      primary: string(data, 'primary') as Player['primary'], secondary: string(data, 'secondary') as Player['secondary'],
+      status: (string(data, 'status') || 'active') as Player['status'], mergedInto: null, jersey: string(data, 'jersey'),
+      photo: checked(data, 'remove') ? '' : await readPhoto(data.get('photo'), player?.photo ?? ''),
+    }
+    const key = nameKey(next)
+    if (warned !== key && existing.some(row => row.id !== next.id && !row.mergedInto && nameKey(row) === key)) {
+      setWarned(key)
+      throw new Error(`„${playerName(next)}“ gibt es bereits. Nur bei einer zweiten Person mit gleichem Namen erneut speichern.`)
+    }
+    await save(next)
+  }}>
+    <div className="vp-team-grid">
+      <Text label="Vorname" name="firstName" value={player?.firstName} required max={100} />
+      <Text label="Nachname" name="lastName" value={player?.lastName} required max={100} />
+      <Field label="Trikotnummer"><input name="jersey" inputMode="numeric" pattern="[0-9]{1,3}" maxLength={3} defaultValue={jersey} /></Field>
+      <Field label="Geschlecht"><select name="gender" defaultValue={player?.gender ?? ''}>
+        <option value="">Keine Angabe</option><option value="F">Weiblich</option><option value="M">Männlich</option><option value="X">Divers</option>
+      </select></Field>
+      <Position label="Hauptposition" name="primary" value={player?.primary} />
+      <Position label="Nebenposition" name="secondary" value={player?.secondary} optional />
+      {player && <>
+        <Text label="Anzeigename" name="displayName" value={player.displayName} />
+        <Field label="Status"><select name="status" defaultValue={player.status}>
+          {playerStates.map(status => <option key={status} value={status}>{states[status]}</option>)}
+        </select></Field>
+        <Field label="Spielerbild"><input name="photo" type="file" accept="image/jpeg,image/png,image/webp" /></Field>
+        {player.photo && <Field label="Bild entfernen"><input name="remove" type="checkbox" /></Field>}
+      </>}
     </div>
   </SubmitForm>
 }

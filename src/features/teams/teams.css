@@ -119,3 +119,21 @@
   .vp-team-roster { grid-template-columns: minmax(0, 1fr) }
   .vp-team-access { margin-inline-start: 0 }
 }
+
+.vp-team-sync { margin: 0; align-self: center; font-size: .88rem }
+.vp-team-notice { margin: 0; color: var(--text); font-weight: 600 }
+.vp-team-row { display: flex; align-items: center; gap: 10px }
+.vp-team-row > .vp-team-person { flex: 1; min-width: 0 }
+.vp-team-jersey { width: 4.2rem; min-height: 44px; text-align: center; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit }
+.vp-team-toggle { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid var(--edge) }
+.vp-team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px }
+.vp-team-grid input, .vp-team-grid select { width: 100% }
+
+.vp-picker { display: grid; gap: 6px; min-width: 0 }
+.vp-picker > input { width: 100%; min-width: 0; min-height: 44px; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--text); padding: 6px 10px; font: inherit }
+.vp-picker > p { margin: 0; font-size: .85rem; color: var(--muted) }
+.vp-picker ul { list-style: none; margin: 0; padding: 0 }
+.vp-picker li { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-top: 1px solid var(--edge) }
+.vp-picker li > span { flex: 1; min-width: 0; overflow-wrap: anywhere }
+.vp-picker li small { display: block; color: var(--muted) }
+.vp-picker li.is-on strong { color: var(--accent-ink) }

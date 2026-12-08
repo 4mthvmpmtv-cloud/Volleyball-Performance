@@ -4,9 +4,8 @@ import { fileURLToPath } from 'node:url'
 const snapshotStyle = fileURLToPath(new URL('./design-snapshot.css', import.meta.url))
 
 async function openAppearance(page: Page) {
-  await page.getByRole('link', { name: 'Mehr', exact: true }).click()
-  await page.getByRole('main').getByRole('button', { name: 'Darstellung' }).click()
-  return page.getByRole('dialog', { name: 'Darstellung' })
+  await page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' }).click()
+  return page.getByRole('dialog', { name: 'Einstellungen' })
 }
 
 test('appearance persists offline, follows the system, validates colors and restores focus', async ({page, context}) => {
@@ -26,7 +25,7 @@ test('appearance persists offline, follows the system, validates colors and rest
   await dialog.getByLabel('Bewegung reduzieren').check()
   await page.keyboard.press('Escape')
   await expect(dialog).toHaveCount(0)
-  await expect(page.getByRole('main').getByRole('button',{name:'Darstellung'})).toBeFocused()
+  await expect(page.getByRole('button',{name:'Einstellungen'})).toBeFocused()
   await page.evaluate(() => navigator.serviceWorker.ready.then(() => undefined))
   await expect.poll(() => page.evaluate(() => !!navigator.serviceWorker.controller)).toBe(true)
   await context.setOffline(true)
@@ -36,18 +35,18 @@ test('appearance persists offline, follows the system, validates colors and rest
   expect(await page.locator('html').evaluate(el => el.style.getPropertyValue('--club'))).toBe('#EF5980')
 })
 
-test('navigates all five preview areas, enters and leaves the live shell, and supports touch',async({browser})=>{
+test('navigates all four preview areas, enters and leaves the live shell, and supports touch',async({browser})=>{
  const context = await browser.newContext({viewport:{width:390,height:844},hasTouch:true,baseURL:'http://127.0.0.1:4173'})
  try {
   const page=await context.newPage()
   await page.goto('/#design/dashboard')
   const nav=page.getByRole('navigation')
-  await expect(nav.getByRole('link')).toHaveCount(5)
+  await expect(nav.getByRole('link')).toHaveCount(4)
   await nav.getByRole('link',{name:'Spielbetrieb'}).tap()
   await page.getByRole('link',{name:'Fokusansicht öffnen'}).tap()
   await expect(nav).toHaveCount(0)
   await page.getByRole('link',{name:'Spielbetrieb'}).tap()
-  for(const name of ['Analyse','Mannschaft','Mehr','Dashboard']){
+  for(const name of ['Analyse','Teams & Spieler','Dashboard']){
     await nav.getByRole('link',{name}).tap()
     await expect(page.getByRole('heading',{level:1,name,exact:true})).toBeVisible()
   }

@@ -18,7 +18,7 @@ export function MaterialComparison() {
             <article key={glass} className="vp-material-sample" data-theme={theme} data-glass={glass}>
               <h3>{de.glasses[glass]}</h3>
               <div className="vp-material-stage vp-has-scene">
-                <SceneBackdrop scene={defaults.scene} blur={defaults.backgroundBlur} dim={defaults.backgroundDim} />
+                <SceneBackdrop appearance={defaults} />
                 <Card title="Teamperformance">
                   <strong className="vp-material-value">72 <small>%</small></strong>
                 </Card>

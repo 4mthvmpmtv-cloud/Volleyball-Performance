@@ -1,12 +1,13 @@
 // German catalog for the shell and shared components. Keep route keys language-independent.
 export const de = {
-  nav: { dashboard: 'Dashboard', matches: 'Spielbetrieb', analysis: 'Analyse', team: 'Mannschaft', more: 'Mehr' },
-  navLabel: 'Hauptnavigation', appearance: 'Darstellung', theme: 'Farbschema', glass: 'Glasintensität',
+  nav: { dashboard: 'Dashboard', matches: 'Spielbetrieb', analysis: 'Analyse', team: 'Teams & Spieler' },
+  navLabel: 'Hauptnavigation', settings: 'Einstellungen', appearance: 'Darstellung', theme: 'Farbschema', glass: 'Glasintensität',
   themes: { dark: 'Dunkel', light: 'Hell', system: 'Automatisch' },
   glasses: { subtle: 'Dezent', standard: 'Ausgewogen', strong: 'Intensiv' },
   backdrop: 'Hintergrund für Dashboard und Analyse',
   backdropScene: 'Motiv',
-  scenes: { floor: 'Volleyball am Hallenboden', hall: 'Beleuchtete Halle', attack: 'Angriff am Netz', neutral: 'Neutral' },
+  scenes: { floor: 'Volleyball am Hallenboden', hall: 'Beleuchtete Halle', attack: 'Angriff am Netz', neutral: 'Ohne Bild' },
+  backdropX: 'Bildausschnitt waagerecht', backdropY: 'Bildausschnitt senkrecht', backdropZoom: 'Vergrößerung',
   backdropBlur: 'Hintergrundunschärfe',
   backdropDim: 'Abdunklung',
   accent: 'Vereinsfarbe auf diesem Gerät', hex: 'Individuelle HEX-Farbe', apply: 'Anwenden',
@@ -15,6 +16,6 @@ export const de = {
   dashboard: 'Volleyball-Performance', connection: 'Verbindung', online: 'Verbindung vorhanden', offline: 'Offline',
   session: 'Geschützter Vereinszugang', local: 'Lokale Datengrundlage', status: 'Gerätestatus',
   grants: { signedIn: 'Gerät online freigegeben', signedOut: 'Gerät ohne gültige Freigabe', unavailable: 'Gerätefreigabe derzeit nicht prüfbar' },
-  preview: 'Designvorschau', exitPreview: 'Vorschau schließen', settings: 'Geräteeinstellungen',
+  preview: 'Designvorschau', exitPreview: 'Vorschau schließen', 
   development: 'ENTWICKLUNGSUMGEBUNG', production: 'PRODUKTIV', offlineStore: 'Ereignisse und ausstehende Änderungen werden lokal gespeichert.',
 }

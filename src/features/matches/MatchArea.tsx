@@ -28,10 +28,10 @@ export default function MatchArea({ area, page, param }: { area: 'dashboard' | '
   let content
   if (area === 'analysis') content = <Analysis key={page + '/' + param} kind={page} id={param} />
   else if (live) content = <Live id={param} />
-  else if (page === 'setup' || page === 'quick') {
+  else if (page === 'setup') {
     const tournament = tournaments.find(row => row.id === param)
     // Erst nach dem Laden einrichten, damit Vorbelegungen vorhanden sind.
-    content = !loaded ? <p role="status">Lädt …</p> : <Setup key={page + param} club={club.value} tournament={tournament} quick={page === 'quick'} />
+    content = !loaded ? <p role="status">Lädt …</p> : <Setup key={page + param} club={club.value} tournament={tournament} />
   } else if (page === 'archive') content = <Archive />
   else if (page === 'tournament' && param) content = <Tournament id={param} />
   else content = <Hub club={club.value} />

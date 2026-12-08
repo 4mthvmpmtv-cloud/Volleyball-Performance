@@ -1,11 +1,12 @@
 import { useState, type ReactNode } from 'react'
-import { Folder, Play, Plus, Trophy, Zap } from 'lucide-react'
+import { Folder, Play, Plus, Trophy } from 'lucide-react'
 import { Action, Card, GlassDialog } from '../../design/components'
 import type { RosterDraft } from '../teams/vault'
 import { replay } from './engine'
 import { rulePresets, type MatchDoc, type TournamentDoc } from './model'
 import { chronological, formatPercent, ratings, record, runningMatches, teamSummary } from './stats'
 import { resolveConflict, saveMatch, saveTournament, useRecords } from './store'
+import { freeTeamId } from './teams'
 import { dateText, go, Kpi, Segments, today } from './ui'
 
 export function MatchRow({ match, children, after }: { match: MatchDoc; children?: ReactNode; after?: ReactNode }) {
@@ -37,25 +38,32 @@ export function Conflicts() {
 }
 
 function TournamentForm({ club, close }: { club: RosterDraft; close: () => void }) {
+  const { matches, tournaments } = useRecords()
   const teams = club.document.teams.filter(team => !team.archived)
-  const seasons = club.document.seasons.filter(season => !season.archived)
-  const [value, setValue] = useState<TournamentDoc>(() => ({ id: crypto.randomUUID(), name: '', teamId: teams[0]?.id ?? '', seasonId: seasons.at(-1)?.id ?? '', starts: today(), ends: today(), preset: 'mixed', closed: false, deleted: false }))
+  const [value, setValue] = useState<TournamentDoc>(() => ({ id: crypto.randomUUID(), name: '', teamId: teams[0]?.id ?? '', seasonId: '', starts: today(), ends: today(), preset: 'mixed', closed: false, deleted: false }))
+  const [free, setFree] = useState(!teams.length)
+  const [freeName, setFreeName] = useState('')
   const [error, setError] = useState('')
   const set = (change: Partial<TournamentDoc>) => setValue({ ...value, ...change })
   return <GlassDialog title="Turnier anlegen" onClose={close}>
     <form className="vp-fields vp-one" onSubmit={event => {
       event.preventDefault()
-      try { void saveTournament({ ...value, name: value.name.trim() }); close(); go('matches/tournament/' + value.id) }
-      catch (reason) { setError(reason instanceof Error ? reason.message : 'Nicht gespeichert.') }
+      const name = value.name.trim()
+      const teamName = freeName.trim() || name
+      try {
+        void saveTournament({ ...value, name, ...(free ? { teamId: freeTeamId(teamName, club.document.teams, matches, tournaments), teamName } : {}) })
+        close(); go('matches/tournament/' + value.id)
+      } catch (reason) { setError(reason instanceof Error ? reason.message : 'Nicht gespeichert.') }
     }}>
       <label>Name<input required maxLength={100} value={value.name} onChange={event => set({ name: event.target.value })} /></label>
-      <label>Mannschaft<select value={value.teamId} onChange={event => set({ teamId: event.target.value })}>{teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>
-      <label>Saison<select value={value.seasonId} onChange={event => set({ seasonId: event.target.value })}>{seasons.map(season => <option key={season.id} value={season.id}>{season.name}</option>)}</select></label>
+      <label>Mannschaft<select value={free ? '' : value.teamId} onChange={event => { setFree(!event.target.value); if (event.target.value) set({ teamId: event.target.value }) }}>
+        <option value="">Freie Spielerauswahl</option>{teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>
+      {free && <label>Mannschaftsname im Turnier<input maxLength={100} value={freeName} placeholder={value.name || 'wie Turniername'} onChange={event => setFreeName(event.target.value)} /></label>}
       <label>Beginn<input type="date" required value={value.starts} onChange={event => set({ starts: event.target.value })} /></label>
       <label>Ende<input type="date" required min={value.starts} value={value.ends} onChange={event => set({ ends: event.target.value })} /></label>
       <label>Regelvorlage<select value={value.preset} onChange={event => set({ preset: event.target.value })}>{Object.entries(rulePresets).map(([key, preset]) => <option key={key} value={key}>{preset.label}</option>)}</select></label>
       {error && <p role="alert">{error}</p>}
-      <Action type="submit" className="vp-primary" disabled={!value.teamId || !value.seasonId}>Turnier speichern</Action>
+      <Action type="submit" className="vp-primary" disabled={!free && !value.teamId}>Turnier speichern</Action>
     </form>
   </GlassDialog>
 }
@@ -76,7 +84,6 @@ export function Hub({ club }: { club: RosterDraft }) {
       <Card title="Neues Spiel" icon={<Plus />}>
         <div className="vp-stack">
           <Action className="vp-primary" onClick={() => go('matches/setup')}><Plus />Spiel einrichten</Action>
-          <Action onClick={() => go('matches/quick')} disabled={!matches.length}><Zap />Schnellstart</Action>
           <Action onClick={() => setCreating(true)}><Trophy />Turnier anlegen</Action>
           <Action onClick={() => go('matches/archive')}><Folder />Archiv</Action>
         </div>

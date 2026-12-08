@@ -1,12 +1,15 @@
 import { useMemo, useState } from 'react'
-import { Action, Card } from '../../design/components'
+import { Action, Card, GlassDialog } from '../../design/components'
 import { changeRoster } from '../teams/useRoster'
 import type { RosterDraft } from '../teams/vault'
-import { playerName, type Player } from '../teams/model'
+import { jerseyOf, playerName, teamSquad, type Player } from '../teams/model'
+import { PlayerPicker } from '../teams/PlayerPicker'
+import '../teams/teams.css'
 import { append, mixedProblem, replay, rotate } from './engine'
 import { roles, rulePresets, type MatchDoc, type MatchPlayer, type Role, type Rules, type Side, type TournamentDoc } from './model'
 import { saveMatch, useRecords } from './store'
 import { CourtPicker } from './Court'
+import { freeTeamId } from './teams'
 import { go, Segments, today } from './ui'
 
 const competitions = { league: 'Liga', cup: 'Pokal', friendly: 'Freundschaft', tournament: 'Turnier' } as const
@@ -20,58 +23,77 @@ function suggestLineup(players: MatchPlayer[], rules: Rules) {
   return Array.from({ length: 6 }, (_, i) => six[i]?.id ?? '')
 }
 
-export function Setup({ club, tournament, quick }: { club: RosterDraft; tournament?: TournamentDoc; quick: boolean }) {
+export function Setup({ club, tournament }: { club: RosterDraft; tournament?: TournamentDoc }) {
   const roster = club.document
-  const { matches } = useRecords()
-  const previous = useMemo(() => matches.filter(match => !match.deleted && (!tournament || match.teamId === tournament.teamId))
-    .toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)).find(match => quick || match.tournamentId === tournament?.id), [matches, quick, tournament])
-  const copy = quick || tournament ? previous : undefined
+  const { matches, tournaments } = useRecords()
+  const history = useMemo(() => matches.filter(match => !match.deleted).toSorted((a, b) => b.createdAt.localeCompare(a.createdAt)), [matches])
+  // Im Turnier wird die Aufstellung des letzten Turnierspiels übernommen.
+  const [initial] = useState(() => tournament ? history.find(match => match.tournamentId === tournament.id) : undefined)
 
   const teams = roster.teams.filter(team => !team.archived)
-  const seasons = roster.seasons.filter(season => !season.archived)
-  const [teamId, setTeamId] = useState(tournament?.teamId ?? copy?.teamId ?? teams[0]?.id ?? '')
-  const [seasonId, setSeasonId] = useState(tournament?.seasonId ?? copy?.seasonId ?? seasons.at(-1)?.id ?? '')
+  const isTeam = (id: string) => roster.teams.some(team => team.id === id)
+  const [source, setSource] = useState<'team' | 'free'>(tournament ? (isTeam(tournament.teamId) ? 'team' : 'free') : teams.length ? 'team' : 'free')
+  const [teamId, setTeamId] = useState(tournament?.teamId ?? teams[0]?.id ?? '')
+  const [freeName, setFreeName] = useState(initial?.teamName ?? tournament?.teamName ?? '')
   const [opponent, setOpponent] = useState('')
   const [date, setDate] = useState(today())
-  const [competition, setCompetition] = useState<MatchDoc['competition']>(tournament ? 'tournament' : copy?.competition === 'tournament' ? 'friendly' : copy?.competition ?? 'league')
-  const [rules, setRules] = useState<Rules>(copy?.rules ?? rulePresets[tournament?.preset ?? 'league']?.rules ?? rulePresets.league.rules)
-  const [system, setSystem] = useState(copy?.system ?? roster.teams.find(team => team.id === teamId)?.system ?? '5-1')
+  const [competition, setCompetition] = useState<MatchDoc['competition']>(tournament ? 'tournament' : 'league')
+  const [rules, setRules] = useState<Rules>(initial?.rules ?? rulePresets[tournament?.preset ?? 'league']?.rules ?? rulePresets.league.rules)
+  const [system, setSystem] = useState(initial?.system ?? roster.teams.find(team => team.id === teamId)?.system ?? '5-1')
   const [step, setStep] = useState(1)
-  const [chosen, setChosen] = useState<Record<string, Role> | null>(copy ? Object.fromEntries(copy.players.map(player => [player.id, player.role])) : null)
-  const [lineup, setLineup] = useState<string[] | null>(() => copy ? replay(copy).sets[0]?.startLineup ?? null : null)
-  const [libero, setLibero] = useState<string | null>(() => copy ? replay(copy).sets[0]?.libero ?? null : null)
+  const [chosen, setChosen] = useState<Record<string, Role> | null>(initial ? Object.fromEntries(initial.players.map(player => [player.id, player.role])) : null)
+  const [lineup, setLineup] = useState<string[] | null>(() => initial ? replay(initial).sets[0]?.startLineup ?? null : null)
+  const [libero, setLibero] = useState<string | null>(() => initial ? replay(initial).sets[0]?.libero ?? null : null)
   const [serving, setServing] = useState<Side | null>(null)
   const [side, setSide] = useState<'left' | 'right'>('left')
+  const [picking, setPicking] = useState(false)
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
-  const squad = roster.memberships.filter(member => member.teamId === teamId && member.seasonId === seasonId && member.active)
-    .flatMap(member => {
-      const player = roster.players.find(row => row.id === member.playerId && row.status === 'active' && !row.mergedInto)
-      return player ? [{ player, jersey: member.jersey }] : []
-    })
-    .sort((a, b) => Number(a.jersey || 999) - Number(b.jersey || 999) || playerName(a.player).localeCompare(playerName(b.player), 'de'))
-  const roleOf = (player: Player) => chosen?.[player.id] ?? player.primary
-  const selected: MatchPlayer[] = squad.filter(entry => !chosen || chosen[entry.player.id])
-    .map(entry => ({ id: entry.player.id, name: playerName(entry.player), jersey: entry.jersey, role: roleOf(entry.player), gender: entry.player.gender }))
+  const available = new Map(roster.players.filter(row => row.status === 'active' && !row.mergedInto).map(row => [row.id, row]))
+  const base = source === 'team' ? teamSquad(roster, teamId) : []
+  const picked: Record<string, Role> = chosen ?? Object.fromEntries(base.map(player => [player.id, player.primary]))
+  const jersey = (player: Player) => jerseyOf(roster, player, source === 'team' && base.some(row => row.id === player.id) ? teamId : undefined)
+  const byJersey = (a: Player, b: Player) => Number(jersey(a) || 999) - Number(jersey(b) || 999) || playerName(a).localeCompare(playerName(b), 'de')
+  const squad = Object.keys(picked).flatMap(id => available.get(id) ?? []).sort(byJersey)
+  const selected: MatchPlayer[] = squad.map(player => ({ id: player.id, name: playerName(player), jersey: jersey(player), role: picked[player.id], gender: player.gender }))
+  const cards = [...new Map([...base, ...squad].map(player => [player.id, player])).values()].sort(byJersey)
   const ids = new Set(selected.map(player => player.id))
   const usedLibero = libero && ids.has(libero) ? libero : selected.find(player => player.role === 'L' && libero === null)?.id ?? null
   const suggestion = suggestLineup(selected.filter(player => player.id !== usedLibero), rules)
   const six = lineup && lineup.every(id => ids.has(id)) ? lineup : suggestion
   const complete = six.every(Boolean) && new Set(six).size === 6
   const mixed = complete ? mixedProblem({ rules, players: selected } as MatchDoc, six) : null
+  const teamName = source === 'team' ? roster.teams.find(team => team.id === teamId)?.name ?? '' : freeName.trim()
 
-  function toggle(player: Player) {
-    const next = chosen ? { ...chosen } : Object.fromEntries(squad.map(entry => [entry.player.id, entry.player.primary]))
-    if (next[player.id]) delete next[player.id]
+  function setPlayer(player: Player, on: boolean) {
+    const next = { ...picked }
+    if (!on) delete next[player.id]
+    else if (Object.keys(next).length >= 30) return setError('Höchstens 30 Spieler je Spiel.')
     else next[player.id] = player.primary
+    setError('')
     setChosen(next)
     setLineup(null)
   }
-  function setRole(id: string, role: Role) {
-    const next = chosen ? { ...chosen } : Object.fromEntries(squad.map(entry => [entry.player.id, entry.player.primary]))
-    next[id] = role
-    setChosen(next)
+  const setRole = (id: string, role: Role) => setChosen({ ...picked, [id]: role })
+  function choose(next: 'team' | 'free', id = teamId) {
+    setSource(next); setTeamId(id); setChosen(null); setLineup(null); setLibero(null)
+  }
+  /** Mannschaft, Kader, Regeln und Aufstellung des letzten Spiels übernehmen. */
+  function reuse() {
+    const last = history[0]
+    if (!last) return
+    const known = isTeam(last.teamId)
+    setSource(known ? 'team' : 'free')
+    if (known) setTeamId(last.teamId)
+    setFreeName(last.teamName)
+    setRules(last.rules)
+    setSystem(last.system)
+    if (last.competition !== 'tournament') setCompetition(last.competition)
+    setChosen(Object.fromEntries(last.players.map(player => [player.id, player.role])))
+    const first = replay(last).sets[0]
+    setLineup(first?.startLineup ?? null)
+    setLibero(first?.libero ?? null)
   }
 
   async function start() {
@@ -88,8 +110,9 @@ export function Setup({ club, tournament, quick }: { club: RosterDraft; tourname
       }
       const now = new Date().toISOString()
       const match: MatchDoc = append({
-        id: crypto.randomUUID(), date, createdAt: now, updatedAt: now, teamId, teamName: roster.teams.find(team => team.id === teamId)!.name,
-        seasonId, opponentName: name, competition, tournamentId: tournament?.id ?? null, system, rules, players: selected, events: [], deleted: false,
+        id: crypto.randomUUID(), date, createdAt: now, updatedAt: now,
+        teamId: source === 'team' ? teamId : tournament?.teamId ?? freeTeamId(teamName, roster.teams, matches, tournaments), teamName,
+        seasonId: '', opponentName: name, competition, tournamentId: tournament?.id ?? null, system, rules, players: selected, events: [], deleted: false,
       }, { type: 'setStart', lineup: six, serving, side, libero: usedLibero && !six.includes(usedLibero) ? usedLibero : null })
       await saveMatch(match)
       go('matches/live/' + match.id)
@@ -100,26 +123,31 @@ export function Setup({ club, tournament, quick }: { club: RosterDraft; tourname
   }
 
   const cancel = () => { if (window.confirm('Spieleinrichtung abbrechen?')) go(tournament ? 'matches/tournament/' + tournament.id : 'matches') }
-  const step1 = Boolean(teamId && seasonId && opponent.trim() && date)
+  const step1 = Boolean(teamName && opponent.trim() && date)
   const name = (id: string) => selected.find(player => player.id === id)
 
-  if (!teams.length || !seasons.length) {
-    return <Card title="Zuerst Mannschaft anlegen" className="vp-wide">
-      <p>Für ein Spiel werden eine Mannschaft, eine Saison und mindestens sechs zugeordnete Spieler benötigt.</p>
-      <Action onClick={() => go('team')}>Zur Mannschaftsverwaltung</Action>
+  if (available.size < 6) {
+    return <Card title="Zuerst Spieler anlegen" className="vp-wide">
+      <p>Für ein Spiel werden mindestens sechs Spieler benötigt. Eine feste Mannschaft ist nicht erforderlich.</p>
+      <Action onClick={() => go('team')}>Zur Spielerverwaltung</Action>
     </Card>
   }
 
   return <section className="vp-card vp-setup">
-    <header className="vp-row"><h2>{quick ? 'Schnellstart' : 'Spieleinrichtung'}{tournament ? ' · ' + tournament.name : ''}</h2><Action onClick={cancel}>Abbrechen</Action></header>
+    <header className="vp-row"><h2>Spieleinrichtung{tournament ? ' · ' + tournament.name : ''}</h2><Action onClick={cancel}>Abbrechen</Action></header>
     <Segments label="Schritt" value={step} onChange={next => { if (next === 1 || step1) setStep(next) }}
       options={[{ value: 1, label: '1 · Spiel' }, { value: 2, label: '2 · Kader' }, { value: 3, label: '3 · Aufstellung' }]} />
 
+    {step === 1 && !tournament && <div className="vp-row">
+      <Segments label="Kader aus" value={source} onChange={next => choose(next, next === 'team' ? (isTeam(teamId) ? teamId : teams[0]?.id ?? '') : teamId)}
+        options={[...(teams.length ? [{ value: 'team' as const, label: 'Mannschaft' }] : []), { value: 'free' as const, label: 'Freie Spielerauswahl' }]} />
+      {history.length > 0 && <Action onClick={reuse}>Letzte Aufstellung übernehmen</Action>}
+    </div>}
     {step === 1 && <div className="vp-fields">
-      <label>Mannschaft<select value={teamId} disabled={Boolean(tournament)} onChange={event => { setTeamId(event.target.value); setChosen(null); setLineup(null); setLibero(null) }}>
-        {teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>
-      <label>Saison<select value={seasonId} disabled={Boolean(tournament)} onChange={event => { setSeasonId(event.target.value); setChosen(null); setLineup(null) }}>
-        {seasons.map(season => <option key={season.id} value={season.id}>{season.name}</option>)}</select></label>
+      {source === 'team'
+        ? <label>Mannschaft<select value={teamId} disabled={Boolean(tournament)} onChange={event => choose('team', event.target.value)}>
+            {teams.map(team => <option key={team.id} value={team.id}>{team.name}</option>)}</select></label>
+        : <label>Mannschaftsname<input value={freeName} maxLength={100} autoComplete="off" placeholder="z. B. Hobbyteam" onChange={event => setFreeName(event.target.value)} /></label>}
       <label>Gegner<input list="vp-opponents" value={opponent} maxLength={100} autoComplete="off" placeholder="Name wählen oder eingeben" onChange={event => setOpponent(event.target.value)} /></label>
       <datalist id="vp-opponents">{roster.opponents.filter(row => !row.archived).map(row => <option key={row.id} value={row.name} />)}</datalist>
       <label>Datum<input type="date" value={date} onChange={event => setDate(event.target.value)} /></label>
@@ -145,15 +173,21 @@ export function Setup({ club, tournament, quick }: { club: RosterDraft; tourname
 
     {step === 2 && <>
       <p>{selected.length} ausgewählt · Antippen zum Ab- oder Anwählen, Rolle gilt für dieses Spiel.</p>
-      {squad.length < 6 && <p role="alert">Dieser Kader hat nur {squad.length} aktive Spieler. <a href="#app/team">Mannschaft ergänzen</a></p>}
-      <div className="vp-picks">{squad.map(({ player, jersey }) => {
+      {selected.length < 6 && <p role="status">Noch {6 - selected.length} Spieler wählen.</p>}
+      <div className="vp-picks">{cards.map(player => {
         const on = ids.has(player.id)
         return <div key={player.id} className={'vp-pick' + (on ? ' is-on' : '')}>
-          <button type="button" aria-pressed={on} onClick={() => toggle(player)}><b>{jersey || '–'}</b>{playerName(player)}</button>
-          {on && <select aria-label={'Rolle ' + playerName(player)} value={roleOf(player)} onChange={event => setRole(player.id, event.target.value as Role)}>
+          <button type="button" aria-pressed={on} onClick={() => setPlayer(player, !on)}><b>{jersey(player) || '–'}</b>{playerName(player)}</button>
+          {on && <select aria-label={'Rolle ' + playerName(player)} value={picked[player.id]} onChange={event => setRole(player.id, event.target.value as Role)}>
             {roles.map(role => <option key={role}>{role}</option>)}</select>}
         </div>
       })}</div>
+      {source === 'team'
+        ? <div className="vp-row"><Action onClick={() => setPicking(true)}>Weitere Spieler hinzufügen</Action></div>
+        : <PlayerPicker data={roster} selected={ids} add={player => setPlayer(player, true)} remove={player => setPlayer(player, false)} />}
+      {picking && <GlassDialog title="Spieler hinzufügen" onClose={() => setPicking(false)}>
+        <PlayerPicker data={roster} selected={ids} add={player => setPlayer(player, true)} remove={player => setPlayer(player, false)} />
+      </GlassDialog>}
     </>}
 
     {step === 3 && <>
@@ -168,7 +202,7 @@ export function Setup({ club, tournament, quick }: { club: RosterDraft; tourname
             options={[{ value: 'us', label: 'Wir' }, { value: 'them', label: opponent.trim() || 'Gegner' }]} />
           <p>Unsere Seite aus Sicht der Erfassung</p>
           <Segments label="Seite" value={side} onChange={setSide} options={[{ value: 'left', label: 'Links' }, { value: 'right', label: 'Rechts' }]} />
-          <p className="vp-summary">{roster.teams.find(team => team.id === teamId)?.name} – {opponent.trim()} · {system} · {rules.bestOf} Sätze max. bis {rules.points} · Start: {six.map(id => name(id)?.jersey || name(id)?.name || '?').join(', ')}</p>
+          <p className="vp-summary">{teamName} – {opponent.trim()} · {system} · {rules.bestOf} Sätze max. bis {rules.points} · Start: {six.map(id => name(id)?.jersey || name(id)?.name || '?').join(', ')}</p>
         </div>
       </div>
       {mixed && <p role="alert">{mixed}</p>}

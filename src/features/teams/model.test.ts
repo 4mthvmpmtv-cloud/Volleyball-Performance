@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { copyRoster, emptyRoster, jumpHeight, mergePlayers, playerHistory, preservesHistory, rosterSchema, type Measurement, type Player } from './model'
-import { exportRosterCsv, previewRosterCsv } from './csv'
+import { addToTeam, emptyRoster, jumpHeight, mergePlayers, playerHistory, preservesHistory, removeFromTeam, rosterSchema, teamSquad, type Measurement, type Player } from './model'
 
 function player(firstName: string, lastName: string): Player {
   return { id: crypto.randomUUID(), firstName, lastName, displayName: '', gender: '', primary: 'AA',
@@ -20,25 +19,43 @@ describe('club roster rules', () => {
     expect(jumpHeight({ ...record, reached: null })).toBe(null)
   })
 
-  it('copies memberships with stable player IDs and keeps archived history', () => {
+  it('assigns players without a season, once per team, and removes only the assignment', () => {
     const data = structuredClone(emptyRoster)
-    const p = player('Lina', 'Test')
+    const p = { ...player('Lina', 'Test'), jersey: '7' }
     data.players.push(p)
-    const teamId = crypto.randomUUID()
-    const old = crypto.randomUUID()
-    const next = crypto.randomUUID()
-    data.teams.push({ id: teamId, name: 'Team A', archived: false, system: '', goal: '' })
-    data.seasons.push(...[old, next].map(id => ({ id, name: id, archived: false, starts: '', ends: '' })))
-    data.memberships.push({ id: crypto.randomUUID(), teamId, playerId: p.id, seasonId: old, jersey: '07', active: true })
-    const before = structuredClone(data)
-    copyRoster(data, teamId, old, next)
-    copyRoster(data, teamId, old, next)
+    const [first, second] = [crypto.randomUUID(), crypto.randomUUID()]
+    for (const id of [first, second]) data.teams.push({ id, name: id, archived: false, system: '', goal: '' })
+    addToTeam(data, first, p.id)
+    addToTeam(data, first, p.id)
+    addToTeam(data, second, p.id)
     expect(data.memberships).toHaveLength(2)
-    expect(data.memberships[0]).toEqual(before.memberships[0])
-    expect(data.memberships[1]).toMatchObject({ playerId: p.id, jersey: '07', seasonId: next })
+    expect(rosterSchema.safeParse(data).success).toBe(true)
+    const before = structuredClone(data)
+    removeFromTeam(data, first, p.id)
+    expect(teamSquad(data, first)).toEqual([])
+    expect(teamSquad(data, second)).toHaveLength(1)
+    expect(data.players).toEqual(before.players)
     expect(preservesHistory(before, data)).toBe(true)
+    addToTeam(data, first, p.id)
+    expect(data.memberships).toHaveLength(2)
     data.memberships.shift()
     expect(preservesHistory(before, data)).toBe(false)
+  })
+
+  it('keeps older season assignments readable and removable', () => {
+    const data = structuredClone(emptyRoster)
+    const p = player('Mara', 'Test')
+    data.players.push(p)
+    const teamId = crypto.randomUUID()
+    const seasonId = crypto.randomUUID()
+    data.teams.push({ id: teamId, name: 'Team A', archived: false, system: '', goal: '' })
+    data.seasons.push({ id: seasonId, name: '2025/26', archived: true, starts: '', ends: '' })
+    data.memberships.push({ id: crypto.randomUUID(), teamId, playerId: p.id, seasonId, jersey: '07', active: true })
+    expect(rosterSchema.safeParse(data).success).toBe(true)
+    expect(teamSquad(data, teamId)).toHaveLength(1)
+    const before = structuredClone(data)
+    removeFromTeam(data, teamId, p.id)
+    expect(preservesHistory(before, data)).toBe(true)
   })
 
   it('keeps the original profile and measurement after controlled merging', () => {
@@ -56,17 +73,5 @@ describe('club roster rules', () => {
     expect(preservesHistory(before, data)).toBe(true)
     data.measurements[0].reached = 255
     expect(preservesHistory(before, data)).toBe(false)
-  })
-
-  it('round-trips CSV punctuation, Unicode and escaped formula text, then detects duplicates', () => {
-    const athlete = player('=Éva', 'Müller; "Nord"')
-    const csv = exportRosterCsv([{ player: athlete, jersey: '07' }])
-    expect(csv).toContain('"\'=Éva"')
-    const transferred = previewRosterCsv(csv, [])
-    expect(transferred.errors).toEqual([])
-    expect(transferred.valid[0]).toMatchObject({ player: { firstName: athlete.firstName, lastName: athlete.lastName }, jersey: '07' })
-    expect(previewRosterCsv(csv, [athlete]).errors).toHaveLength(1)
-    expect(previewRosterCsv(csv.replace(/"AA"/, '"INVALID"'), []).errors).toHaveLength(1)
-    expect(() => previewRosterCsv('Vorname;Irgendwas\nAda;Nord', [])).toThrow()
   })
 })

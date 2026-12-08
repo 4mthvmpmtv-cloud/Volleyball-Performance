@@ -46,54 +46,109 @@ async function authorizedRoster() {
   return await response.json() as RosterEnvelope
 }
 
-type Cached = NonNullable<Awaited<ReturnType<typeof readRosterVault>>>
+// Netzzugriffe laufen außerhalb der Warteschlange. Sie schützt nur den lokalen Bestand,
+// damit eine Eingabe nie auf eine Serverantwort wartet.
+let transfers = Promise.resolve()
+let refreshing: Promise<void> | null = null
+type Payload = { organizationId: string; deviceId: string; revision: number; mutationId: string; document: Roster }
+/** Gesendet, aber ohne Antwort: wird vor neueren Änderungen identisch wiederholt (der Server erkennt die Wiederholung). */
+let unconfirmed: Payload | null = null
 
-async function sendDraft(cached: Cached) {
-  const { organizationId, deviceId, revision, document, mutationId } = cached.value
-  const response = await request('/api/roster', 'PUT', { organizationId, deviceId, revision, document, mutationId })
+const pendingNote = 'Übertragung ausstehend. Die Änderung ist lokal gespeichert.'
+
+async function transfer(retried = false): Promise<void> {
+  if (!navigator.onLine) return
+  const draft = (await readRosterVault())?.value
+  if (!draft?.mutationId) return
+  const { organizationId, deviceId, revision, document, mutationId } = draft
+  const payload: Payload = unconfirmed?.deviceId === deviceId ? unconfirmed : { organizationId, deviceId, revision, document, mutationId }
+  unconfirmed = payload
+  const response = await request('/api/roster', 'PUT', payload)
   if (response.status === 401 || response.status === 403) {
-    await clearRosterVault(cached.record)
-    update({ kind: 'unavailable', message: 'Der Vereinszugang hat sich geändert. Bitte erneut prüfen.' }, true)
+    const status = await readSessionStatus()
+    if (status === 'signedIn' && !retried) return transfer(true)
+    if (status === 'unavailable') {
+      update({ kind: 'ready', value: draft, message: pendingNote })
+      return
+    }
+    unconfirmed = null
+    await enqueue(async () => {
+      await clearRosterVault((await readRosterVault())?.record)
+      update({ kind: 'unavailable', message: 'Der Vereinszugang hat sich geändert. Bitte erneut prüfen.' }, true)
+    })
     return
   }
-  if (response.status === 409) {
-    update({ kind: 'ready', value: cached.value, message: 'Ein anderes Gerät hat den Vereinsbestand geändert. Der lokale Entwurf bleibt erhalten.' })
+  if (response.status >= 500) {
+    update({ kind: 'ready', value: draft, message: 'Übernahme fehlgeschlagen. Der lokale Entwurf bleibt erhalten.' })
     return
   }
+  unconfirmed = null
   if (!response.ok) {
-    update({ kind: 'ready', value: cached.value, message: 'Übernahme fehlgeschlagen. Der lokale Entwurf bleibt erhalten.' })
+    const current = (await readRosterVault())?.value ?? draft
+    update({ kind: 'ready', value: current, message: response.status === 409
+      ? 'Ein anderes Gerät hat den Vereinsbestand geändert. Der lokale Entwurf bleibt erhalten.'
+      : 'Übernahme fehlgeschlagen. Der lokale Entwurf bleibt erhalten.' })
     return
   }
-  const value: RosterEnvelope = await response.json()
-  await writeRosterVault(value, cached.record)
-  update({ kind: 'ready', value }, true)
+  const server: RosterEnvelope = await response.json()
+  let more = false
+  await enqueue(async () => {
+    const cached = await readRosterVault()
+    if (!cached || cached.value.deviceId !== deviceId) return
+    more = cached.value.mutationId !== payload.mutationId
+    const value: RosterDraft = more ? { ...cached.value, revision: server.revision } : server
+    await writeRosterVault(value, cached.record)
+    update({ kind: 'ready', value }, true)
+  })
+  if (more) await transfer()
+}
+
+/** Ausstehende Änderungen nacheinander übertragen. */
+function send() {
+  transfers = transfers.then(() => transfer()).catch(async () => {
+    const cached = await readRosterVault().catch(() => undefined)
+    if (cached?.value.mutationId) update({ kind: 'ready', value: cached.value, message: pendingNote })
+  })
+  return transfers
 }
 
 async function refresh(discardDraft = false) {
-  const cached = await readRosterVault()
   if (!navigator.onLine) {
+    const cached = await readRosterVault()
     update(cached ? { kind: 'ready', value: cached.value } : {
       kind: 'unavailable', message: 'Für die erstmalige Vereinsfreigabe wird eine Verbindung benötigt.',
     })
     return
   }
-  const status = await readSessionStatus()
-  if (status === 'unavailable') throw new Error('Die Vereinsfreigabe konnte derzeit nicht geprüft werden.')
-  const server = status === 'signedIn' ? await authorizedRoster() : null
+  // Im Normalfall genügt eine Anfrage; nur bei abgelaufener Sitzung wird sie erneuert.
+  let server = await authorizedRoster()
   if (!server) {
-    if (cached) await clearRosterVault(cached.record)
-    update({ kind: 'unauthorized' }, Boolean(cached))
-    return
+    const status = await readSessionStatus()
+    if (status === 'unavailable') throw new Error('Die Vereinsfreigabe konnte derzeit nicht geprüft werden.')
+    if (status === 'signedIn') server = await authorizedRoster()
   }
-  const sameDevice = cached?.value.deviceId === server.deviceId && cached.value.organizationId === server.organizationId
-  if (cached && sameDevice && cached.value.mutationId && !discardDraft) {
-    await sendDraft(cached)
-    return
-  }
-  if (!sameDevice || !cached || cached.value.revision !== server.revision || discardDraft) {
-    await writeRosterVault(server, cached?.record, !sameDevice)
-  }
-  update({ kind: 'ready', value: server })
+  let draftPending = false
+  await enqueue(async () => {
+    const cached = await readRosterVault()
+    if (!server) {
+      if (cached) await clearRosterVault(cached.record)
+      unconfirmed = null
+      update({ kind: 'unauthorized' }, Boolean(cached))
+      return
+    }
+    const sameDevice = cached?.value.deviceId === server.deviceId && cached.value.organizationId === server.organizationId
+    if (cached && sameDevice && cached.value.mutationId && !discardDraft) {
+      draftPending = true
+      update({ kind: 'ready', value: cached.value })
+      return
+    }
+    if (discardDraft) unconfirmed = null
+    if (!sameDevice || !cached || cached.value.revision < server.revision || discardDraft) {
+      await writeRosterVault(server, cached?.record, !sameDevice)
+      update({ kind: 'ready', value: server })
+    } else update({ kind: 'ready', value: cached.value })
+  })
+  if (draftPending) await send()
 }
 
 function failed(error: unknown) {
@@ -103,23 +158,28 @@ function failed(error: unknown) {
 export function refreshRoster(discardDraft = false, lock = true) {
   // Hide cached data while verifying a device after coming back online.
   if (navigator.onLine && lock) update({ kind: 'checking' })
-  return enqueue(() => refresh(discardDraft)).catch(failed)
+  if (discardDraft) return transfers.then(() => refresh(true)).catch(failed)
+  refreshing ??= refresh().catch(failed).finally(() => { refreshing = null })
+  return refreshing
 }
 
-export function authorizeRoster(organizationId: string, accessKey: string) {
-  return enqueue(async () => {
+export async function authorizeRoster(organizationId: string, accessKey: string) {
+  await transfers
+  await enqueue(async () => {
     const cached = await readRosterVault()
     if (cached?.value.mutationId) throw new Error('Zuerst den lokalen Entwurf übertragen oder verwerfen.')
     const response = await request('/api/session', 'POST', { organizationId, accessKey })
     if (!response.ok) throw new Error(response.status === 401 ? 'Vereins-ID oder Verwaltungsschlüssel ist ungültig.' : 'Gerät konnte nicht freigegeben werden.')
     await clearRosterVault(cached?.record)
     channel?.postMessage('changed')
-    await refresh()
   })
+  await refreshing
+  await refresh()
 }
 
-export function signOutRoster() {
-  return enqueue(async () => {
+export async function signOutRoster() {
+  await transfers
+  await enqueue(async () => {
     const cached = await readRosterVault()
     if (cached?.value.mutationId) throw new Error('Zuerst den lokalen Entwurf übertragen oder verwerfen.')
     if (await readSessionStatus() !== 'signedIn' || !(await request('/api/session', 'DELETE')).ok) {
@@ -130,19 +190,12 @@ export function signOutRoster() {
   })
 }
 
+/** Änderung sofort lokal übernehmen; die Übertragung folgt im Hintergrund. */
 export function changeRoster(expected: RosterDraft, edit: (draft: Roster) => void) {
   return enqueue(async () => {
     const cached = await readRosterVault()
-    if (!cached || cached.value.organizationId !== expected.organizationId || cached.value.deviceId !== expected.deviceId ||
-        cached.value.revision !== expected.revision || cached.value.mutationId !== expected.mutationId) {
+    if (!cached || cached.value.organizationId !== expected.organizationId || cached.value.deviceId !== expected.deviceId) {
       throw new Error('Der sichtbare Bestand ist nicht mehr aktuell. Bitte erneut öffnen und prüfen.')
-    }
-    if (navigator.onLine) {
-      const current = await readSessionStatus() === 'signedIn' ? await authorizedRoster() : null
-      if (!current || current.organizationId !== expected.organizationId || current.deviceId !== expected.deviceId) {
-        await refresh()
-        throw new Error('Vereinsfreigabe nicht bestätigt.')
-      }
     }
     const document = structuredClone(cached.value.document)
     edit(document)
@@ -154,31 +207,29 @@ export function changeRoster(expected: RosterDraft, edit: (draft: Roster) => voi
     }
     const stored = await writeRosterVault({ ...cached.value, document: result.data, mutationId: crypto.randomUUID() }, cached.record)
     update({ kind: 'ready', value: stored.value }, true)
-    if (navigator.onLine) {
-      try { await sendDraft(stored) }
-      catch { update({ kind: 'ready', value: stored.value, message: 'Übertragung ausstehend. Die Änderung ist lokal gespeichert.' }) }
-    }
-  })
+  }).then(() => { void send() })
 }
 
 export function useRoster() {
   const result = useSyncExternalStore(subscribe, () => state)
   useEffect(() => {
     const check = () => { void refreshRoster() }
+    // Beim Bereichswechsel bleibt der bereits geladene Bestand sichtbar und wird im Hintergrund geprüft.
+    const mount = () => { void refreshRoster(false, state.kind !== 'ready') }
     const focus = () => { void refreshRoster(false, false) }
     const visible = () => { if (document.visibilityState === 'visible') focus() }
-    check()
+    mount()
     window.addEventListener('online', check)
     window.addEventListener('offline', check)
     window.addEventListener('focus', focus)
     document.addEventListener('visibilitychange', visible)
-    channel?.addEventListener('message', check)
+    channel?.addEventListener('message', focus)
     return () => {
       window.removeEventListener('online', check)
       window.removeEventListener('offline', check)
       window.removeEventListener('focus', focus)
       document.removeEventListener('visibilitychange', visible)
-      channel?.removeEventListener('message', check)
+      channel?.removeEventListener('message', focus)
     }
   }, [])
   return result

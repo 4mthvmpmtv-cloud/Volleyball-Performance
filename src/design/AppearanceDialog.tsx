@@ -1,37 +1,41 @@
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { Action, Choice, GlassDialog } from './components'
-import { defaults, isColor, maximumBlur, maximumDim, palettes, scenes, type Appearance, type Scene } from './preferences'
+import { defaults, isColor, maximumBlur, maximumDim, maximumZoom, palettes, sceneFocus, scenes, type Appearance } from './preferences'
+import { photography, photoStyle } from './SceneBackdrop'
 import { de } from './strings'
 
-export function AppearanceDialog({ value, change, saved, onClose }: { value: Appearance; change: (v: Appearance) => void; saved: boolean; onClose: () => void }) {
+export function AppearanceDialog({ value, change, saved, onClose, children }: { value: Appearance; change: (v: Appearance) => void; saved: boolean; onClose: () => void; children?: ReactNode }) {
   const [hex, setHex] = useState(value.accent)
   const [invalid, setInvalid] = useState(false)
   const [previous, setPrevious] = useState<Appearance>()
   function apply(next: Appearance) {
     setPrevious(value); setHex(next.accent); setInvalid(false); change(next)
   }
-  return <GlassDialog title={de.appearance} onClose={onClose}>
+  const slider = (label: string, key: 'backgroundBlur' | 'backgroundDim' | 'backgroundX' | 'backgroundY' | 'backgroundZoom', min: number, max: number, unit: string) =>
+    <label>
+      <span>{label}</span><output>{value[key]} {unit}</output>
+      <input type="range" min={min} max={max} value={value[key]} aria-label={label} aria-valuetext={`${value[key]} ${unit === 'px' ? 'Pixel' : 'Prozent'}`}
+        onChange={event => apply({ ...value, [key]: event.currentTarget.valueAsNumber })} />
+    </label>
+  return <GlassDialog title={de.settings} onClose={onClose}>
     <Choice label={de.theme} value={value.theme} options={de.themes} onChange={theme => apply({ ...value, theme })} />
     <Choice label={de.glass} value={value.glass} options={de.glasses} onChange={glass => apply({ ...value, glass })} />
     <fieldset className="vp-backdrop-options">
       <legend>{de.backdrop}</legend>
-      <label>{de.backdropScene}
-        <select value={value.scene} onChange={event => apply({ ...value, scene: event.currentTarget.value as Scene })}>
-          {scenes.map(scene => <option key={scene} value={scene}>{de.scenes[scene]}</option>)}
-        </select>
-      </label>
-      <label>
-        <span>{de.backdropBlur}</span><output>{value.backgroundBlur} px</output>
-        <input type="range" min={0} max={maximumBlur} value={value.backgroundBlur}
-          aria-label={de.backdropBlur} aria-valuetext={`${value.backgroundBlur} Pixel`}
-          onChange={event => apply({ ...value, backgroundBlur: event.currentTarget.valueAsNumber })} />
-      </label>
-      <label>
-        <span>{de.backdropDim}</span><output>{value.backgroundDim} %</output>
-        <input type="range" min={0} max={maximumDim} value={value.backgroundDim}
-          aria-label={de.backdropDim} aria-valuetext={`${value.backgroundDim} Prozent`}
-          onChange={event => apply({ ...value, backgroundDim: event.currentTarget.valueAsNumber })} />
-      </label>
+      <div className="vp-scenes" role="group" aria-label={de.backdropScene}>
+        {scenes.map(scene => <button key={scene} type="button" aria-pressed={value.scene === scene}
+          onClick={() => apply({ ...value, scene, backgroundX: sceneFocus[scene], backgroundY: 50, backgroundZoom: 100 })}>
+          {scene === 'neutral' ? <i /> : <img src={photography[scene]} alt="" loading="lazy" decoding="async" />}{de.scenes[scene]}
+        </button>)}
+      </div>
+      {value.scene !== 'neutral' && <>
+        <div className="vp-photo-preview" style={photoStyle(value)}><img src={photography[value.scene]} alt={'Vorschau ' + de.scenes[value.scene]} /><span>{de.scenes[value.scene]}</span></div>
+        {slider(de.backdropBlur, 'backgroundBlur', 0, maximumBlur, 'px')}
+        {slider(de.backdropDim, 'backgroundDim', 0, maximumDim, '%')}
+        {slider(de.backdropX, 'backgroundX', 0, 100, '%')}
+        {slider(de.backdropY, 'backgroundY', 0, 100, '%')}
+        {slider(de.backdropZoom, 'backgroundZoom', 100, maximumZoom, '%')}
+      </>}
     </fieldset>
     <fieldset className="vp-palettes"><legend>{de.accent}</legend><div>{Object.entries(palettes).map(([name,color]) =>
       <button key={name} type="button" aria-pressed={value.accent === color} onClick={() => apply({...value, accent:color})}><i style={{background:color}}/>{name}</button>)}</div></fieldset>
@@ -41,5 +45,8 @@ export function AppearanceDialog({ value, change, saved, onClose }: { value: App
     <label className="vp-check"><input type="checkbox" checked={value.reduceMotion} onChange={e=>apply({...value,reduceMotion:e.target.checked})}/>{de.reduced}</label>
     {!saved && <p role="status">{de.unsaved}</p>}
     <footer><Action onClick={()=>apply({...defaults})}>{de.restore}</Action>{previous && <Action onClick={()=>{change(previous);setHex(previous.accent);setPrevious(undefined);setInvalid(false)}}>{de.undo}</Action>}</footer>
+    <section className="vp-settings-section"><h3>Installation auf iPad und iPhone</h3>
+      <p>In Safari öffnen, „Teilen“ antippen und „Zum Home-Bildschirm“ wählen. Die App einmal online öffnen und das Gerät unter „Teams &amp; Spieler“ freigeben.</p></section>
+    {children && <div className="vp-settings-section">{children}</div>}
   </GlassDialog>
 }
