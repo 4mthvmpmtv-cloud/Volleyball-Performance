@@ -6,7 +6,7 @@
 - Satzanzeige ohne Filter und Skalieranimation, damit Schrift und Zahlen scharf bleiben.
 - Stärkeres Liquid Glass mit drei deutlich unterscheidbaren Stufen; vollflächiges Mattieren der Karten nur in „Intensiv“.
 - Hintergrundbild in allen Bereichen außer der Live-Erfassung.
-- Keine Datenbankmigration. [Abnahme rc.4](docs/testing/ABNAHME-RC4.md).
+- Keine Datenbankmigration. [Abnahme rc.4](docs/testing/ABNAHME-RC4.md), [Prüfbericht](docs/testing/PRUEFBERICHT-RC4.md).
 
 ## 1.0.0-rc.3 · 08.12.2026 (noch nicht veröffentlicht)
 

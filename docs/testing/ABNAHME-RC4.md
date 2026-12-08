@@ -36,23 +36,7 @@ Testadresse: https://volleyball-performance-test-git-develop-volleyball-performa
 | 16 | Archiv, Analyse, PDF eines älteren Spiels | Wie in rc.3, Spielerwerte auch für UNI | ☐ |
 | 17 | iPhone: Punkte 8, 10 und 14 wiederholen | Kein seitliches Schieben | ☐ |
 
-## Gemessen (Prüfrechner ohne Grafikkarte, nicht auf echten Geräten)
-
-Median; Chromium, Prozessor vierfach gedrosselt, rc.3 und rc.4 unter gleichen Bedingungen.
-
-| Vorgang | rc.3 | rc.4 |
-|---|---|---|
-| Bewertung (Spielbeginn / über 700 Ereignisse) | 43 / 36 ms | 36 / 30 ms |
-| Punkt | 47 / 49 ms | 36 / 40 ms |
-| Spielerwahl | 34 / 35 ms | 27 / 30 ms |
-| Rotation | 51 / 48 ms | 34 / 40 ms |
-| Scrollen Dashboard/Analyse, „Ausgewogen“ und „Dezent“ | 17 ms je Bild | 17 ms je Bild |
-| Scrollen, „Intensiv“ | 17 ms je Bild | 36–39 ms je Bild |
-| Ansicht in der Analyse wechseln (955 Aktionen) | 119–179 ms | 121–167 ms |
-
-## Automatisierte Ergebnisse
-
-Werden nach Abschluss der GitHub-Prüfung eingetragen.
+Messwerte und automatisierte Tests: [Prüfbericht](PRUEFBERICHT-RC4.md).
 
 ## Nicht geprüft
 
