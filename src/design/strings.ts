@@ -4,7 +4,7 @@ export const de = {
   navLabel: 'Hauptnavigation', settings: 'Einstellungen', appearance: 'Darstellung', theme: 'Farbschema', glass: 'Glasintensität',
   themes: { dark: 'Dunkel', light: 'Hell', system: 'Automatisch' },
   glasses: { subtle: 'Dezent', standard: 'Ausgewogen', strong: 'Intensiv' },
-  backdrop: 'Hintergrund für Dashboard und Analyse',
+  backdrop: 'Hintergrundbild (nicht beim Erfassen im Live-Spiel)',
   backdropScene: 'Motiv',
   scenes: { floor: 'Volleyball am Hallenboden', hall: 'Beleuchtete Halle', attack: 'Angriff am Netz', national: 'Nationalmannschaft', arena: 'Volleyballhalle', training: 'Volleyballtraining', neutral: 'Ohne Bild' },
   backdropX: 'Bildausschnitt waagerecht', backdropY: 'Bildausschnitt senkrecht', backdropZoom: 'Vergrößerung',

@@ -19,7 +19,7 @@
   --photo-milk: #0a1620;
   --photo-print: #07121b;
   --photo-head: #091822;
-  --photo-clear-balanced: 39%;
+  --photo-clear-balanced: 34%;
   --photo-clear-intense: 65%;
   --photo-clear: var(--photo-clear-balanced);
   --photo-floating-clear: 22%;
@@ -29,8 +29,13 @@
   --glass-floating-lift: 7%;
   --glass-transmission: 47%;
   --glass-floating-transmission: 13%;
-  --glass-reflection: 54%;
-  --glass-blur: 14px;
+  --glass-reflection: 72%;
+  --glass-blur: 18px;
+  --glass-saturate: 1.65;
+  --glass-refract: 9px;
+  --glass-glow: 24%;
+  --glass-depth: 56%;
+  --glass-edge-dark: #00000073;
   --glass-scene:
     radial-gradient(ellipse at 68% 7%, var(--scene-light), transparent 49%),
     radial-gradient(ellipse at 5% 56%, var(--scene-depth), transparent 54%),
@@ -58,34 +63,44 @@
   --photo-milk: #f3fbff;
   --photo-print: #f5fcff;
   --photo-head: #0e2736;
-  --photo-clear-balanced: 30%;
-  --photo-clear-intense: 44%;
+  --photo-clear-balanced: 28%;
+  --photo-clear-intense: 52%;
   --photo-muted: #233739;
+  --glass-edge-dark: #2b4a6030;
 }
 
 :is(:root, .vp-material-sample)[data-glass=subtle] {
-  --photo-clear: 12%;
-  --photo-floating-clear: 10%;
-  --photo-streak: 2%;
-  --glass-lift: 5%;
-  --glass-floating-lift: 4%;
-  --glass-transmission: 16%;
-  --glass-floating-transmission: 6%;
-  --glass-reflection: 28%;
-  --glass-blur: 5px;
+  --photo-clear: 8%;
+  --photo-floating-clear: 8%;
+  --photo-streak: 0%;
+  --glass-lift: 3%;
+  --glass-floating-lift: 3%;
+  --glass-transmission: 12%;
+  --glass-floating-transmission: 5%;
+  --glass-reflection: 30%;
+  --glass-blur: 6px;
+  --glass-saturate: 1.1;
+  --glass-refract: 0px;
+  --glass-glow: 6%;
+  --glass-depth: 34%;
 }
 
 :is(:root, .vp-material-sample)[data-glass=strong] {
   --photo-clear: var(--photo-clear-intense);
-  --photo-floating-clear: 37%;
-  --photo-streak: 15%;
+  --photo-floating-clear: 42%;
+  --photo-streak: 20%;
   --glass-lift: 16%;
   --glass-floating-lift: 10%;
-  --glass-transmission: 75%;
+  --glass-transmission: 76%;
   --glass-floating-transmission: 26%;
-  --glass-reflection: 88%;
-  --glass-blur: 24px;
+  --glass-reflection: 96%;
+  --glass-blur: 30px;
+  --glass-saturate: 2.1;
+  --glass-refract: 16px;
+  --glass-glow: 40%;
+  --glass-depth: 72%;
 }
+
 
 .vp-has-scene { isolation: isolate }
 
@@ -143,14 +158,36 @@
     radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--glass-obscure) 16%, transparent), transparent 58%),
     var(--glass-tint);
   background-clip: padding-box;
-  box-shadow:
-    0 1px 3px color-mix(in srgb, var(--glass-shadow) 13%, transparent),
-    0 14px 36px -17px color-mix(in srgb, var(--glass-shadow) 55%, transparent),
-    inset 0 1px color-mix(in srgb, var(--glass-light) 14%, transparent);
+  /* Außen: dunkle Haarlinie und Schlagschatten trennen Ebenen. Innen: Licht läuft von der Kante ins Glas. */
+  --glass-shell:
+    0 0 0 1px var(--glass-edge-dark),
+    0 2px 5px -1px color-mix(in srgb, var(--glass-shadow) 20%, transparent),
+    0 18px 40px -18px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent),
+    inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .55), transparent),
+    inset 0 0 calc(var(--glass-refract) * 2.2) calc(var(--glass-refract) * -.8) color-mix(in srgb, var(--glass-light) var(--glass-glow), transparent),
+    inset 0 calc(var(--glass-refract) * -1.2) calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -1.4) color-mix(in srgb, var(--glass-obscure) 55%, transparent);
+  box-shadow: var(--glass-shell);
 }
 
+/*
+ * Karten: Glas entsteht aus Tönung, Kantenlicht und Lichtbrechung als Verlauf im Randring.
+ * Nur „Intensiv“ mattiert zusätzlich die ganze Fläche: jeder weitere Filter kostet beim Scrollen Bildrate.
+ * Der Filter liegt auf einer eigenen Hintergrundebene, damit Schrift scharf bleibt.
+ */
 .vp-card {
   position: relative;
+  isolation: isolate;
+}
+
+:is(:root, .vp-material-sample)[data-glass=strong] .vp-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
 }
 
 .vp-has-scene .vp-card {
@@ -186,18 +223,15 @@
 .vp-dialog {
   --glass-tint: var(--glass-floating);
   --glass-highlight: var(--glass-floating-lift);
-  box-shadow:
-    0 4px 10px -4px color-mix(in srgb, var(--glass-shadow) 24%, transparent),
-    0 20px 46px -13px color-mix(in srgb, var(--glass-shadow) 48%, transparent),
-    inset 0 1px color-mix(in srgb, var(--glass-light) 23%, transparent);
+  box-shadow: var(--glass-shell), 0 26px 52px -20px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent);
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .vp-rail,
   .vp-dialog {
     --glass-tint: color-mix(in srgb, var(--glass-floating), transparent var(--glass-floating-transmission));
-    -webkit-backdrop-filter: blur(var(--glass-blur));
-    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+    backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
   }
   .vp-has-scene .vp-rail {
     --glass-tint: color-mix(in srgb, var(--glass-floating), transparent var(--photo-floating-clear));
@@ -218,13 +252,17 @@
     content: "";
     position: absolute;
     inset: -1px;
-    padding: 1px;
+    z-index: -1;
+    padding: calc(1px + var(--glass-refract) * .28);
     border-radius: inherit;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 13% -4%, var(--glass-light), transparent 48%),
-      radial-gradient(ellipse at 96% 103%, color-mix(in srgb, var(--glass-light) 90%, transparent), transparent 34%),
-      linear-gradient(126deg, transparent 26%, color-mix(in srgb, var(--glass-obscure) 43%, transparent) 55%, transparent 76%);
+      radial-gradient(ellipse at 10% -6%, color-mix(in srgb, var(--glass-light) 55%, transparent), transparent 44%),
+      radial-gradient(ellipse at 97% 105%, color-mix(in srgb, var(--glass-light) 42%, transparent), transparent 36%),
+      linear-gradient(126deg, transparent 26%, color-mix(in srgb, var(--glass-obscure) 20%, transparent) 55%, transparent 76%);
+    box-shadow:
+      inset 1px 1.5px 0 color-mix(in srgb, var(--glass-light) 78%, transparent),
+      inset -1px -1px 0 color-mix(in srgb, var(--glass-light) 46%, transparent);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -301,8 +339,47 @@
   transition: none;
 }
 
+/* Bedienelemente innerhalb der Flächen: kleine Glaskörper mit Lichtreaktion beim Berühren. */
+:is(.vp-action, .vp-status, .vp-sync, .vp-segments, .vp-match-open, .vp-tiles button, .vp-pick, .vp-switcher > button, .vp-bench button) {
+  --chip-shadow:
+    inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .5), transparent),
+    inset 0 -1px color-mix(in srgb, var(--glass-obscure) 28%, transparent),
+    0 6px 14px -9px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent);
+  box-shadow: var(--chip-shadow);
+  transition: box-shadow var(--short), filter var(--short), transform var(--short), background-color var(--short);
+}
+
+:is(.vp-action:not(.vp-primary), .vp-status, .vp-sync, .vp-match-open, .vp-tiles button, .vp-switcher > button, .vp-bench button) {
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--glass-light) var(--glass-lift), transparent), transparent 58%);
+}
+
+:is(.vp-action, .vp-match-open, .vp-tiles button, .vp-switcher > button, .vp-bench button, .vp-segments button):active:not(:disabled) {
+  transform: scale(.975);
+  filter: brightness(1.12);
+  box-shadow: inset 0 0 22px -4px color-mix(in srgb, var(--glass-light) 55%, transparent), 0 3px 8px -6px var(--glass-shadow);
+}
+
+.vp-segments button[aria-pressed=true] {
+  box-shadow: inset 0 0 0 1px var(--accent-ink), inset 0 1px 1px color-mix(in srgb, var(--glass-light) 55%, transparent),
+    0 5px 12px -7px color-mix(in srgb, var(--glass-shadow) 80%, transparent);
+}
+
+@media (hover: hover) {
+  :is(.vp-match-open, .vp-tiles button):hover { filter: brightness(1.08) }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :is(.vp-action, .vp-status, .vp-sync, .vp-segments, .vp-match-open, .vp-tiles button, .vp-pick, .vp-switcher > button, .vp-bench button) { transition: none }
+}
+
+:root[data-reduce-motion=true] :is(.vp-action, .vp-status, .vp-sync, .vp-segments, .vp-match-open, .vp-tiles button, .vp-pick, .vp-switcher > button, .vp-bench button) {
+  transition: none;
+}
+
 @media (prefers-reduced-transparency: reduce) {
   .vp-card, .vp-has-scene .vp-card { --glass-tint: var(--glass-body) }
+  :is(.vp-card, .vp-rail, .vp-dialog)::before,
+  :is(.vp-card, .vp-rail, .vp-dialog)::after { -webkit-backdrop-filter: none; backdrop-filter: none }
   .vp-backdrop { visibility: hidden }
   .vp-app.vp-has-scene .vp-header h1 { color: var(--text) }
   .vp-app.vp-has-scene .vp-eyebrow { color: var(--accent-ink) }

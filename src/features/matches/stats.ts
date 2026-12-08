@@ -1,5 +1,5 @@
 import { active, replay } from './engine.js'
-import { attackTypes, disciplines, gradeInfo, roleWeights, scale, teamWeights, type AttackType, type Discipline, type Grade, type MatchDoc, type Role } from './model.js'
+import { attackTypes, disciplines, gradeInfo, roles, roleWeights, teamWeights, type AttackType, type Discipline, type Grade, type MatchDoc, type Role } from './model.js'
 
 export type Rating = {
   matchId: string
@@ -9,6 +9,8 @@ export type Rating = {
   discipline: Discipline
   grade: Grade
   attackType: AttackType | null
+  /** Skalenversion; ohne Angabe gilt die Skala bis 1.0.0-rc.2 */
+  v?: 2
 }
 
 export function ratings(match: MatchDoc, set?: number): Rating[] {
@@ -18,7 +20,7 @@ export function ratings(match: MatchDoc, set?: number): Rating[] {
     if (event.type !== 'rating') return []
     const number = state.setOf.get(event.id)
     if (number === undefined || (set !== undefined && set !== number)) return []
-    return [{ matchId: match.id, set: number, playerId: event.playerId, role: role.get(event.playerId) ?? 'UNI', discipline: event.discipline, grade: event.grade, attackType: event.attackType }]
+    return [{ matchId: match.id, set: number, playerId: event.playerId, role: role.get(event.playerId) ?? 'UNI', discipline: event.discipline, grade: event.grade, attackType: event.attackType, v: event.v }]
   })
 }
 
@@ -42,8 +44,10 @@ export function disciplineStats(rows: Rating[], discipline: Discipline): Discipl
   const counts: Partial<Record<Grade, number>> = {}
   let points = 0
   for (const row of own) {
-    counts[row.grade] = (counts[row.grade] ?? 0) + 1
-    points += gradeInfo(discipline, row.grade)!.points
+    // Das frühere „Perfekt“ bei Annahme und Zuspiel ist heute „Sehr gut“ (beide 100 Punkte).
+    const grade = row.grade === 'max' && !scoring.includes(discipline) ? 'very' : row.grade
+    counts[grade] = (counts[grade] ?? 0) + 1
+    points += gradeInfo(discipline, row.grade, row.v)!.points
   }
   const n = own.length
   const direct = counts.max ?? 0
@@ -77,19 +81,37 @@ export function summarize(rows: Rating[], weights: Record<Discipline, number> | 
     if (value === null) missing.push(key)
     else { sum += weight * value; total += weight }
   }
-  const positives = rows.filter(row => gradeInfo(row.discipline, row.grade)!.points >= 50).length
+  const positives = rows.filter(row => gradeInfo(row.discipline, row.grade, row.v)!.points >= 50).length
   return { n: rows.length, byDiscipline, performance: total ? sum / total : null, positive: percent(positives, rows.length), missing }
 }
 
 export const teamSummary = (rows: Rating[]) => summarize(rows, teamWeights)
 
-/** Gesamtwert nur bei eindeutiger Rolle mit freigegebener Gewichtung. */
+/** Fehlende oder unbekannte Positionsangaben werden wie Universal gewertet. */
+const knownRole = (role: string): Role => (roles as readonly string[]).includes(role) ? role as Role : 'UNI'
+
+/**
+ * Einzige Berechnung der Spielerperformance für alle Bereiche der App.
+ * Je Position zählen nur bewertete, gewichtete Disziplinen; ihre Gewichte werden auf 100 % normalisiert.
+ * Bei Einsätzen auf mehreren Positionen zählt jede Position mit der Zahl ihrer gewerteten Aktionen.
+ */
 export function playerSummary(rows: Rating[]) {
-  const used = [...new Set(rows.map(row => row.role))]
-  const role = used.length === 1 ? used[0] : null
-  const weights = role && role !== 'UNI' ? roleWeights[role] : null
-  const note = !rows.length ? '' : used.length > 1 ? 'Mehrere Rollen: kein Gesamtwert' : role === 'UNI' ? 'Universal: keine Gewichtung freigegeben' : ''
-  return { ...summarize(rows, weights), role, note }
+  const used = roles.filter(role => rows.some(row => knownRole(row.role) === role))
+  let sum = 0
+  let total = 0
+  for (const role of used) {
+    const own = rows.filter(row => knownRole(row.role) === role)
+    const value = summarize(own, roleWeights[role]).performance
+    if (value === null) continue
+    const counted = own.filter(row => roleWeights[role][row.discipline] > 0).length
+    sum += value * counted
+    total += counted
+  }
+  const base = summarize(rows, null)
+  const missing = disciplines.filter(key => !base.byDiscipline[key].n && used.some(role => roleWeights[role][key] > 0))
+  const note = !rows.length ? '' : !total ? 'Noch keine für die Position gewerteten Aktionen'
+    : used.length > 1 ? 'Mehrere Positionen: nach Aktionen je Position gemittelt' : ''
+  return { ...base, performance: total ? sum / total : null, missing, role: used.length === 1 ? used[0] : null, roleLabel: used.join('/'), note }
 }
 
 export function sampleLabel(n: number) {
@@ -97,6 +119,8 @@ export function sampleLabel(n: number) {
 }
 
 export function attackSummary(rows: Rating[]) {
+  // Angriffsarten werden seit 1.0.0-rc.3 nicht mehr erfasst; ohne ältere Angaben entfällt die Auswertung.
+  if (!rows.some(row => row.attackType)) return []
   return [...attackTypes, null].map(type => {
     const stats = disciplineStats(rows.filter(row => row.attackType === type), 'attack')
     return { type, ...stats }
@@ -147,9 +171,15 @@ export function progression(matches: MatchDoc[], playerId?: string) {
   })
 }
 
+export type Tone = 'error' | 'bad' | 'good' | 'very'
+/** Farbstufe der Teamperformance; maßgeblich ist der angezeigte, gerundete Wert. */
+export function toneOf(value: number): Tone {
+  const shown = Math.round(value)
+  return shown < 30 ? 'error' : shown < 50 ? 'bad' : shown < 80 ? 'good' : 'very'
+}
+
 export const formatPercent = (value: number | null) => value === null ? '–' : Math.round(value) + ' %'
 export const formatSigned = (value: number | null) => value === null ? '–' : (value > 0 ? '+' : '') + Math.round(value) + ' %'
-export const scaleCount = () => disciplines.reduce((sum, key) => sum + scale[key].length, 0)
 
 export const runningMatches = (matches: MatchDoc[]) => matches.filter(match => !match.deleted && replay(match).status !== 'finished')
   .toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt))

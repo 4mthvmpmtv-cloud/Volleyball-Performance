@@ -39,62 +39,54 @@
 .vp-pick button { display:flex; align-items:center; gap:8px; min-height:48px; text-align:left }
 .vp-pick b,.vp-bench b { display:inline-grid; place-items:center; min-width:28px; height:28px; border-radius:50%; background:color-mix(in srgb,var(--club) 35%,var(--surface)) }
 
-.vp-court { display:grid; grid-template-columns:1fr 1fr; gap:6px; padding:8px; border-radius:16px; background:linear-gradient(160deg,#c9783a40,#c9783a1c); border:1px solid var(--edge); border-right:5px solid var(--text) }
-.vp-court.is-mirrored { border-right-width:1px; border-left:5px solid var(--text) }
-.vp-court button { display:grid; place-content:center; justify-items:center; min-height:76px; min-width:0; padding:4px; border-radius:12px; border:2px solid var(--edge); background:var(--surface) }
-.vp-court button b { font-size:1.5rem; line-height:1.1 }
-.vp-court button span { font-size:.82rem; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.vp-court button small { font-size:.66rem; color:var(--muted) }
-.vp-court button.is-libero { background:color-mix(in srgb,#d9a520 28%,var(--surface)) }
-.vp-court button.is-selected { border-color:var(--success); box-shadow:0 0 0 3px var(--success); background:color-mix(in srgb,var(--success) 24%,var(--surface)) }
+/* Spielfeld: hellblauer Auslauf, Holzboden, Netz seitlich, Gegnerhälfte angeschnitten */
+.vp-court { display:flex; min-height:260px; padding:clamp(8px,1.2vw,16px); border-radius:20px; background:linear-gradient(160deg,#63d0f7,#35b4ea); box-shadow:inset 0 0 0 1px #ffffff90; color:#10171c }
+.vp-floor { flex:1; display:flex; min-width:0; position:relative; border:3px solid #fff; border-radius:6px;
+  background:
+    repeating-linear-gradient(90deg,#0000 0 21px,#7a431726 21px 22px),
+    repeating-linear-gradient(90deg,#fff0 0 44px,#ffffff1c 44px 66px,#a8601a12 66px 110px),
+    repeating-linear-gradient(0deg,#0000 0 89px,#7a431718 89px 90px),
+    linear-gradient(100deg,#eab06a,#dfa05a 55%,#e7ac66) }
+.is-mirrored .vp-floor { flex-direction:row-reverse }
+.vp-half-own { flex:0 0 70%; position:relative; min-width:0 }
+.vp-half-other { flex:1; position:relative }
+/* Angriffslinie: 3 m vom Netz, parallel zum Netz */
+.vp-attack-line { position:absolute; top:0; bottom:0; width:3px; background:#fffffff0 }
+.vp-half-own .vp-attack-line { right:33.33% }
+.vp-half-other .vp-attack-line { left:66.66% }
+.is-mirrored .vp-half-own .vp-attack-line { right:auto; left:33.33% }
+.is-mirrored .vp-half-other .vp-attack-line { left:auto; right:66.66% }
+.vp-net { position:relative; flex:0 0 18px; margin:-10px -9px; z-index:1; border:3px solid #fff; border-radius:3px; pointer-events:none;
+  background:repeating-linear-gradient(0deg,#0000 0 7px,#ffffffb0 7px 8px),repeating-linear-gradient(90deg,#4b2d16a0 0 3px,#ffffffa0 3px 4px); box-shadow:3px 3px 9px #0004 }
+.vp-positions { position:absolute; inset:0 }
+.vp-slot { position:absolute; left:0; top:0; width:50%; height:33.333%; padding:clamp(3px,.8vw,8px); display:grid; place-items:center;
+  transform:translate(calc(var(--column) * 100%),calc(var(--row) * 100%)); transition:transform var(--rotation) cubic-bezier(.45,.05,.35,1) }
+.vp-player { position:relative; display:grid; place-content:center; justify-items:center; width:100%; height:100%; max-width:150px; max-height:128px; min-width:0; padding:2px 4px; border-radius:16px;
+  color:#10171c; border:3px solid #ffffffe0; background:linear-gradient(165deg,#fffffff5,#fff3e6e6); box-shadow:0 6px 14px -5px #4a250a90,inset 0 1px #fff; line-height:1.15 }
+.vp-player b { font-size:clamp(1.3rem,3.6dvh,2.2rem); line-height:1.05; font-variant-numeric:tabular-nums }
+.vp-player span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; font-size:.82rem; font-weight:600; max-width:100%; overflow:hidden; overflow-wrap:anywhere; text-align:center }
+.vp-player small { font-size:.66rem; font-weight:700; color:#4d5961 }
+.vp-player.is-libero { background:linear-gradient(165deg,#fff3c4,#ffe38a) }
+.vp-player.is-selected { border-color:#11722d; background:linear-gradient(165deg,#e5f9e0,#bfeeb9); box-shadow:0 0 0 2px #11722d,0 7px 16px -5px #0d3d1a90 }
+.vp-player:active { filter:brightness(.94) }
+.vp-player .vp-server { position:absolute; top:3px; right:3px; display:grid; place-items:center; width:22px; height:22px; border-radius:50%; background:#12742f; color:#fff }
+.vp-player .vp-server svg { width:15px; height:15px }
+.vp-dialog .vp-court,.vp-setup .vp-court,.vp-break .vp-court { height:330px }
+.vp-sr { position:absolute !important; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+@media(prefers-reduced-motion:reduce) { .vp-slot { transition:none } }
+:root[data-reduce-motion=true] .vp-slot { transition:none }
 .vp-bench { display:flex; flex-wrap:wrap; gap:6px }
 .vp-bench button { display:flex; align-items:center; gap:6px; min-height:44px; padding:4px 10px; border:1px solid var(--edge); border-radius:12px }
 .vp-bench button:disabled { opacity:.55 }
 
-/* Live: neutrale, kontrastreiche Fläche ohne Fotomotiv */
-.vp-app.vp-is-live { padding:max(6px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left)) }
-.vp-is-live .vp-main { max-width:none }
-.vp-live { display:grid; gap:8px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
-.vp-live-top { display:grid; grid-template-columns:44px minmax(0,1fr) auto minmax(0,1fr); gap:10px; align-items:center }
-.vp-score-team { display:grid; justify-items:center; gap:2px; padding:4px 8px; border-radius:16px; border:1px solid var(--edge); background:var(--surface); min-width:0 }
-.vp-score-name { font-weight:700; font-size:.9rem; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
-.vp-score-name i { font-style:normal; color:var(--success); margin-right:6px }
-.vp-score-team > div { display:flex; align-items:center; gap:14px }
-.vp-score-team strong { font-size:2.8rem; line-height:1; min-width:2ch; text-align:center; font-variant-numeric:tabular-nums }
-.vp-score-them { flex-direction:row-reverse }
-.vp-plus,.vp-minus { border-radius:14px; border:1px solid var(--edge); height:52px; font-weight:800 }
-.vp-plus { width:76px; font-size:1.3rem; background:color-mix(in srgb,var(--club) 55%,var(--surface)) }
-.vp-minus { width:44px; font-size:1.3rem; color:var(--muted) }
-.vp-minus:disabled { opacity:.35 }
-.vp-score-sets { display:grid; justify-items:center; min-width:96px }
-.vp-score-sets strong { font-size:1.6rem; font-variant-numeric:tabular-nums }
-.vp-score-sets small { color:var(--muted); font-size:.72rem; white-space:nowrap }
-.vp-live-bar { display:flex; flex-wrap:wrap; gap:6px; align-items:center }
-.vp-live-bar .vp-action { padding:6px 10px; font-size:.8rem }
-.vp-live-bar .vp-sync { margin-left:auto }
-.vp-live-alert { display:flex; flex-wrap:wrap; gap:10px; align-items:center; padding:6px 12px; border-radius:12px; border:1px solid var(--warning); background:color-mix(in srgb,var(--warning) 16%,var(--surface)) }
-.vp-live-main { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:10px; align-items:start }
-.vp-live-court { display:grid; gap:6px }
-.vp-live-court .vp-court button { min-height:clamp(72px,14dvh,124px) }
-.vp-court-tools,.vp-libero { justify-content:center; font-size:.82rem }
-.vp-matrix { display:grid; gap:5px; align-content:start; min-width:0 }
-.vp-matrix-player { display:flex; align-items:baseline; gap:8px; min-height:26px; white-space:nowrap; overflow:hidden }
-.vp-matrix-player span { margin-left:auto; color:var(--muted); font-size:.78rem; overflow:hidden; text-overflow:ellipsis }
-.vp-matrix-row { display:grid; grid-template-columns:92px repeat(3,minmax(0,1fr)); gap:6px; align-items:stretch }
-.vp-matrix-row h2 { font-size:.8rem; align-self:center; overflow-wrap:normal }
-.vp-rate { display:grid; place-content:center; justify-items:center; min-height:clamp(52px,9dvh,76px); border-radius:14px; border:1px solid var(--edge); background:color-mix(in srgb,var(--tone) 34%,var(--surface)); border-bottom:5px solid var(--tone); touch-action:manipulation }
-.vp-rate b { font-size:1rem }
-.vp-rate small { font-size:.68rem; color:var(--muted) }
-.vp-rate:active:not(:disabled) { background:color-mix(in srgb,var(--tone) 75%,var(--surface)); transform:scale(.97) }
-.vp-rate:disabled { opacity:.4 }
-.vp-rate-error { --tone:#d05a4c }
-.vp-rate-blocked { --tone:#c2703f }
-.vp-rate-bad { --tone:#c99532 }
-.vp-rate-good { --tone:#5d9f78 }
-.vp-rate-very { --tone:#2f9e62 }
+/* Bewertungsfarben: Tasten, Teamringe und Verteilung nutzen dieselben Töne. */
+:root { --rate-error:#ee6f6b; --rate-bad:#fac63f; --rate-good:#8ad97f; --rate-very:#136f2c }
+.vp-rate-error { --tone:var(--rate-error) }
+.vp-rate-blocked { --tone:#d9773f }
+.vp-rate-bad { --tone:var(--rate-bad) }
+.vp-rate-good { --tone:var(--rate-good) }
+.vp-rate-very { --tone:var(--rate-very) }
 .vp-rate-max { --tone:#1f8fb0 }
-.vp-attack-types { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:.8rem; font-weight:700 }
-.vp-attack-types .vp-segments button { padding:4px 10px; font-size:.8rem }
 
 .vp-big { font-size:2rem; font-weight:750; text-align:center; font-variant-numeric:tabular-nums }
 .vp-center { text-align:center }
@@ -141,25 +133,6 @@
   .vp-two,.vp-setup-court { grid-template-columns:minmax(0,1fr) }
 }
 @media(max-width:760px) {
-  .vp-live-main { grid-template-columns:minmax(0,1fr) }
-  .vp-live-top { grid-template-columns:minmax(0,1fr) minmax(0,1fr) }
-  .vp-live-top > .vp-icon { grid-row:1; justify-self:start }
-  .vp-score-sets { grid-row:1; grid-column:2; justify-self:end }
-  .vp-score-us { grid-row:2; grid-column:1 }
-  .vp-score-them { grid-row:2; grid-column:2 }
-  .vp-score-team > div { gap:6px }
-  .vp-score-team strong { font-size:2.2rem }
-  .vp-plus { width:56px }
-  .vp-live-court .vp-court button { min-height:64px }
-  .vp-matrix-row { grid-template-columns:repeat(3,minmax(0,1fr)) }
-  .vp-matrix-row h2 { grid-column:1/-1 }
-  .vp-matrix-player { position:sticky; top:94px; z-index:2; background:var(--bg); padding:4px 0 }
-  /* Spielstand bleibt beim Scrollen sichtbar; die Zurück-/Satzzeile läuft hinaus. */
-  .vp-live-top { position:sticky; top:-54px; z-index:3; background:var(--bg); padding:4px 0 }
-  .vp-live-bar { order:5; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); padding-bottom:76px }
-  .vp-live-bar .vp-action { justify-content:center }
-  .vp-live-bar .vp-sync { margin:0; justify-content:center }
-  .vp-live-bar > .vp-action:first-child { position:fixed; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); z-index:4; background:var(--surface); box-shadow:0 6px 24px #0006; border-color:var(--accent) }
   .vp-match-open { grid-template-columns:minmax(0,1fr) auto; gap:8px }
   .vp-match-open > .vp-result:last-child { display:none }
   .vp-distribution > div { grid-template-columns:86px minmax(0,1fr) }

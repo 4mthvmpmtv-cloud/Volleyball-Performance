@@ -103,14 +103,14 @@ class Layout {
   distribution(summary: Summary) {
     this.heading('Bewertungsverteilung', 110)
     this.table(
-      [{ title: 'Disziplin', width: 120 }, ...['Fehler', 'Geblockt', 'Schlecht', 'Gut', 'Sehr gut', 'Ass / Kill / Perfekt'].map((title, i) => ({ title, width: i === 5 ? 111 : 56, right: true }))],
+      [{ title: 'Disziplin', width: 120 }, ...['Fehler', 'Geblockt', 'Schlecht', 'Gut', 'Sehr gut', 'Ass / Kill / Punkt'].map((title, i) => ({ title, width: i === 5 ? 111 : 56, right: true }))],
       disciplines.map(key => [disciplineLabels[key], ...(['error', 'blocked', 'bad', 'good', 'very', 'max'] as const).map(grade =>
         scale[key].some(entry => entry.grade === grade) ? String(summary.byDiscipline[key].counts[grade] ?? 0) : '–')]))
   }
   attacks(rows: Rating[]) {
     const entries = attackSummary(rows).filter(entry => entry.n)
     if (!entries.length) return
-    this.heading('Angriffsarten')
+    this.heading('Angriffsarten (ältere Erfassung)')
     this.table([{ title: 'Art', width: 150 }, { title: 'Angriffe', width: 80, right: true }, { title: 'Leistung', width: 90, right: true }, { title: 'Punktquote', width: 90, right: true }, { title: 'Effizienz', width: 90, right: true }],
       entries.map(entry => [entry.type ? attackLabels[entry.type] : 'ohne Angabe', String(entry.n), formatPercent(entry.performance), formatPercent(entry.pointRate), formatSigned(entry.efficiency)]))
   }
@@ -161,7 +161,7 @@ export function teamReport(input: MatchDoc[], title: string) {
     ...disciplines.map(key => ({ title: shortNames[key], width: 47, right: true }))],
     [...players.values()].map(player => ({ player, summary: playerSummary(rows.filter(row => row.playerId === player.id)) }))
       .filter(entry => entry.summary.n).sort((a, b) => (b.summary.performance ?? -1) - (a.summary.performance ?? -1))
-      .map(({ player, summary: own }) => [player.name, own.role ?? 'div.', formatPercent(own.performance), String(own.n),
+      .map(({ player, summary: own }) => [player.name, own.roleLabel, formatPercent(own.performance), String(own.n),
         ...disciplines.map(key => formatPercent(own.byDiscipline[key].performance))]))
   if (matches.length > 1) {
     layout.heading('Leistungsentwicklung (je Spiel und kumuliert)')
@@ -182,7 +182,7 @@ export function playerReport(input: MatchDoc[], title: string, playerIds: string
     const rows = matches.flatMap(match => ratings(match)).filter(row => row.playerId === id)
     const summary = playerSummary(rows)
     const own = matches.filter(match => match.players.some(entry => entry.id === id))
-    layout.page(`${player.name} · ${title}`, `Spielerbericht · ${player.jersey ? 'Nr. ' + player.jersey + ' · ' : ''}${summary.role ?? player.role} · ${period(own)} · ${own.length} Spiel(e)`)
+    layout.page(`${player.name} · ${title}`, `Spielerbericht · ${player.jersey ? 'Nr. ' + player.jersey + ' · ' : ''}${summary.roleLabel || player.role} · ${period(own)} · ${own.length} Spiel(e)`)
     layout.tiles([
       { label: 'Gesamtperformance', value: formatPercent(summary.performance), hint: summary.note || (summary.missing.length ? `${summary.missing.length} Disziplin(en) ohne Daten` : 'positionsgewichtet') },
       { label: 'Positivquote', value: formatPercent(summary.positive), hint: '' },

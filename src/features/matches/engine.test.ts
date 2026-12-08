@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { append, needsSideSwitch, removePoint, reopenLastSet, replay, setWinner, substitutionOptions, tapRating, undo, matchDecided, type Tap } from './engine'
-import { buttons, disciplines, rulePresets, validMatch, type Grade, type MatchDoc, type Side } from './model'
-import { disciplineStats, playerSummary, progression, rallySummary, ratings, record, scaleCount, teamSummary } from './stats'
+import { buttons, disciplines, rulePresets, scale, validMatch, type Grade, type MatchDoc, type Side } from './model'
+import { disciplineStats, playerSummary, progression, rallySummary, ratings, record, teamSummary, toneOf, attackSummary } from './stats'
 import { sampleMatch } from './testing'
 
 const start = (match: MatchDoc, serving: Side = 'us') =>
@@ -89,30 +89,60 @@ describe('match engine', () => {
 })
 
 describe('ratings', () => {
-  it('offers exactly 21 ratings through 15 buttons', () => {
-    expect(scaleCount()).toBe(21)
-    expect(disciplines.reduce((sum, key) => sum + buttons[key].length, 0)).toBe(15)
+  it('offers 20 uniform buttons and four special ratings by double tap', () => {
+    expect(disciplines.map(key => buttons[key].map(button => button.grade))).toEqual(Array(5).fill(['error', 'bad', 'good', 'very']))
+    expect(disciplines.flatMap(key => buttons[key].flatMap(button => button.double ? [`${key}:${button.grade}>${button.double}`] : [])))
+      .toEqual(['serve:very>max', 'block:very>max', 'attack:error>blocked', 'attack:very>max'])
+    for (const key of disciplines) expect(scale[key].filter(entry => ['error', 'bad', 'good', 'very'].includes(entry.grade)).map(entry => entry.points)).toEqual([0, 25, 75, 100])
     let match = start(sampleMatch())
     const player = match.players[0].id
     let time = 0
     for (const discipline of disciplines) for (const button of buttons[discipline]) {
-      match = tapRating(match, null, player, discipline, button.grade, 'power', time += 1000).match
+      match = tapRating(match, null, player, discipline, button.grade, time += 1000).match
       if (button.double) {
-        const first = tapRating(match, null, player, discipline, button.grade, 'power', time += 1000)
-        match = tapRating(first.match, first.tap, player, discipline, button.grade, 'power', time += 200).match
+        const first = tapRating(match, null, player, discipline, button.grade, time += 1000)
+        match = tapRating(first.match, first.tap, player, discipline, button.grade, time += 200).match
       }
     }
     const rows = ratings(match)
-    expect(rows).toHaveLength(15 + 6)
-    expect(new Set(rows.map(row => row.discipline + row.grade)).size).toBe(21)
+    expect(rows).toHaveLength(20 + 4)
+    expect(new Set(rows.map(row => row.discipline + row.grade)).size).toBe(24)
+    expect(rows.every(row => row.v === 2 && row.attackType === null)).toBe(true)
     expect(validMatch(match)).toBe(true)
+    expect(attackSummary(rows)).toEqual([])
+  })
+
+  it('keeps the points of ratings recorded before the uniform scale', () => {
+    let match = start(sampleMatch())
+    const player = match.players[0].id
+    const old = (discipline: 'serve' | 'block' | 'reception' | 'attack', grade: Grade) => {
+      match = append(match, { type: 'rating', playerId: player, discipline, grade, attackType: discipline === 'attack' ? 'tip' : null })
+    }
+    old('serve', 'good'); old('serve', 'very'); old('block', 'very'); old('reception', 'max'); old('attack', 'max')
+    expect(validMatch(match)).toBe(true)
+    const before = ratings(match)
+    expect(disciplineStats(before, 'serve').performance).toBeCloseTo(62.5)
+    expect(disciplineStats(before, 'block').performance).toBeCloseTo(75)
+    expect(disciplineStats(before, 'reception')).toMatchObject({ performance: 100, counts: { very: 1 } })
+    expect(disciplineStats(before, 'attack').pointRate).toBe(100)
+    expect(attackSummary(before).filter(entry => entry.n).map(entry => entry.type)).toEqual(['tip'])
+    // Dasselbe Spiel mit neuer Erfassung weiterführen: beide Skalen nebeneinander.
+    match = tapRating(match, null, player, 'serve', 'good', 1000).match
+    expect(validMatch(match)).toBe(true)
+    expect(disciplineStats(ratings(match), 'serve').performance).toBeCloseTo((50 + 75 + 75) / 3)
+    // Eine Stufe, die es früher nicht gab, bleibt ohne Skalenversion ungültig.
+    expect(validMatch(append(start(sampleMatch()), { type: 'rating', playerId: player, discipline: 'serve', grade: 'bad', attackType: null }))).toBe(false)
+  })
+
+  it('switches the ring colour exactly at 30, 50 and 80 percent', () => {
+    expect([0, 29, 30, 49, 50, 79, 80, 100].map(toneOf)).toEqual(['error', 'error', 'bad', 'bad', 'good', 'good', 'very', 'very'])
   })
 
   it('converts a double tap into one event and not after the window or a player change', () => {
     const match = start(sampleMatch())
     const [a, b] = match.players.map(p => p.id)
     const tap = (m: MatchDoc, previous: Tap | null, player: string, time: number, grade: Grade = 'very') =>
-      tapRating(m, previous, player, 'serve', grade, 'power', time)
+      tapRating(m, previous, player, 'serve', grade, time)
     const first = tap(match, null, a, 0)
     const second = tap(first.match, first.tap, a, 300)
     expect(ratings(second.match).map(r => r.grade)).toEqual(['max'])
