@@ -160,8 +160,11 @@ test('live area: score, long press, rotation, ratings, performance and offline e
 
   // Doppeltipp: eine einzige Aktion, Rückgängig entfernt sie vollständig.
   const attack = page.getByTestId('rate-attack-very')
-  await attack.tap()
-  await attack.tap()
+  // Beide Tipps im Browser auslösen: auf langsamen Prüfrechnern liegen zwei Fernsteuer-Tipps sonst über 300 ms auseinander.
+  await attack.evaluate(element => new Promise<void>(done => {
+    (element as HTMLButtonElement).click()
+    setTimeout(() => { (element as HTMLButtonElement).click(); done() }, 80)
+  }))
   await expect(page.locator('.vp-live-status [role=status]')).toContainText('Direkter Angriffspunkt')
   await expectRing('attack', 100, 'very')
   await button(page, 'Rückgängig').click()

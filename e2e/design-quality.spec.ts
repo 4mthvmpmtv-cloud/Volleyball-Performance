@@ -222,9 +222,9 @@ test('compares separate material strengths in both themes without changing saved
     const group = recipes.filter((recipe) => recipe.theme === theme)
     expect(group.map((recipe) => recipe.intensity)).toEqual(['subtle', 'standard', 'strong'])
     expect(new Set(group.map((recipe) => recipe.tint)).size).toBe(3)
-    expect(group.map((recipe) => Number(recipe.reflection))).toEqual([0.28, 0.54, 0.88])
+    expect(group.map((recipe) => Number(recipe.reflection))).toEqual([0.3, 0.72, 0.96])
     expect(group.map((recipe) => recipe.cardFilter)).toEqual(['none', 'none', 'none'])
-    expect(group.map((recipe) => recipe.dockFilter)).toEqual(['blur(5px)', 'blur(14px)', 'blur(24px)'])
+    expect(group.map((recipe) => recipe.dockFilter)).toEqual(['blur(6px) saturate(1.1)', 'blur(18px) saturate(1.65)', 'blur(30px) saturate(2.1)'])
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320)
   expect(await page.evaluate(() => localStorage.getItem('vp.test.appearance.v1'))).toBe(appearance)

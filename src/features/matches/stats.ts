@@ -1,5 +1,5 @@
 import { active, replay } from './engine.js'
-import { attackTypes, disciplines, gradeInfo, roleWeights, teamWeights, type AttackType, type Discipline, type Grade, type MatchDoc, type Role } from './model.js'
+import { attackTypes, disciplines, gradeInfo, roles, roleWeights, teamWeights, type AttackType, type Discipline, type Grade, type MatchDoc, type Role } from './model.js'
 
 export type Rating = {
   matchId: string
@@ -87,13 +87,31 @@ export function summarize(rows: Rating[], weights: Record<Discipline, number> | 
 
 export const teamSummary = (rows: Rating[]) => summarize(rows, teamWeights)
 
-/** Gesamtwert nur bei eindeutiger Rolle mit freigegebener Gewichtung. */
+/** Fehlende oder unbekannte Positionsangaben werden wie Universal gewertet. */
+const knownRole = (role: string): Role => (roles as readonly string[]).includes(role) ? role as Role : 'UNI'
+
+/**
+ * Einzige Berechnung der Spielerperformance für alle Bereiche der App.
+ * Je Position zählen nur bewertete, gewichtete Disziplinen; ihre Gewichte werden auf 100 % normalisiert.
+ * Bei Einsätzen auf mehreren Positionen zählt jede Position mit der Zahl ihrer gewerteten Aktionen.
+ */
 export function playerSummary(rows: Rating[]) {
-  const used = [...new Set(rows.map(row => row.role))]
-  const role = used.length === 1 ? used[0] : null
-  const weights = role && role !== 'UNI' ? roleWeights[role] : null
-  const note = !rows.length ? '' : used.length > 1 ? 'Mehrere Rollen: kein Gesamtwert' : role === 'UNI' ? 'Universal: keine Gewichtung freigegeben' : ''
-  return { ...summarize(rows, weights), role, note }
+  const used = roles.filter(role => rows.some(row => knownRole(row.role) === role))
+  let sum = 0
+  let total = 0
+  for (const role of used) {
+    const own = rows.filter(row => knownRole(row.role) === role)
+    const value = summarize(own, roleWeights[role]).performance
+    if (value === null) continue
+    const counted = own.filter(row => roleWeights[role][row.discipline] > 0).length
+    sum += value * counted
+    total += counted
+  }
+  const base = summarize(rows, null)
+  const missing = disciplines.filter(key => !base.byDiscipline[key].n && used.some(role => roleWeights[role][key] > 0))
+  const note = !rows.length ? '' : !total ? 'Noch keine für die Position gewerteten Aktionen'
+    : used.length > 1 ? 'Mehrere Positionen: nach Aktionen je Position gemittelt' : ''
+  return { ...base, performance: total ? sum / total : null, missing, role: used.length === 1 ? used[0] : null, roleLabel: used.join('/'), note }
 }
 
 export function sampleLabel(n: number) {
