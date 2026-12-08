@@ -206,7 +206,7 @@ function Workspace({ value, message }: { value: RosterDraft; message?: string })
             </li>)}</ul> : <p>Noch keine Spieler in dieser Mannschaft.</p>}
           </Card>
           <Card title="Kaderübersicht">
-            <p>{squad.length} aktive Spieler</p>
+            <p>{squad.length === 1 ? '1 aktiver Spieler' : squad.length + ' aktive Spieler'}</p>
             <dl className="vp-team-stats">{positions.map(position => <div key={position}><dt>{position}</dt>
               <dd>{squad.filter(person => person.primary === position).length}</dd></div>)}</dl>
             {team.system && <p>Spielsystem {team.system}</p>}

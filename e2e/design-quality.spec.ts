@@ -188,7 +188,7 @@ test('preserves contrast of text, focus and selection with extreme custom accent
 test('suppresses dialog animation with the system or device motion preference', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/')
-  const open = page.getByRole('main').getByRole('button', { name: 'Darstellung', exact: true })
+  const open = page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' })
   const dialog = page.getByRole('dialog')
   await open.click()
   await expect(dialog).toHaveCSS('animation-name', 'vp-enter')

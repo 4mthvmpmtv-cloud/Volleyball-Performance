@@ -33,7 +33,9 @@ export function Segments<T extends string | number>({ label, value, options, onC
 }
 
 export function Kpi({ label, value, hint }: { label: string; value: string; hint?: string }) {
-  return <section className="vp-card vp-kpi"><h2>{label}</h2><strong>{value}</strong>{hint && <small>{hint}</small>}</section>
+  // Lange Komposita an der Wortfuge umbrechen statt mitten im Wort.
+  const [head, tail] = label.split(/(?<=.)(?=performance$)/)
+  return <section className="vp-card vp-kpi"><h2>{tail ? <span>{head}<wbr />{tail}</span> : label}</h2><strong>{value}</strong>{hint && <small>{hint}</small>}</section>
 }
 
 const short = ['Aufschlag', 'Block', 'Annahme', 'Zuspiel', 'Angriff']

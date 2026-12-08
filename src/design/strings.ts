@@ -6,7 +6,7 @@ export const de = {
   glasses: { subtle: 'Dezent', standard: 'Ausgewogen', strong: 'Intensiv' },
   backdrop: 'Hintergrund für Dashboard und Analyse',
   backdropScene: 'Motiv',
-  scenes: { floor: 'Volleyball am Hallenboden', hall: 'Beleuchtete Halle', attack: 'Angriff am Netz', neutral: 'Ohne Bild' },
+  scenes: { floor: 'Volleyball am Hallenboden', hall: 'Beleuchtete Halle', attack: 'Angriff am Netz', national: 'Nationalmannschaft', arena: 'Volleyballhalle', training: 'Volleyballtraining', neutral: 'Ohne Bild' },
   backdropX: 'Bildausschnitt waagerecht', backdropY: 'Bildausschnitt senkrecht', backdropZoom: 'Vergrößerung',
   backdropBlur: 'Hintergrundunschärfe',
   backdropDim: 'Abdunklung',

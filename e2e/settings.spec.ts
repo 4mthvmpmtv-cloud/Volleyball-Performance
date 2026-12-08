@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test'
 
 test.use({ hasTouch: true, reducedMotion: 'reduce' })
 
-const scenes = ['Volleyball am Hallenboden', 'Beleuchtete Halle', 'Angriff am Netz']
+const scenes = ['Volleyball am Hallenboden', 'Beleuchtete Halle', 'Angriff am Netz', 'Nationalmannschaft', 'Volleyballhalle', 'Volleyballtraining']
 
 async function openSettings(page: Page) {
   await page.getByRole('navigation').getByRole('button', { name: 'Einstellungen' }).tap()
@@ -59,7 +59,7 @@ test('selects, adjusts and restores backgrounds, also offline', async ({ page, c
   }
   await dialog.getByRole('group', { name: 'Motiv' }).getByRole('button', { name: 'Ohne Bild' }).tap()
   await expect(photo).toHaveCount(0)
-  await dialog.getByRole('group', { name: 'Motiv' }).getByRole('button', { name: 'Beleuchtete Halle' }).tap()
+  await dialog.getByRole('group', { name: 'Motiv' }).getByRole('button', { name: 'Volleyballtraining' }).tap()
   await dialog.getByRole('slider', { name: 'Hintergrundunschärfe' }).fill('6')
   await dialog.getByRole('slider', { name: 'Abdunklung' }).fill('30')
   await dialog.getByRole('slider', { name: 'Bildausschnitt waagerecht' }).fill('20')
@@ -67,7 +67,7 @@ test('selects, adjusts and restores backgrounds, also offline', async ({ page, c
   await dialog.getByRole('button', { name: 'Fertig' }).tap()
 
   const restored = async () => {
-    await expect(photo).toHaveAttribute('data-scene', 'hall')
+    await expect(photo).toHaveAttribute('data-scene', 'training')
     await expect(photo.locator('img')).toHaveCSS('filter', 'blur(6px)')
     await expect(photo.locator('img')).toHaveCSS('object-position', '20% 50%')
   }

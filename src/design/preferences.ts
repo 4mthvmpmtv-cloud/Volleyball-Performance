@@ -1,6 +1,6 @@
 export type Theme = 'dark' | 'light' | 'system'
 export type Glass = 'subtle' | 'standard' | 'strong'
-export const scenes = ['floor', 'hall', 'attack', 'neutral'] as const
+export const scenes = ['floor', 'hall', 'attack', 'national', 'arena', 'training', 'neutral'] as const
 export type Scene = (typeof scenes)[number]
 export const maximumBlur = 16
 export const maximumDim = 60
@@ -19,7 +19,7 @@ export interface Appearance {
 }
 export const maximumZoom = 160
 /** Freigegebener Bildausschnitt je Motiv (waagerecht, Prozent). */
-export const sceneFocus: Record<Scene, number> = { floor: 58, hall: 50, attack: 48, neutral: 50 }
+export const sceneFocus: Record<Scene, number> = { floor: 58, hall: 50, attack: 48, national: 50, arena: 76, training: 24, neutral: 50 }
 
 export const palettes = {
   'Sport Green': '#41965F',

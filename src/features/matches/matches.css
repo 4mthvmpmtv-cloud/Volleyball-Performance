@@ -177,3 +177,6 @@
 @media (min-width:900px) {
   .vp-analysis-head.has-player { grid-template-columns:minmax(0,1fr) minmax(320px,440px) minmax(0,.35fr) }
 }
+
+/* Beschriftungen direkt auf dem Foto brauchen eine eigene Fläche. */
+.vp-has-scene .vp-analysis-controls > .vp-row { width:fit-content; max-width:100%; padding:8px 12px; border-radius:16px; background:color-mix(in srgb, var(--surface) 88%, transparent) }

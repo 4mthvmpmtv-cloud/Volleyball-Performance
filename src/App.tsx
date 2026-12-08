@@ -93,7 +93,7 @@ function App() {
               <Suspense fallback={<p role="status">Lädt …</p>}><MatchArea area="dashboard" /></Suspense>
               <h2 className="vp-section-title">{de.status}</h2><Bento>
                 <Card title={de.session} className="vp-wide" icon={<ShieldCheck />}><p role="status">{de.grants[sessionStatus]}</p>{sessionStatus === 'signedOut' && <a className="vp-action" href="#app/team">Gerät freigeben</a>}</Card>
-                <Card title={de.local} icon={<Database />}><p>{de.offlineStore}</p></Card>
+                <Card title={de.local} className="vp-wide" icon={<Database />}><p>{de.offlineStore}</p></Card>
               </Bento>
             </>}
       {!focus && <footer className="vp-footer"><span>Volleyball Performance · v{__APP_VERSION__}</span>
