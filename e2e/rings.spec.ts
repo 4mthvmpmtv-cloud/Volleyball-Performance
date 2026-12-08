@@ -53,7 +53,7 @@ test('team membership, confirmation and performance rings', async ({ page }) => 
     await offer(player).tap()
     await expect(offer(player)).toHaveCount(0)
     await expect(dialog.locator('.vp-picker li')).toHaveCount(6)
-    await dialog.getByRole('searchbox').fill('QBb')
+    await dialog.getByRole('searchbox').fill('Ring QBb')
     await expect(dialog.locator('.vp-picker li')).toHaveCount(1)
     await dialog.getByRole('button', { name: 'Fertig' }).click()
     await expect(member(player)).toBeVisible()
@@ -210,4 +210,19 @@ test('team membership, confirmation and performance rings', async ({ page }) => 
   await expect(member(player)).toBeVisible()
   await profile()
   await check()
+
+  // Sind alle zugeordnet, erscheint ein Hinweis.
+  await button('Mannschaften').click()
+  const all = button('Alle Mannschaften')
+  if (await all.count()) await all.click()
+  await button('Mannschaft anlegen').click()
+  await page.getByLabel('Mannschaftsname').fill('Ringteam Voll')
+  await dialog.getByRole('button', { name: 'Speichern', exact: true }).click()
+  await button('Spieler hinzufügen').click()
+  const open = dialog.locator('.vp-picker li button')
+  for (let left = await open.count(); left > 0; left--) {
+    await open.first().tap()
+    await expect(open).toHaveCount(left - 1)
+  }
+  await expect(dialog.getByText('Keine weiteren Spieler verfügbar.')).toBeVisible()
 })
