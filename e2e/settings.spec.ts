@@ -28,8 +28,14 @@ for (const [width, height] of [[390, 844], [320, 568], [1180, 820]] as const) {
     await page.setViewportSize({ width, height })
     await page.goto('/#app/dashboard')
     await expect(page.getByText('Geschützter Vereinszugang')).toBeVisible()
-    await page.evaluate(() => window.scrollTo(0, 120))
+    // Feste Zusatzhöhe, damit nachladende Inhalte die Scrollposition nicht verschieben.
+    await page.evaluate(() => {
+      const spacer = document.body.appendChild(document.createElement('div'))
+      spacer.style.height = '1500px'
+      window.scrollTo(0, 600)
+    })
     const before = await page.evaluate(() => window.scrollY)
+    expect(before).toBe(600)
     const dialog = await openSettings(page)
     await expect(dialog).toBeVisible()
     expect(await overflow(page)).toEqual({ content: 0, moved: 0, outside: 0, offCenter: 0 })

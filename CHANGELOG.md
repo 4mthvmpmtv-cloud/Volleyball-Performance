@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0-rc.2 · 08.12.2026 (noch nicht veröffentlicht)
+
+- Saisonverwaltung, CSV, Schnellstart, Bereich „Mehr“ und Designvorschau-Button aus der Oberfläche entfernt. Gespeicherte Daten bleiben erhalten.
+- Spieler ohne Mannschaft anlegen, eigene Spielerliste, Zuordnung per Plus/Minus, mehrere Mannschaften je Spieler.
+- Freie Spielerauswahl für Spiele und Turniere.
+- Kadereingaben werden sofort lokal übernommen und im Hintergrund synchronisiert; Serverfunktionen in `dub1`.
+- Spielerwechsler in Profil und Analyse, drei neue Hintergrundmotive, festes Einstellungsfenster.
+- Kompatibilität: rc.1-Clients müssen aktualisiert werden. Keine Datenbankmigration.
+- [Abnahme rc.2](docs/testing/ABNAHME-RC2.md).
+
 ## 1.0.0-rc.1 · 07.12.2026 (noch nicht veröffentlicht)
 
 - Spiele und Turniere einrichten, live erfassen (21 Bewertungen), unterbrechen und fortsetzen.
