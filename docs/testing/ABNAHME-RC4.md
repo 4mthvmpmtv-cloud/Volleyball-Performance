@@ -2,7 +2,7 @@
 
 Testadresse: https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app · Testumgebung, nur erfundene Daten.
 
-**Vorher auf jedem Gerät:** App vollständig schließen, öffnen, nach einigen Sekunden erneut schließen und öffnen. Auf dem Dashboard ganz unten muss `v1.0.0-rc.4` stehen.
+**Vorher auf jedem Gerät:** App vollständig schließen, öffnen, nach einigen Sekunden erneut schließen und öffnen. Auf dem Dashboard ganz unten muss `v1.0.0-rc.4` stehen. Den ergänzten Stand erkennst du an den Ringen auf den Spielerkarten im Live-Spiel.
 
 ## Spielerperformance
 
@@ -35,6 +35,27 @@ Testadresse: https://volleyball-performance-test-git-develop-volleyball-performa
 | 15 | Doppeltipp „Ass“, Wechsel, Auszeit, Satzende | Wie in rc.3 | ☐ |
 | 16 | Archiv, Analyse, PDF eines älteren Spiels | Wie in rc.3, Spielerwerte auch für UNI | ☐ |
 | 17 | iPhone: Punkte 8, 10 und 14 wiederholen | Kein seitliches Schieben | ☐ |
+
+## Mannschaft und Spieler (Ergänzung)
+
+| Nr. | Schritt | Erwartet | OK |
+|---|---|---|---|
+| 18 | Mannschaft öffnen, „Spieler hinzufügen“, suchen und hinzufügen | Nur Nicht-Mitglieder, alphabetisch; Hinzugefügte verschwinden sofort | ☐ |
+| 19 | Alle verfügbaren Spieler hinzufügen | Hinweis „Keine weiteren Spieler verfügbar.“ | ☐ |
+| 20 | Minus bei einem Spieler, dann „Abbrechen“ | Abfrage mit Spieler- und Mannschaftsname; nichts geändert | ☐ |
+| 21 | Erneut Minus, „Entfernen“ (rot) | Nur die Zuordnung ist weg; Profil, Statistik, andere Mannschaften bleiben | ☐ |
+| 22 | „Spieler hinzufügen“ erneut öffnen | Der Entfernte steht wieder zur Wahl | ☐ |
+
+## Leistungsringe (Ergänzung)
+
+| Nr. | Schritt | Erwartet | OK |
+|---|---|---|---|
+| 23 | Live-Spiel auf dem iPad quer | Sechs Karten mit Nummer, Name, Ring; kein Scrollen; Wert im Ring gut lesbar | ☐ |
+| 24 | Spieler über die Karte wählen und bewerten, Rückgängig | Grüne Auswahl; Ring ändert sich sofort und springt zurück | ☐ |
+| 25 | Spielerwechsel | Karten zeigen die Spieler auf dem Feld | ☐ |
+| 26 | Spielerprofil „Einzelspielerperformance“ | Großer Gesamtring und fünf gleich große Ringe; „–“ ohne Daten, 0 % bei nur Fehlern | ☐ |
+| 27 | Farben: unter 30 % rot, bis unter 50 % gelb, bis unter 80 % hellgrün, ab 80 % dunkelgrün | Stimmt in Hell und Dunkel | ☐ |
+| 28 | iPhone: Schritte 18, 20, 23 (hier mit Scrollen) und 26 | Alles bedienbar, kein seitliches Schieben | ☐ |
 
 Messwerte und automatisierte Tests: [Prüfbericht](PRUEFBERICHT-RC4.md).
 

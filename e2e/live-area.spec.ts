@@ -56,12 +56,16 @@ async function rate(page: Page, discipline: string, grade: string) {
 
 test('live area: score, long press, rotation, ratings, performance and offline entry', async ({ page, context }) => {
   test.setTimeout(150_000)
+  // Abschnittsmarken: eine Zeitüberschreitung nennt sonst keine Stelle.
+  const began = Date.now()
+  const mark = (name: string) => console.log(`live-area ${Math.round((Date.now() - began) / 1000)} s: ${name}`)
   page.on('dialog', dialog => void dialog.accept())
   await startMatch(page, 'Live Gegner')
   const us = page.getByTestId('score-us')
   const them = page.getByTestId('score-them')
   const rotation = page.getByTestId('rotation')
 
+  mark('iPad quer')
   // iPad quer: alles ohne Scrollen, 20 Tasten sichtbar, korrekte Positionen mit Netz rechts.
   expect(await page.evaluate(() => [document.documentElement.scrollWidth - innerWidth, document.documentElement.scrollHeight - innerHeight])).toEqual([0, 0])
   await expect(page.locator('.vp-rate')).toHaveCount(20)
@@ -70,10 +74,12 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   expect(start.grid).toEqual([5, 4, 6, 3, 1, 2])
   for (const discipline of ['serve', 'block', 'reception', 'set', 'attack']) await expect(page.getByTestId('ring-' + discipline)).toContainText('–')
 
+  mark('Long Press bei 0 Punkten bleibt ohne Wir')
   // Long Press bei 0 Punkten bleibt ohne Wirkung.
   await hold(page, 'Punkt für uns')
   await expect(us).toHaveText('0')
 
+  mark('Eigener Punkt bei gegnerischem Aufschlag')
   // Eigener Punkt bei gegnerischem Aufschlag rotiert P2 -> P1.
   await button(page, 'Punkt für uns').tap()
   await expect(us).toHaveText('1')
@@ -93,6 +99,7 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   await expect(them).toHaveText('0')
   await expect(rotation).toHaveText('2')
 
+  mark('Alle sechs Karten gleiten gleichzeitig')
   // Alle sechs Karten gleiten gleichzeitig; Rückgängig stellt die Aufstellung wieder her.
   await page.waitForTimeout(600)
   const before = await court(page)
@@ -124,6 +131,7 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   await page.waitForTimeout(600)
   expect(await court(page)).toEqual(before)
 
+  mark('Seitenwechsel')
   // Seitenwechsel: Netz links, dieselben Spieler auf denselben Positionen.
   await button(page, 'Seitenwechsel').click()
   const mirrored = await court(page)
@@ -131,6 +139,7 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   expect(mirrored.names).toEqual(before.names)
   await button(page, 'Seitenwechsel').click()
 
+  mark('Bewertungen')
   // Bewertungen: Spielerkarte unten wählt aus, Ringe und Prozente reagieren sofort.
   const cards = page.locator('.vp-player-cards button')
   await expect(cards).toHaveCount(6)
@@ -158,8 +167,10 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   await expectRing('block', 100, 'very')
   await expect(card).toContainText('%')
 
+  mark('Doppeltipp')
   // Doppeltipp: eine einzige Aktion, Rückgängig entfernt sie vollständig.
   const attack = page.getByTestId('rate-attack-very')
+  mark('Beide Tipps im Browser auslösen')
   // Beide Tipps im Browser auslösen: auf langsamen Prüfrechnern liegen zwei Fernsteuer-Tipps sonst über 300 ms auseinander.
   await attack.evaluate(element => new Promise<void>(done => {
     (element as HTMLButtonElement).click()
@@ -170,11 +181,13 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   await button(page, 'Rückgängig').click()
   await expect(ring('attack')).toContainText('–')
 
+  mark('Statistik-Ansicht im selben Feld')
   // Statistik-Ansicht im selben Feld
   await button(page, 'Statistik').click()
   await expect(page.locator('.vp-live-stats tbody tr')).toHaveCount(1)
   await button(page, 'Aktion bewerten').click()
 
+  mark('Auszeiten')
   // Auszeiten, auch für den Gegner
   await button(page, 'Auszeit 0/2').click()
   await button(page, 'Spiel fortsetzen').click()
@@ -185,6 +198,7 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   await expect(button(page, 'Gegner-Auszeit erfassen (1)')).toBeVisible()
   await page.keyboard.press('Escape')
 
+  mark('Offline weiter erfassen')
   // Offline weiter erfassen, danach überträgt die App selbst.
   await expect(button(page, /In der Cloud gespeichert/)).toBeVisible({ timeout: 30_000 })
   await context.setOffline(true)
@@ -199,6 +213,7 @@ test('live area: score, long press, rotation, ratings, performance and offline e
   await expect(us).toHaveText(String(score + 1))
   await expect(page.getByTestId('ring-serve')).toContainText('88 %')
 
+  mark('iPhone')
   // iPhone: gleiche Funktionen, kein seitliches Scrollen, Rückgängig immer erreichbar.
   for (const [width, height] of [[390, 844], [320, 640]]) {
     await page.setViewportSize({ width, height })
