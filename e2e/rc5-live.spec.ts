@@ -35,16 +35,21 @@ async function reaction(page: Page) {
   const times: number[] = []
   for (let index = 0; index < 5; index++) {
     const before = await us.textContent()
-    const ms = await page.evaluate(() => new Promise<number>(resolve => {
-      const target = document.querySelector<HTMLElement>('[data-testid=score-us]')!
-      const plus = document.querySelector<HTMLElement>('.vp-plus')!
-      const start = performance.now()
-      new MutationObserver((_, observer) => { observer.disconnect(); requestAnimationFrame(() => resolve(performance.now() - start)) })
-        .observe(target, { childList: true, characterData: true, subtree: true })
-      plus.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, pointerId: 1, pointerType: 'touch' }))
-      plus.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, pointerId: 1, pointerType: 'touch' }))
-      plus.click()
-    }))
+    await page.evaluate(() => {
+      ;(window as unknown as { __reaction: Promise<number> }).__reaction = new Promise<number>(resolve => {
+        document.addEventListener('pointerdown', () => {
+          const start = performance.now()
+          const score = () => document.querySelector('[data-testid=score-us]')?.textContent
+          const before = score()
+          new MutationObserver((_, observer) => {
+            if (score() === before) return
+            observer.disconnect(); requestAnimationFrame(() => resolve(performance.now() - start))
+          }).observe(document.body, { childList: true, characterData: true, subtree: true })
+        }, { capture: true, once: true })
+      })
+    })
+    await button(page, 'Punkt für uns').tap()
+    const ms = await page.evaluate(() => (window as unknown as { __reaction: Promise<number> }).__reaction)
     await expect(us).not.toHaveText(before ?? '')
     times.push(ms)
     await page.waitForTimeout(250)
@@ -59,7 +64,7 @@ test('live match: neutral by default, readable and fast with a chosen background
   // Standard: neutral, obwohl der globale Standard ein Bild zeigt.
   await expect(photo(page)).toHaveCount(0)
   const colors = () => page.evaluate(() => ['serve-error', 'serve-bad', 'serve-good', 'serve-very'].map(id => {
-    const element = document.querySelector<HTMLElement>(`[data-testid=rate-${id.replace('-', '-')}]`)
+    const element = document.querySelector<HTMLElement>(`[data-testid=rate-${id}]`)
     return element ? getComputedStyle(element).backgroundColor + '|' + getComputedStyle(element).color : null
   }))
   const neutralColors = await colors()
@@ -100,7 +105,7 @@ test('live match: neutral by default, readable and fast with a chosen background
   // Berührung funktioniert, Daten bleiben unverändert erfassbar.
   const us = page.getByTestId('score-us')
   const score = Number(await us.textContent())
-  await page.locator('.vp-plus').first().tap()
+  await button(page, 'Punkt für uns').tap()
   await expect(us).toHaveText(String(score + 1))
   await page.getByTestId('rate-serve-good').tap()
 })

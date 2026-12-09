@@ -77,7 +77,7 @@ test('self-created players get a performance; backgrounds everywhere except live
   await button(new RegExp(player)).click()
   await expect(page.getByTestId('profile-total').locator('strong')).toHaveText('38 %')
 
-  // Hintergrundbild: überall außer beim Erfassen, in jeder Darstellung und Glasstufe.
+  // Hintergrundbild: in jeder Darstellung und Glasstufe; das Live-Spiel bleibt neutral, bis dort ausdrücklich ein Bild gewählt wird (rc.5).
   const photo = page.locator('.vp-app > .vp-backdrop')
   const root = page.locator('html')
   const stored = () => page.evaluate(() => localStorage.getItem('vp.test.appearance.v1'))
