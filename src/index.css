@@ -177,3 +177,4 @@ h2 { font-size:1.05rem; font-weight:650; letter-spacing:-.02em }
 .vp-area-editor input[type=range] { grid-column:1/-1; width:100%; min-height:44px; accent-color:var(--accent-ink) }
 .vp-hint { color:var(--muted); font-size:.85rem; margin:0 }
 .vp-club-actions { display:flex; gap:8px; flex-wrap:wrap }
+.vp-area-row .vp-action, .vp-club-actions .vp-action, .vp-club-access .vp-action { min-width:44px; min-height:44px }
