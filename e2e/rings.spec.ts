@@ -1,3 +1,4 @@
+import { authorizeDevice } from './support/club'
 import { expect, test, type Locator } from '@playwright/test'
 
 test.skip(!process.env.TEST_POSTGREST_URL, 'Requires the disposable PostgreSQL/PostgREST fixture')
@@ -24,10 +25,7 @@ test('team membership, confirmation and performance rings', async ({ page }) => 
   const member = (name: string) => button(name + ' aus der Mannschaft entfernen')
   const synced = () => expect(page.getByText('Synchronisiert', { exact: true })).toBeVisible()
 
-  await page.goto('/#app/team')
-  await page.getByLabel('Vereins-ID').fill('10000000-0000-4000-8000-000000000001')
-  await page.getByLabel('Verwaltungsschlüssel').fill('A'.repeat(43))
-  await button('Gerät freigeben').click()
+  await authorizeDevice(page, '10000000-0000-4000-8000-000000000001', 'A'.repeat(43))
   await expect(page.getByRole('heading', { name: 'Testverein A' })).toBeVisible()
   await button('Spieler').click()
   for (const name of people) {

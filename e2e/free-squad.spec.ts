@@ -1,3 +1,4 @@
+import { authorizeDevice } from './support/club'
 import { expect, test, type Page } from '@playwright/test'
 
 test.skip(!process.env.TEST_POSTGREST_URL, 'Requires the disposable PostgreSQL/PostgREST fixture')
@@ -16,10 +17,7 @@ test('players without teams, shared assignments, free squads and a hobby tournam
   test.setTimeout(150_000)
   page.on('dialog', dialog => void dialog.accept())
   const button = (name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' })
-  await page.goto('/#app/team')
-  await page.getByLabel('Vereins-ID').fill('10000000-0000-4000-8000-000000000001')
-  await page.getByLabel('Verwaltungsschlüssel').fill('A'.repeat(43))
-  await button('Gerät freigeben').click()
+  await authorizeDevice(page, '10000000-0000-4000-8000-000000000001', 'A'.repeat(43))
   await expect(page.getByRole('heading', { name: 'Testverein A' })).toBeVisible()
 
   for (const team of ['RC2 Eins', 'RC2 Zwei']) {

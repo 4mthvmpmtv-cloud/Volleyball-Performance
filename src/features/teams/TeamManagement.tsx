@@ -6,27 +6,17 @@ import { Avatar, Field, MeasurementForm, OpponentForm, PlayerForm, SubmitForm, T
 import { addToTeam, comparePlayers, jerseyOf, mergePlayers, nameKey, playerName, positions, removeFromTeam, states, teamSquad, teamsOf, type Player, type Roster, type Team } from './model'
 import { PlayerPicker } from './PlayerPicker'
 import { PlayerProfile } from './PlayerProfile'
-import { authorizeRoster, changeRoster, refreshRoster, signOutRoster, useRoster } from './useRoster'
+import { changeRoster, refreshRoster, useRoster } from './useRoster'
+import { AccessNotice } from './ClubAccess'
 import type { RosterDraft } from './vault'
 import './teams.css'
 
 const tabs = ['Mannschaften', 'Spieler', 'Gegner'] as const
-const formString = (data: FormData, key: string) => String(data.get(key) ?? '').trim()
 
 function replace<T extends { id: string }>(rows: T[], value: T) {
   const index = rows.findIndex(row => row.id === value.id)
   if (index < 0) rows.push(value)
   else rows[index] = value
-}
-
-export function DeviceForm({ label = 'Gerät freigeben', done }: { label?: string; done?: () => void }) {
-  return <SubmitForm label={label} submit={async data => {
-    await authorizeRoster(formString(data, 'organization'), formString(data, 'key'))
-    done?.()
-  }}>
-    <Field label="Vereins-ID"><input name="organization" required autoCapitalize="none" autoComplete="off" maxLength={36} /></Field>
-    <Field label="Verwaltungsschlüssel"><input name="key" type="password" required autoComplete="off" maxLength={43} /></Field>
-  </SubmitForm>
 }
 
 function MergeDialog({ players, save }: { players: Player[]; save: (source: string, target: string) => Promise<void> }) {
@@ -148,12 +138,6 @@ function Workspace({ value, message }: { value: RosterDraft; message?: string })
     <Card title={value.organizationName}>
       <div className="vp-team-filters">
         <p className="vp-team-sync" aria-live="polite">{value.mutationId ? (waiting ? 'Nur auf diesem Gerät gespeichert' : 'Wird synchronisiert …') : 'Synchronisiert'}</p>
-        <div className="vp-team-access">
-          <Action onClick={() => open('Verein wechseln', <DeviceForm label="Verein wechseln" done={close} />)}>Verein wechseln</Action>
-          <Action onClick={() => open('Gerät abmelden', <SubmitForm label="Gerät abmelden" submit={async () => { await signOutRoster(); close() }}>
-            <p>Die lokale Gerätefreigabe wird widerrufen.</p>
-          </SubmitForm>)}>Abmelden</Action>
-        </div>
       </div>
       {waiting && <div>
         <p role="status">{message ?? 'Änderungen sind lokal gespeichert und warten auf Übertragung.'}</p>
@@ -272,7 +256,7 @@ export default function TeamManagement() {
   const state = useRoster()
   if (state.kind === 'ready') return <Workspace key={state.value.deviceId} value={state.value} message={state.message} />
   return <Card title="Vereinszugang">
-    {state.kind === 'unauthorized' ? <DeviceForm /> :
+    {state.kind === 'unauthorized' ? <AccessNotice /> :
       <p role="status">{state.message ?? 'Vereinsfreigabe wird geprüft …'}</p>}
     {state.kind === 'unavailable' && <Action onClick={() => void refreshRoster()}>Erneut prüfen</Action>}
   </Card>
