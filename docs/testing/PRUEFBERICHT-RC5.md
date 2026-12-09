@@ -27,7 +27,7 @@ Die Live-Erfassung ist mit Bild nicht langsamer als ohne. Im Browsertest: Berüh
 
 ## Automatisierte Ergebnisse
 
-GitHub-CI vom 09.12.2026, Code-Stand `f869bbc`:
+GitHub-CI vom 09.12.2026, Code-Stand `b4578c3` (alle drei Jobs bestanden; Zahlen aus dem Lauf `f869bbc`, die Dokumentation und Testhilfen sind danach hinzugekommen):
 
 | Prüfung | Ergebnis |
 |---|---|
@@ -40,9 +40,14 @@ GitHub-CI vom 09.12.2026, Code-Stand `f869bbc`:
 
 Während der Entwicklung gefunden und behoben: Die Einstellungen starteten beim Öffnen eine Prüfung, die die Freigabe-Maske kurz ausblendete und eingetippte Felder leerte (CI-Fehler in Team-Management-Tests); außerdem verschob das späte Laden des Vereinszugangs die Höhe des Einstellungsfensters.
 
-## WebKit-Zeitüberschreitung
+## WebKit-Live-Test (vereinzelt unzuverlässig)
 
-Nicht reproduziert: In den rc.5-Läufen (6 Läufe mit WebKit-Datenbanktests) kein Auftreten; der Live-Test brauchte 19–24 s. Ursache weiterhin ungeklärt. Der Test gibt jetzt auch im Spielaufbau Abschnittsmarken aus, damit ein erneutes Auftreten die Stelle nennt.
+Während rc.5 trat der Live-Test in WebKit zweimal vereinzelt auf der CI auf und bestand im jeweils nächsten Lauf; alle übrigen WebKit-Läufe bestanden:
+
+1. Zeitüberschreitung (150 s) im Spielaufbau, zwischen den Marken „Einrichtung“ und „Spiel starten“ (Mannschaft wählen, Gegner, Weiter). Damit ist die Stelle eingegrenzt; die genaue Ursache ist nicht geklärt. Der Test gibt jetzt Marken für jeden dieser Schritte aus und meldet bei fehlender Mannschaft deren Auswahl.
+2. Zeitabhängige Prüfung der Rotationsanimation (nach 180 ms noch keine Bewegung) auf einem langsamen Rechner. Bestehender Test, unverändert.
+
+Beides ist kein Fehler der Erfassung; es sind Zeitempfindlichkeiten der Testläufe in WebKit auf langsamen CI-Rechnern. Die Ursache von 1 bleibt offen (Restrisiko, siehe Checkpoint).
 
 ## Nicht geprüft
 

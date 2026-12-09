@@ -5,7 +5,7 @@ Stand 09.12.2026.
 - **Auftrag:** rc.5 (transparenteres Glas, Vereinszugang in den Einstellungen, Hintergrund je Bereich, Hintergrund im Live-Spiel).
 - **Branch:** `feature/rc5` → `develop` (Pull Request #15). `main` unverändert.
 - **Testadresse:** https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app (Vercel-Zugang erforderlich); aktualisiert sich nach dem Zusammenführen nach `develop`.
-- **Fertig:** alle Punkte inklusive Tests; CI grün (Code-Stand `f869bbc`).
+- **Fertig:** alle Punkte inklusive Tests; CI grün (Code-Stand `b4578c3`).
 - **Letzte Tests:** `docs/testing/PRUEFBERICHT-RC5.md`.
 
 ## Offen
@@ -15,7 +15,7 @@ Stand 09.12.2026.
 3. Branch `chore/rc2-snapshots` löschen.
 4. Das Repository ist öffentlich; die Hintergrundmotive sind damit öffentlich sichtbar. Eigene Bilder hochladen gibt es nicht; Entscheidung des Projektinhabers.
 5. Freigabe nach `main` erst nach der Abnahme.
-6. WebKit-Live-Test: vereinzelte Zeitüberschreitung beobachten (nicht reproduziert; Abschnittsmarken im Protokoll).
+6. WebKit-Live-Test: vereinzelte Zeitüberschreitung im Spielaufbau und eine zeitabhängige Rotationsprüfung beobachten (Ursache offen; Abschnittsmarken im Protokoll).
 
 ## Hinweise für die Entwicklung
 
