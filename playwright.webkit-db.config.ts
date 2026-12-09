@@ -6,7 +6,7 @@ export default defineConfig({
   ...shared,
   projects: [{
     name: 'webkit-touch',
-    testMatch: /(team-management|settings|live-area|rc4|rings|app-icon)\.spec\.ts/,
+    testMatch: /(team-management|settings|live-area|rc4|rc5|rc5-live|rings|app-icon)\.spec\.ts/,
     use: { browserName: 'webkit', hasTouch: true, isMobile: true, ignoreHTTPSErrors: true, baseURL: 'https://127.0.0.1:4173' },
   }],
   webServer: {

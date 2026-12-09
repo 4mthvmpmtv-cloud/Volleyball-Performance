@@ -6,9 +6,14 @@ test.use({ trace: 'off', hasTouch: true, viewport: { width: 1180, height: 820 } 
 
 const button = (page: Page, name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' })
 
+/** Abschnittsmarken auch im Aufbau: Eine Zeitüberschreitung nennt sonst keine Stelle (bekannter vereinzelter WebKit-Fall). */
+const stage = (() => { const began = Date.now(); return (name: string) => console.log(`live-area setup ${Math.round((Date.now() - began) / 1000)} s: ${name}`) })()
+
 async function startMatch(page: Page, opponent: string) {
+  stage('Freigabe')
   await authorizeDevice(page, '10000000-0000-4000-8000-000000000001', 'A'.repeat(43))
   await expect(page.getByRole('heading', { name: 'Testverein A' })).toBeVisible()
+  stage('Testdaten')
   await button(page, 'Einstellungen').click()
   const data = button(page, /^Testdaten/)
   await expect(data).toBeVisible()
@@ -17,14 +22,17 @@ async function startMatch(page: Page, opponent: string) {
     await expect(page.getByText('Testmannschaft, fünf Beispielspiele')).toBeVisible({ timeout: 60_000 })
   }
   await button(page, 'Fertig').click()
+  stage('Einrichtung')
   await page.goto('/#app/matches/setup')
   await page.getByRole('combobox', { name: /^Mannschaft/ }).selectOption({ label: 'Testmannschaft Mixed' })
   await page.getByLabel('Gegner').fill(opponent)
   await button(page, 'Weiter').click()
   await button(page, 'Weiter').click()
   await page.getByRole('group', { name: 'Erster Aufschlag' }).getByRole('button', { name: opponent }).click()
+  stage('Spiel starten')
   await button(page, 'Spiel starten').click()
   await expect(page.getByRole('group', { name: 'Bewertung' })).toBeVisible()
+  stage('Erfassung sichtbar')
 }
 
 /** Positionsnummern zeilenweise von oben links, dazu der Name je Position. */
