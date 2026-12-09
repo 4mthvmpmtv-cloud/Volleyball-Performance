@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.0.0-rc.5 · 09.12.2026 (noch nicht veröffentlicht)
+
+- Liquid Glass deutlich transparenter in allen drei Stufen und beiden Darstellungen; reine Material- und Alphawerte, Kantenlicht unverändert. Der Flächenfilter auf Karten in „Intensiv“ entfällt: Hintergrund scheint klar durch, Scrollen bleibt flüssig.
+- „Vereinszugang“ ist ein eigener Abschnitt in den Einstellungen (Erstfreigabe, Verein wechseln, Abmelden). Bereiche ohne Freigabe verweisen dorthin. Berechtigungskonzept, Verwaltungsschlüssel und Geräteautorisierung unverändert.
+- Hintergrund je Bereich (Einstellungen → Hintergrund je Bereich): Dashboard, Spielbetrieb, Spieleinrichtung, Live-Spiel, Turniere, Archiv, Analyse, Teams & Spieler, Einstellungen. Je Bereich Standard übernehmen, eigenes Bild oder kein Hintergrund, Abdunklung, Unschärfe, Ausschnitt, Vorschau, Zurücksetzen. Dieselbe Motivbibliothek wie der globale Standard; das bisherige globale Bild ist der Standard.
+- Hintergrundbild im Live-Spiel auf ausdrückliche Wahl; ohne Wahl bleibt es neutral.
+- Fehler behoben: Beim Öffnen der Einstellungen konnte die Freigabe-Maske kurz neu aufgebaut werden und eingetippte Felder leeren.
+- Speicherung additiv im bisherigen Geräteschlüssel (`areas`); keine Datenbankänderung.
+- [Abnahme rc.5](docs/testing/ABNAHME-RC5.md), [Prüfbericht](docs/testing/PRUEFBERICHT-RC5.md).
+
 ## 1.0.0-rc.4 · 08.12.2026 (noch nicht veröffentlicht)
 
 - Fehler behoben: Spieler mit Position „Universal“ (Vorgabe beim Anlegen) hatten keine Spielerperformance. Freigegebene Gewichtung 20/20/20/20/20 ergänzt; Einsätze auf mehreren Positionen werden nach gewerteten Aktionen gemittelt ([Berechnung](docs/development/BEWERTUNGSSKALA.md#spielerperformance)).

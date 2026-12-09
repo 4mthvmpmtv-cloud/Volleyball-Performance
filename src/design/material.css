@@ -19,16 +19,16 @@
   --photo-milk: #0a1620;
   --photo-print: #07121b;
   --photo-head: #091822;
-  --photo-clear-balanced: 34%;
-  --photo-clear-intense: 65%;
+  --photo-clear-balanced: 58%;
+  --photo-clear-intense: 76%;
   --photo-clear: var(--photo-clear-balanced);
-  --photo-floating-clear: 22%;
+  --photo-floating-clear: 44%;
   --photo-streak: 8%;
   --photo-muted: var(--muted);
   --glass-lift: 12%;
   --glass-floating-lift: 7%;
-  --glass-transmission: 47%;
-  --glass-floating-transmission: 13%;
+  --glass-transmission: 62%;
+  --glass-floating-transmission: 30%;
   --glass-reflection: 72%;
   --glass-blur: 18px;
   --glass-saturate: 1.65;
@@ -63,20 +63,20 @@
   --photo-milk: #f3fbff;
   --photo-print: #f5fcff;
   --photo-head: #0e2736;
-  --photo-clear-balanced: 28%;
-  --photo-clear-intense: 52%;
+  --photo-clear-balanced: 50%;
+  --photo-clear-intense: 70%;
   --photo-muted: #233739;
   --glass-edge-dark: #2b4a6030;
 }
 
 :is(:root, .vp-material-sample)[data-glass=subtle] {
-  --photo-clear: 8%;
-  --photo-floating-clear: 8%;
+  --photo-clear: 34%;
+  --photo-floating-clear: 24%;
   --photo-streak: 0%;
   --glass-lift: 3%;
   --glass-floating-lift: 3%;
-  --glass-transmission: 12%;
-  --glass-floating-transmission: 5%;
+  --glass-transmission: 34%;
+  --glass-floating-transmission: 16%;
   --glass-reflection: 30%;
   --glass-blur: 6px;
   --glass-saturate: 1.1;
@@ -87,12 +87,12 @@
 
 :is(:root, .vp-material-sample)[data-glass=strong] {
   --photo-clear: var(--photo-clear-intense);
-  --photo-floating-clear: 42%;
+  --photo-floating-clear: 60%;
   --photo-streak: 20%;
   --glass-lift: 16%;
   --glass-floating-lift: 10%;
-  --glass-transmission: 76%;
-  --glass-floating-transmission: 26%;
+  --glass-transmission: 84%;
+  --glass-floating-transmission: 28%;
   --glass-reflection: 96%;
   --glass-blur: 30px;
   --glass-saturate: 2.1;
@@ -171,30 +171,20 @@
 
 /*
  * Karten: Glas entsteht aus Tönung, Kantenlicht und Lichtbrechung als Verlauf im Randring.
- * Nur „Intensiv“ mattiert zusätzlich die ganze Fläche: jeder weitere Filter kostet beim Scrollen Bildrate.
- * Der Filter liegt auf einer eigenen Hintergrundebene, damit Schrift scharf bleibt.
+ * Seit rc.5 gibt es keinen Flächenfilter mehr: Transparenz entsteht nur aus Materialfarbe und Alphawert,
+ * damit der Hintergrund klar durchscheint und das Scrollen schnell bleibt.
  */
 .vp-card {
   position: relative;
   isolation: isolate;
 }
 
-:is(:root, .vp-material-sample)[data-glass=strong] .vp-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
-}
 
 .vp-has-scene .vp-card {
   --muted: var(--photo-muted);
   --glass-tint: color-mix(in srgb, var(--photo-milk), transparent var(--photo-clear));
   background-image:
-    linear-gradient(180deg, color-mix(in srgb, var(--photo-print) 35%, transparent), transparent 80%),
+    linear-gradient(180deg, color-mix(in srgb, var(--photo-print) 16%, transparent), transparent 80%),
     radial-gradient(ellipse at 9% -8%, color-mix(in srgb, var(--glass-light) var(--glass-highlight), transparent), transparent 75%),
     linear-gradient(127deg, transparent 22%, color-mix(in srgb, var(--glass-light) var(--photo-streak), transparent) 48%, transparent 62%),
     radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--glass-obscure) 22%, transparent), transparent 58%);

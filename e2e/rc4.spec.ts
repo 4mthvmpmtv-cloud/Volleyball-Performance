@@ -1,3 +1,4 @@
+import { authorizeDevice } from './support/club'
 import { expect, test } from '@playwright/test'
 
 test.skip(!process.env.TEST_POSTGREST_URL, 'Requires the disposable PostgreSQL/PostgREST fixture')
@@ -10,10 +11,7 @@ test('self-created players get a performance; backgrounds everywhere except live
   test.setTimeout(180_000)
   page.on('dialog', dialog => void dialog.accept())
   const button = (name: string | RegExp) => page.getByRole('button', { name, exact: typeof name === 'string' })
-  await page.goto('/#app/team')
-  await page.getByLabel('Vereins-ID').fill('10000000-0000-4000-8000-000000000001')
-  await page.getByLabel('Verwaltungsschlüssel').fill('A'.repeat(43))
-  await button('Gerät freigeben').click()
+  await authorizeDevice(page, '10000000-0000-4000-8000-000000000001', 'A'.repeat(43))
   await expect(page.getByRole('heading', { name: 'Testverein A' })).toBeVisible()
 
   // Selbst angelegte Spieler mit der vorgeschlagenen Position (Universal).
@@ -79,7 +77,7 @@ test('self-created players get a performance; backgrounds everywhere except live
   await button(new RegExp(player)).click()
   await expect(page.getByTestId('profile-total').locator('strong')).toHaveText('38 %')
 
-  // Hintergrundbild: überall außer beim Erfassen, in jeder Darstellung und Glasstufe.
+  // Hintergrundbild: in jeder Darstellung und Glasstufe; das Live-Spiel bleibt neutral, bis dort ausdrücklich ein Bild gewählt wird (rc.5).
   const photo = page.locator('.vp-app > .vp-backdrop')
   const root = page.locator('html')
   const stored = () => page.evaluate(() => localStorage.getItem('vp.test.appearance.v1'))

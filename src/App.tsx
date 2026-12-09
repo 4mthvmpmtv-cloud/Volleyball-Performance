@@ -1,11 +1,14 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { Bento, Card, Status } from './design/components'
 import { AppearanceDialog } from './design/AppearanceDialog'
-import { useLocation } from './design/useLocation'
+import { backgroundAreaOf, useLocation } from './design/useLocation'
+import { resolveBackdrop } from './design/preferences'
+import { onOpenSettings, openSettings } from './design/settingsBus'
 import { Navigation } from './design/navigation'
 import { SceneBackdrop } from './design/SceneBackdrop'
 import { useAppearance } from './design/useAppearance'
 import { de } from './design/strings'
+import ClubAccess from './features/teams/ClubAccess'
 import { Activity, CloudOff, Database, Layers, ShieldCheck } from 'lucide-react'
 
 import { cancelSessionCheck, readSessionStatus } from './core/session/sessionStatus'
@@ -18,9 +21,11 @@ const TestData = __APP_ENV__ === 'test' ? lazy(() => import('./features/matches/
 function App() {
   const { area, preview, focus, material, page, param, live } = useLocation()
   const { appearance, change, saved } = useAppearance()
-  // Das gewählte Motiv liegt hinter allen Bereichen. Beim Erfassen bleibt der Grund neutral.
-  const showBackdrop = !focus && !material && appearance.scene !== 'neutral'
   const [settings, setSettings] = useState(false)
+  // Jeder Bereich hat sein eigenes Motiv. Das Live-Spiel bleibt neutral, bis dort ausdrücklich ein Bild gewählt wird.
+  const backdrop = material || (preview && focus) ? null : resolveBackdrop(appearance, settings ? 'settings' : backgroundAreaOf(area, page, live))
+  const showBackdrop = backdrop !== null
+  useEffect(() => onOpenSettings(() => setSettings(true)), [])
   const [isOnline, setIsOnline] = useState(navigator.onLine)
 
   const [sessionStatus, setSessionStatus] = useState<Awaited<ReturnType<typeof readSessionStatus>>>('unavailable')
@@ -76,7 +81,7 @@ function App() {
   }, [])
 
   return <div className={'vp-app' + (focus ? ' vp-is-focus' : '') + (live ? ' vp-is-live' : '') + (showBackdrop ? ' vp-has-scene' : '')}>
-    {showBackdrop && <SceneBackdrop appearance={appearance} />}
+    {showBackdrop && <SceneBackdrop backdrop={backdrop} />}
     {!focus && <Navigation area={area} preview={preview} settings={() => setSettings(true)} />}
     <main className="vp-main">
       {!focus && <header className="vp-header">
@@ -93,7 +98,7 @@ function App() {
           : <>
               <Suspense fallback={<p role="status">Lädt …</p>}><MatchArea area="dashboard" /></Suspense>
               <h2 className="vp-section-title">{de.status}</h2><Bento>
-                <Card title={de.session} className="vp-wide" icon={<ShieldCheck />}><p role="status">{de.grants[sessionStatus]}</p>{sessionStatus === 'signedOut' && <a className="vp-action" href="#app/team">Gerät freigeben</a>}</Card>
+                <Card title={de.session} className="vp-wide" icon={<ShieldCheck />}><p role="status">{de.grants[sessionStatus]}</p>{sessionStatus === 'signedOut' && <button type="button" className="vp-action" onClick={openSettings}>Vereinszugang öffnen</button>}</Card>
                 <Card title={de.local} className="vp-wide" icon={<Database />}><p>{de.offlineStore}</p></Card>
               </Bento>
             </>}
@@ -101,6 +106,7 @@ function App() {
         {preview && <a className="vp-action" href="#app/dashboard"><Layers />{de.exitPreview}</a>}</footer>}
     </main>
     {settings && <AppearanceDialog value={appearance} change={change} saved={saved} onClose={()=>setSettings(false)}>
+      <ClubAccess />
       {TestData && <Suspense fallback={null}><TestData /></Suspense>}
     </AppearanceDialog>}
   </div>

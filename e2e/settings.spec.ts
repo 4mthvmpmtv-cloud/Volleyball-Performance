@@ -40,10 +40,13 @@ for (const [width, height] of [[390, 844], [320, 568], [1180, 820]] as const) {
     await expect(dialog).toBeVisible()
     expect(await overflow(page)).toEqual({ content: 0, moved: 0, outside: 0, offCenter: 0 })
     // Nur der Inhalt scrollt, Überschrift und Schließen bleiben sichtbar.
-    await dialog.locator('.vp-dialog-body').evaluate(body => { body.scrollTop = body.scrollHeight })
-    await expect(dialog.getByRole('heading', { name: 'Einstellungen' })).toBeInViewport()
-    await expect(dialog.getByRole('button', { name: 'Fertig' })).toBeInViewport()
-    await expect(dialog.getByRole('heading', { name: 'Installation auf iPad und iPhone' })).toBeInViewport()
+    // Der Vereinszugang lädt seinen Status nach dem Öffnen; bis dahin kann sich die Höhe noch ändern.
+    await expect(async () => {
+      await dialog.locator('.vp-dialog-body').evaluate(body => { body.scrollTop = body.scrollHeight })
+      await expect(dialog.getByRole('heading', { name: 'Einstellungen' })).toBeInViewport({ timeout: 500 })
+      await expect(dialog.getByRole('button', { name: 'Fertig' })).toBeInViewport({ timeout: 500 })
+      await expect(dialog.getByRole('heading', { name: 'Installation auf iPad und iPhone' })).toBeInViewport({ timeout: 500 })
+    }).toPass({ timeout: 10_000 })
     await expect(page.locator('html')).toHaveCSS('overflow', 'hidden')
     await dialog.getByRole('button', { name: 'Fertig' }).tap()
     expect(await page.evaluate(() => window.scrollY)).toBe(before)

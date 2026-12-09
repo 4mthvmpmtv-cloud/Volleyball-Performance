@@ -1,6 +1,6 @@
 import { lazy } from 'react'
 import { Card } from '../../design/components'
-import { DeviceForm } from '../teams/TeamManagement'
+import { AccessNotice } from '../teams/ClubAccess'
 import { Dashboard } from './Dashboard'
 import { Archive, Hub, Tournament } from './Hub'
 import { Setup } from './Setup'
@@ -19,8 +19,7 @@ export default function MatchArea({ area, page, param }: { area: 'dashboard' | '
     if (club.kind === 'checking') return <p role="status">Vereinsfreigabe wird geprüft …</p>
     if (area === 'dashboard') return null
     return <Card title="Gerät freigeben" className="vp-wide">
-      <p>{club.kind === 'unauthorized' ? 'Mit Vereins-ID und Verwaltungsschlüssel einmalig freigeben.' : club.message}</p>
-      <DeviceForm />
+      <AccessNotice text={club.kind === 'unauthorized' ? undefined : club.message} />
     </Card>
   }
   if (area === 'dashboard') return <Dashboard />

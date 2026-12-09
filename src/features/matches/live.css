@@ -184,3 +184,18 @@
   .vp-control { font-size:.76rem; gap:4px; padding:4px }
   .vp-control svg { width:16px; height:16px }
 }
+
+/*
+ * Hintergrundbild im Live-Spiel (rc.5, nur auf ausdrückliche Wahl): Die Flächen bleiben fast deckend,
+ * damit Spielstand, Feld, Tracking-Punkte und Ringe unverändert lesbar sind. Kein Filter, keine Animation.
+ */
+.vp-has-scene.vp-is-live .vp-live {
+  --pane-body:linear-gradient(170deg,#ffffffe6,#eef5f9d8 55%,#d3e3eee0);
+}
+:root:not([data-theme=light]) .vp-has-scene.vp-is-live .vp-live {
+  --pane-body:linear-gradient(170deg,#344a59e0,#1b2a36d6 55%,#121c25e2);
+}
+.vp-has-scene.vp-is-live .vp-pane.vp-scoreboard { background:var(--pane-body) }
+@media (max-width:760px) {
+  .vp-has-scene.vp-is-live .vp-pane.vp-scoreboard { background:var(--pane-body),var(--bg) }
+}

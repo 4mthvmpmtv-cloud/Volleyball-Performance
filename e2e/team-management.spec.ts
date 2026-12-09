@@ -1,3 +1,4 @@
+import { authorizeDevice } from './support/club'
 import { expect, test, type Page } from '@playwright/test'
 
 test.skip(!process.env.TEST_POSTGREST_URL, 'Requires the disposable PostgreSQL/PostgREST fixture')
@@ -9,10 +10,7 @@ const clubs = {
 }
 
 async function openClub(page: Page, club: keyof typeof clubs) {
-  await page.goto('/#app/team')
-  await page.getByLabel('Vereins-ID').fill(clubs[club])
-  await page.getByLabel('Verwaltungsschlüssel').fill(club.repeat(43))
-  await page.getByRole('button', { name: 'Gerät freigeben' }).click()
+  await authorizeDevice(page, clubs[club], club.repeat(43))
   await expect(page.getByRole('heading', { name: 'Testverein ' + club })).toBeVisible()
 }
 
