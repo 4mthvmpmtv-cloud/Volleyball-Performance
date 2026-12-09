@@ -10,6 +10,7 @@
 - Ergänzung: „Einzelspielerperformance“ mit Leistungsringen im Spielerprofil und auf den Live-Karten; eine gemeinsame Ring-Komponente, Berechnung unverändert.
 - Datenbankmigration `20261208222617_single_team_membership` (additiv): weist neue doppelte Mannschaftszuordnungen ab.
 - App-Symbol: neues Symbol (Apple-Touch-Icon 180 px, Manifest 192/512 px, Favicon 32 px) unter `public/icons/v2/`; alte SVG-Symbole entfernt. Der versionierte Ordner und der Vorab-Cache des Service Workers verhindern veraltete Symbole; keine Datenänderung.
+- App-Symbol: Das Apple-Symbol wird in die Startseite eingebettet, weil iOS es sonst hinter dem Vercel-Zugangsschutz der Testumgebung nicht laden kann (Ersatzsymbol „V“).
 - [Abnahme rc.4](docs/testing/ABNAHME-RC4.md), [Prüfbericht](docs/testing/PRUEFBERICHT-RC4.md).
 
 ## 1.0.0-rc.3 · 08.12.2026 (noch nicht veröffentlicht)

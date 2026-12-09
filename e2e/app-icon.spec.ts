@@ -22,9 +22,14 @@ test('serves the app icons with the right type and size and references them cons
   // HTML: genau ein Favicon und ein Apple-Symbol, kein veralteter Verweis.
   const links = await page.locator('head link[rel~="icon"], head link[rel="apple-touch-icon"]').evaluateAll(list =>
     list.map(link => [link.getAttribute('rel'), link.getAttribute('type'), link.getAttribute('sizes'), link.getAttribute('href')]))
+  // Das Apple-Symbol ist eingebettet (kein Nachladen hinter Zugangsschutz) und gleicht der Datei.
+  const apple = links[1][3]!
+  expect(apple.startsWith('data:image/png;base64,')).toBe(true)
+  const file = Buffer.from(await (await request.get('/icons/v2/apple-touch-icon.png')).body())
+  expect(Buffer.from(apple.slice('data:image/png;base64,'.length), 'base64').equals(file)).toBe(true)
   expect(links).toEqual([
     ['icon', 'image/png', '32x32', '/icons/v2/favicon-32.png'],
-    ['apple-touch-icon', null, '180x180', '/icons/v2/apple-touch-icon.png'],
+    ['apple-touch-icon', null, '180x180', apple],
   ])
   expect(await page.locator('head link[rel="manifest"]').getAttribute('href')).toBe('/manifest.webmanifest')
 
