@@ -120,4 +120,5 @@ jobs:
             npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 live-area
             npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 rc4
             npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 rings
+            npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 app-icon
           fi

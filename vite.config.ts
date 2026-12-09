@@ -28,7 +28,7 @@ export default defineConfig(({ mode }) => {
       tailwindcss(),
       VitePWA({
         registerType: 'prompt',
-        includeAssets: ['favicon.svg'],
+        includeAssets: ['icons/v2/favicon-32.png', 'icons/v2/apple-touch-icon.png'],
         manifest: {
           id: appId,
           name: appName,
@@ -41,8 +41,8 @@ export default defineConfig(({ mode }) => {
           background_color: '#0b0d10',
           theme_color: '#0b0d10',
           icons: [
-            { src: '/icons/app-192.svg', sizes: '192x192', type: 'image/svg+xml', purpose: 'any' },
-            { src: '/icons/app-512.svg', sizes: '512x512', type: 'image/svg+xml', purpose: 'any' },
+            { src: '/icons/v2/icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+            { src: '/icons/v2/icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
           ],
         },
         workbox: {
