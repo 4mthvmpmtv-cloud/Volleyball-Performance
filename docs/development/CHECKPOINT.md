@@ -1,23 +1,24 @@
-# Checkpoint · Version 1.0.0-rc.4
+# Checkpoint · Version 1.0.0-rc.5
 
-Stand 08.12.2026.
+Stand 09.12.2026.
 
-- **Auftrag:** rc.4 plus Ergänzung (Spielerauswahl, Entfernen-Bestätigung, Einzelspielerperformance mit Leistungsringen).
-- **Branch:** `feature/rc4-teil2` → `develop`. `main` unverändert.
-- **Testadresse:** https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app (Vercel-Zugang erforderlich).
-- **Fertig:** alle Punkte inklusive Tests (Code-Stand `e62b4d0`). Migration `20261208222617` in der Testdatenbank angewendet.
-- **Letzte Tests:** `docs/testing/PRUEFBERICHT-RC4.md`.
+- **Auftrag:** rc.5 (transparenteres Glas, Vereinszugang in den Einstellungen, Hintergrund je Bereich, Hintergrund im Live-Spiel).
+- **Branch:** `feature/rc5` → `develop` (Pull Request #15). `main` unverändert.
+- **Testadresse:** https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app (Vercel-Zugang erforderlich); aktualisiert sich nach dem Zusammenführen nach `develop`.
+- **Fertig:** alle Punkte inklusive Tests; CI grün (Code-Stand `f869bbc`).
+- **Letzte Tests:** `docs/testing/PRUEFBERICHT-RC5.md`.
 
 ## Offen
 
-1. Persönliche Abnahme auf iPad und iPhone (`ABNAHME-RC4.md`).
-2. Entscheidung, ob eigene Hintergrundbilder hochgeladen werden sollen (bisher nicht vorhanden).
+1. Zusammenführen von #15 nach `develop` (Freigabe des Projektinhabers).
+2. Persönliche Abnahme auf iPad und iPhone (`ABNAHME-RC5.md`).
 3. Branch `chore/rc2-snapshots` löschen.
-4. Das Repository ist öffentlich; die Hintergrundmotive sind damit öffentlich sichtbar. Entscheidung des Projektinhabers.
+4. Das Repository ist öffentlich; die Hintergrundmotive sind damit öffentlich sichtbar. Eigene Bilder hochladen gibt es nicht; Entscheidung des Projektinhabers.
 5. Freigabe nach `main` erst nach der Abnahme.
-6. WebKit-Live-Test: vereinzelte Zeitüberschreitung beobachten (Abschnittsmarken im Protokoll).
+6. WebKit-Live-Test: vereinzelte Zeitüberschreitung beobachten (nicht reproduziert; Abschnittsmarken im Protokoll).
 
 ## Hinweise für die Entwicklung
 
-- Karten nie zusätzlich mit `backdrop-filter` im Randring versehen: halbiert im Prüfrechner die Bildrate beim Scrollen.
-- Referenzbilder lassen sich nur in der CI-Umgebung erneuern.
+- Karten nie mit `backdrop-filter` versehen (halbiert die Bildrate beim Scrollen); Transparenz über Alphawerte.
+- Referenzbilder lassen sich nur in der CI-Umgebung erneuern (Hilfs-Workflow auf einem Hilfsbranch, danach löschen).
+- Der Vereinszugang liegt in den Einstellungen (`ClubAccess`); Bereiche ohne Freigabe zeigen `AccessNotice`.
