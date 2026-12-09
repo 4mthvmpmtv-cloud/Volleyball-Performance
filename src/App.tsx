@@ -8,13 +8,13 @@ import { Navigation } from './design/navigation'
 import { SceneBackdrop } from './design/SceneBackdrop'
 import { useAppearance } from './design/useAppearance'
 import { de } from './design/strings'
+import ClubAccess from './features/teams/ClubAccess'
 import { Activity, CloudOff, Database, Layers, ShieldCheck } from 'lucide-react'
 
 import { cancelSessionCheck, readSessionStatus } from './core/session/sessionStatus'
 
 const Preview = __APP_ENV__ === 'test' ? lazy(() => import('./design/DesignPreview')) : null
 const TeamManagement = lazy(() => import('./features/teams/TeamManagement'))
-const ClubAccess = lazy(() => import('./features/teams/ClubAccess'))
 const MatchArea = lazy(() => import('./features/matches/MatchArea'))
 const TestData = __APP_ENV__ === 'test' ? lazy(() => import('./features/matches/TestData')) : null
 
@@ -106,7 +106,7 @@ function App() {
         {preview && <a className="vp-action" href="#app/dashboard"><Layers />{de.exitPreview}</a>}</footer>}
     </main>
     {settings && <AppearanceDialog value={appearance} change={change} saved={saved} onClose={()=>setSettings(false)}>
-      <Suspense fallback={null}><ClubAccess /></Suspense>
+      <ClubAccess />
       {TestData && <Suspense fallback={null}><TestData /></Suspense>}
     </AppearanceDialog>}
   </div>
