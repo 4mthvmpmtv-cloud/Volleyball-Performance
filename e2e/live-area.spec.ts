@@ -24,10 +24,21 @@ async function startMatch(page: Page, opponent: string) {
   await button(page, 'Fertig').click()
   stage('Einrichtung')
   await page.goto('/#app/matches/setup')
-  await page.getByRole('combobox', { name: /^Mannschaft/ }).selectOption({ label: 'Testmannschaft Mixed' })
+  const team = page.getByRole('combobox', { name: /^Mannschaft/ })
+  // Ohne diese Prüfung wartet selectOption bei fehlender Mannschaft bis zur Testzeitgrenze und nennt nichts.
+  try { await expect(team.locator('option', { hasText: 'Testmannschaft Mixed' })).toHaveCount(1, { timeout: 45_000 }) }
+  catch (error) {
+    const options = await team.innerText({ timeout: 2000 }).catch(() => '(Auswahl fehlt)')
+    throw new Error('Mannschaften im Spielaufbau: ' + options.replace(/\s+/g, ' '), { cause: error })
+  }
+  stage('Mannschaft wählen')
+  await team.selectOption({ label: 'Testmannschaft Mixed' })
   await page.getByLabel('Gegner').fill(opponent)
+  stage('Gegner eingetragen')
   await button(page, 'Weiter').click()
+  stage('Weiter 1')
   await button(page, 'Weiter').click()
+  stage('Weiter 2')
   await page.getByRole('group', { name: 'Erster Aufschlag' }).getByRole('button', { name: opponent }).click()
   stage('Spiel starten')
   await button(page, 'Spiel starten').click()
