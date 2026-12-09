@@ -91,29 +91,18 @@
 .vp-live-players h2 i { width:13px; height:13px; border-radius:50%; background:var(--club) }
 .vp-player-cards,.vp-gauges { list-style:none; margin:0; padding:0 }
 .vp-player-cards { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
-.vp-player-cards button { display:flex; flex-direction:column; align-items:center; justify-content:center; width:100%; height:100%; min-height:72px; padding:3px 2px; border-radius:15px; line-height:1.2;
+.vp-player-cards button { display:flex; flex-direction:column; align-items:center; gap:2px; width:100%; height:100%; min-height:72px; padding:3px 2px 4px; border-radius:15px; line-height:1.2;
   background:linear-gradient(180deg,var(--pane-sheen),#fff0 55%),var(--chip); border:2px solid var(--chip-edge); box-shadow:inset 0 1px var(--shine),0 6px 14px -8px #05121fa0 }
-.vp-player-cards button[aria-pressed=true] { background:var(--active); border-color:var(--active-edge) }
-.vp-player-cards b { font-size:1.35rem; line-height:1.1; font-variant-numeric:tabular-nums }
-.vp-player-cards span { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; font-size:.72rem; font-weight:600; line-height:1.15; max-width:100%; overflow:hidden; overflow-wrap:anywhere; text-align:center }
-.vp-player-cards strong { font-size:.86rem; font-variant-numeric:tabular-nums }
-.vp-player-cards small { font-size:.62rem; color:var(--muted) }
+.vp-player-cards button[aria-pressed=true] { background:var(--active); border-color:var(--active-edge); box-shadow:inset 0 0 0 1px var(--active-edge),0 6px 14px -8px #05121fa0 }
+.vp-player-cards em { display:flex; align-items:baseline; justify-content:center; gap:4px; font-style:normal; white-space:nowrap }
+.vp-player-cards b { font-size:1.15rem; line-height:1.1; font-variant-numeric:tabular-nums }
+.vp-player-cards .vp-card-name { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; flex:none; font-size:.7rem; font-weight:600; line-height:1.1; max-width:100%; overflow:hidden; overflow-wrap:anywhere; text-align:center }
+.vp-player-cards small { font-size:.6rem; color:var(--muted) }
+.vp-player-cards .vp-ring-fit { flex:none; height:62px; margin-top:auto }
 
 .vp-gauges { flex:1; display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px }
-.vp-gauge { --tone:transparent; position:relative; width:var(--gauge,100px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 40% 28%,#fff,#eef2f4); color:#10171c; box-shadow:0 7px 14px -8px #05121fa0 }
-.vp-gauge svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg) }
-.vp-gauge circle { fill:none; stroke-width:9 }
-.vp-gauge-track { stroke:#d3dade }
-.vp-gauge-value { stroke:var(--tone); transition:stroke-dashoffset .5s ease,stroke .5s ease }
-.vp-gauge > span { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15 }
-.vp-gauge small { font-size:.66rem; font-weight:650 }
-.vp-gauge strong { font-size:1.15rem; font-variant-numeric:tabular-nums }
-.vp-tone-error { --tone:var(--rate-error) }
-.vp-tone-bad { --tone:var(--rate-bad) }
-.vp-tone-good { --tone:var(--rate-good) }
-.vp-tone-very { --tone:var(--rate-very) }
-@media(prefers-reduced-motion:reduce) { .vp-gauge-value { transition:none } .vp-score p strong { animation:none } }
-:root[data-reduce-motion=true] .vp-gauge-value { transition:none }
+.vp-live-players,.vp-live-team { min-height:0 }
+@media(prefers-reduced-motion:reduce) { .vp-score p strong { animation:none } }
 :root[data-reduce-motion=true] .vp-score p strong { animation:none }
 
 /* iPad quer und Desktop: alles auf einer Bildschirmseite */
@@ -130,7 +119,10 @@
   .vp-live-bar { grid-area:bar }
   .vp-live-players { grid-area:players }
   .vp-live-team { grid-area:team }
-  .vp-player-cards { grid-template-columns:repeat(6,minmax(0,1fr)) }
+  .vp-player-cards { grid-template-columns:repeat(6,minmax(0,1fr)); grid-template-rows:minmax(0,1fr); min-height:0 }
+  .vp-player-cards li { min-height:0 }
+  .vp-player-cards button { min-height:0 }
+  .vp-player-cards .vp-ring-fit { flex:1 1 0; min-height:0; height:auto; margin-top:0 }
   .vp-gauges { flex-wrap:nowrap; justify-content:space-around; gap:4px }
 }
 @media (min-width:900px) and (max-width:1100px) and (orientation:landscape) {
@@ -139,7 +131,7 @@
   .vp-matrix-row { grid-template-columns:minmax(88px,1fr) repeat(4,minmax(0,1fr)); gap:6px }
   .vp-matrix-row h2 { font-size:.8rem; gap:5px }
   .vp-matrix-row h2 svg { width:19px; height:19px }
-  .vp-gauge small { font-size:.58rem }
+  .vp-gauges .vp-gauge small { font-size:.58rem }
 }
 
 /* Hochformat und schmale Geräte */

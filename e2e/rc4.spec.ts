@@ -77,7 +77,7 @@ test('self-created players get a performance; backgrounds everywhere except live
   await button('Spieler').click()
   await page.getByLabel('Spieler suchen').fill(player)
   await button(new RegExp(player)).click()
-  await expect(page.locator('.vp-team-metrics > div').filter({ hasText: 'Gesamtperformance' }).locator('dd')).toHaveText('38 %')
+  await expect(page.getByTestId('profile-total').locator('strong')).toHaveText('38 %')
 
   // Hintergrundbild: überall außer beim Erfassen, in jeder Darstellung und Glasstufe.
   const photo = page.locator('.vp-app > .vp-backdrop')

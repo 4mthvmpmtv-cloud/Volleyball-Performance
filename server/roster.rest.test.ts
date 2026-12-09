@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest'
 import { emptyRoster, mergePlayers, type Player, type RosterEnvelope } from '../src/features/teams/model.ts'
 import { fixtureJwt, localPostgrestClient, organizations } from '../tests/support/localPostgrest.ts'
 import { createRosterHandler, createSupabaseRosterStore } from './roster.ts'
-import { createSessionHandler } from './session.ts'
+import { createSessionHandler, readSessionTokenHash } from './session.ts'
 import { createSupabaseSessionStore } from './supabase.ts'
 
 const endpoint = process.env.TEST_POSTGREST_URL
@@ -78,6 +78,17 @@ describe.skipIf(!endpoint || !process.env.TEST_POSTGREST_JWT_SECRET)('P03 club i
     const after = await read(a)
     expect(after.document.players.find(player => player.id === second.id)?.mergedInto).toBe(first.id)
     expect(await read(b)).toEqual(inB)
+    // Doppelte Mannschaftszuordnung wird serverseitig abgewiesen.
+    const team = { id: randomUUID(), name: 'Doppel', system: '', goal: '', archived: false }
+    const member = () => ({ id: randomUUID(), teamId: team.id, seasonId: '', playerId: first.id, jersey: '', active: true })
+    const season = { id: randomUUID(), name: 'Alt', starts: '', ends: '', archived: false }
+    const doubled = { ...after.document, teams: [...after.document.teams, team], seasons: [...after.document.seasons, season],
+      memberships: [...after.document.memberships, member(), { ...member(), seasonId: season.id }] }
+    expect((await write(a, { ...merge, mutationId: randomUUID(), revision: after.revision, document: doubled })).status).toBe(422)
+    const direct = await createSupabaseRosterStore(client)(readSessionTokenHash(request('/', 'GET', a))!,
+      { organizationId: after.organizationId, deviceId: after.deviceId, revision: after.revision, mutationId: randomUUID(), document: doubled })
+      .then(() => 'accepted', (error: { code?: string }) => error.code)
+    expect(direct).toBe('23505')
     expect((await write(a, { ...merge, revision: after.revision, document: emptyRoster })).status).not.toBe(200)
     expect((await write(a, { ...merge, mutationId: randomUUID(), revision: after.revision, document: emptyRoster })).status).toBe(422)
     expect((await grant(request('/api/session', 'DELETE', a))).status).toBe(204)

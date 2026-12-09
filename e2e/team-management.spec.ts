@@ -58,9 +58,12 @@ test('manages teams and players without seasons and preserves measurements on iP
   await button('Spieler hinzufügen').click()
   await button('Pia Beispiel hinzufügen').tap()
   await button('Éva König hinzufügen').tap()
-  await expect(button('Éva König entfernen')).toBeVisible()
+  // Zugeordnete stehen nicht mehr zur Auswahl.
+  await expect(button('Éva König hinzufügen')).toHaveCount(0)
+  await expect(button('Pia Beispiel hinzufügen')).toHaveCount(0)
   await button('Fertig').click()
   await button('Éva König aus der Mannschaft entfernen').tap()
+  await button('Entfernen').tap()
   await expect(button(/Éva König/)).toHaveCount(0)
   await button('Spieler hinzufügen').click()
   await button('Éva König hinzufügen').tap()

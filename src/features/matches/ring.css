@@ -1,0 +1,19 @@
+/* Leistungsringe: gemeinsame Gestaltung nach der Teamperformance. */
+.vp-gauge { --tone:transparent; flex:none; display:block; position:relative; width:var(--gauge,100px); aspect-ratio:1; border-radius:50%; background:radial-gradient(circle at 40% 28%,#fff,#eef2f4); color:#10171c; box-shadow:0 7px 14px -8px #05121fa0 }
+.vp-gauge svg { position:absolute; inset:0; width:100%; height:100%; transform:rotate(-90deg) }
+.vp-gauge circle { fill:none; stroke-width:9 }
+.vp-gauge-track { stroke:#d3dade }
+.vp-gauge-value { stroke:var(--tone); stroke-linecap:round; transition:stroke-dasharray .5s ease,stroke-dashoffset .5s ease,stroke .5s ease,opacity .5s ease }
+.vp-gauge > span { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; line-height:1.15 }
+.vp-gauge small { font-size:.66rem; font-weight:650 }
+.vp-gauge strong { font-size:1.15rem; font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap }
+.vp-tone-error { --tone:var(--rate-error) }
+.vp-tone-bad { --tone:var(--rate-bad) }
+.vp-tone-good { --tone:var(--rate-good) }
+.vp-tone-very { --tone:var(--rate-very) }
+/* Ring füllt den verfügbaren Platz; Schrift wächst mit. */
+.vp-ring-fit { display:flex; align-items:center; justify-content:center; width:100%; min-width:0; container-type:size }
+.vp-ring-fit .vp-gauge { width:100cqmin }
+.vp-ring-fit .vp-gauge strong { font-size:23cqmin }
+@media(prefers-reduced-motion:reduce) { .vp-gauge-value { transition:none } }
+:root[data-reduce-motion=true] .vp-gauge-value { transition:none }

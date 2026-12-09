@@ -110,6 +110,7 @@ jobs:
             npm run test:e2e -- e2e/free-squad.spec.ts --workers=1
             npm run test:e2e -- e2e/live-area.spec.ts --workers=1
             npm run test:e2e -- e2e/rc4.spec.ts --workers=1
+            npm run test:e2e -- e2e/rings.spec.ts --workers=1
           else
             export TEST_PREVIEW_KEY="$RUNNER_TEMP/loopback.key"
             export TEST_PREVIEW_CERT="$RUNNER_TEMP/loopback.pem"
@@ -118,4 +119,5 @@ jobs:
             npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 team-management settings
             npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 live-area
             npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 rc4
+            npm run test:e2e -- --config playwright.webkit-db.config.ts --workers=1 rings
           fi

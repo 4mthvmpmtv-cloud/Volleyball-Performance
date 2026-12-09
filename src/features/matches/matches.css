@@ -80,7 +80,6 @@
 .vp-bench button:disabled { opacity:.55 }
 
 /* Bewertungsfarben: Tasten, Teamringe und Verteilung nutzen dieselben Töne. */
-:root { --rate-error:#ee6f6b; --rate-bad:#fac63f; --rate-good:#8ad97f; --rate-very:#136f2c }
 .vp-rate-error { --tone:var(--rate-error) }
 .vp-rate-blocked { --tone:#d9773f }
 .vp-rate-bad { --tone:var(--rate-bad) }

@@ -1,8 +1,10 @@
 import { useState } from 'react'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 import { Action, Bento, Card, DataTable } from '../../design/components'
+import { ringNames } from '../matches/LiveParts'
 import { disciplineLabels, disciplines } from '../matches/model'
-import { formatPercent, playerSummary, ratings } from '../matches/stats'
+import { PerformanceRing } from '../matches/PerformanceRing'
+import { playerSummary, ratings } from '../matches/stats'
 import { useRecords } from '../matches/store'
 import { Avatar } from './forms'
 import { jerseyOf, jumpHeight, measurementKinds, playerHistory, playerName, states, teamsOf, tests, type Measurement, type Player, type Roster } from './model'
@@ -64,17 +66,28 @@ function Trend({ entries }: { entries: Measurement[] }) {
 
 const genders = { '': 'Keine Angabe', F: 'Weiblich', M: 'Männlich', X: 'Divers' }
 
+/** Anzahl nur bei kleiner Stichprobe nennen, wie auf den Karten im Live-Spiel. */
+const small = (n: number) => n > 0 && n < 5 ? <small>{n} Akt.</small> : null
+
 function Performance({ profiles }: { profiles: Set<string> }) {
   const { matches, loaded } = useRecords()
   const played = matches.filter(match => !match.deleted).map(match => ratings(match).filter(row => profiles.has(row.playerId))).filter(rows => rows.length)
   const summary = playerSummary(played.flat())
-  if (!played.length) return <p>{loaded ? 'Noch keine erfassten Spielaktionen.' : 'Lädt …'}</p>
-  return <dl className="vp-team-metrics">
-    <div><dt>Gesamtperformance</dt><dd>{formatPercent(summary.performance)}</dd></div>
-    <div><dt>Spiele</dt><dd>{played.length}</dd></div>
-    <div><dt>Aktionen</dt><dd>{summary.n}</dd></div>
-    {disciplines.map(key => <div key={key}><dt>{disciplineLabels[key]}</dt><dd>{formatPercent(summary.byDiscipline[key].performance)}</dd></div>)}
-  </dl>
+  if (!loaded && !played.length) return <p>Lädt …</p>
+  return <div className="vp-profile-performance">
+    <figure className="vp-profile-total">
+      <PerformanceRing testId="profile-total" value={summary.performance} label="Gesamtperformance" />
+      <figcaption>Gesamtperformance{small(summary.n)}</figcaption>
+    </figure>
+    <ul className="vp-profile-rings">{disciplines.map(key => <li key={key}>
+      <span className="vp-ring-fit"><PerformanceRing testId={'profile-' + key} value={summary.byDiscipline[key].performance} label={disciplineLabels[key]} /></span>
+      <span>{ringNames[key]}{small(summary.byDiscipline[key].n)}</span>
+    </li>)}</ul>
+    {played.length ? <dl className="vp-team-metrics">
+      <div><dt>Spiele</dt><dd>{played.length}</dd></div>
+      <div><dt>Aktionen</dt><dd>{summary.n}</dd></div>
+    </dl> : <p>Noch keine erfassten Spielaktionen.</p>}
+  </div>
 }
 
 export function PlayerProfile({ data, player, origin, position, total, step, back, edit, measure, manage }: {
@@ -107,7 +120,7 @@ export function PlayerProfile({ data, player, origin, position, total, step, bac
           <div><dt>Mannschaften</dt><dd>{teamsOf(data, player.id).map(team => team.name).join(' · ') || 'Ohne Mannschaft'}</dd></div>
         </dl>
       </Card>
-      <Card className="vp-wide" title="Leistungsdaten aus Spielen"><Performance profiles={profiles} /></Card>
+      <Card className="vp-wide" title="Einzelspielerperformance"><Performance profiles={profiles} /></Card>
       <Card className="vp-team-full" title="Athletik">
         <dl className="vp-team-metrics">
           <div><dt>Körpergröße</dt><dd>{shown(latest('height'))}</dd></div>

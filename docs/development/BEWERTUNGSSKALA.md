@@ -29,7 +29,7 @@ Angriffsarten werden nicht mehr erfasst. Vorhandene Angaben bleiben gespeichert;
 
 ## Spielerperformance
 
-Eine Berechnung für alle Bereiche (`playerSummary` in `src/features/matches/stats.ts`).
+Eine Berechnung für alle Bereiche (`playerSummary` in `src/features/matches/stats.ts`). Darstellung überall mit `PerformanceRing`; die Farbstufe richtet sich wie die Zahl nach dem gerundeten Wert (29,5 % zeigt „30 %“ und Gelb).
 
 | Position | Aufschlag | Block | Annahme | Zuspiel | Angriff |
 |---|---|---|---|---|---|

@@ -6,7 +6,10 @@
 - Satzanzeige ohne Filter und Skalieranimation, damit Schrift und Zahlen scharf bleiben.
 - Stärkeres Liquid Glass mit drei deutlich unterscheidbaren Stufen; vollflächiges Mattieren der Karten nur in „Intensiv“.
 - Hintergrundbild in allen Bereichen außer der Live-Erfassung.
-- Keine Datenbankmigration. [Abnahme rc.4](docs/testing/ABNAHME-RC4.md), [Prüfbericht](docs/testing/PRUEFBERICHT-RC4.md).
+- Ergänzung: „Spieler hinzufügen“ zeigt nur Spieler, die noch nicht in der Mannschaft sind; Entfernen erst nach Bestätigung.
+- Ergänzung: „Einzelspielerperformance“ mit Leistungsringen im Spielerprofil und auf den Live-Karten; eine gemeinsame Ring-Komponente, Berechnung unverändert.
+- Datenbankmigration `20261208222617_single_team_membership` (additiv): weist neue doppelte Mannschaftszuordnungen ab.
+- [Abnahme rc.4](docs/testing/ABNAHME-RC4.md), [Prüfbericht](docs/testing/PRUEFBERICHT-RC4.md).
 
 ## 1.0.0-rc.3 · 08.12.2026 (noch nicht veröffentlicht)
 

@@ -74,6 +74,7 @@ function Workspace({ value, message }: { value: RosterDraft; message?: string })
   const [showArchived, setShowArchived] = useState(false)
   const [dialog, setDialog] = useState<{ title: string; content: ReactNode }>()
   const [picking, setPicking] = useState(false)
+  const [leaving, setLeaving] = useState<Player | null>(null)
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
 
@@ -201,7 +202,7 @@ function Workspace({ value, message }: { value: RosterDraft; message?: string })
                   value={data.memberships.find(row => row.teamId === team.id && row.playerId === person.id && row.active)?.jersey ?? ''}
                   save={jersey => change(draft => { for (const row of draft.memberships) if (row.teamId === team.id && row.playerId === person.id && row.active) row.jersey = jersey }, 'Trikotnummer gespeichert.')} />
                 <button type="button" className="vp-icon vp-team-toggle" aria-label={playerName(person) + ' aus der Mannschaft entfernen'}
-                  onClick={() => change(draft => removeFromTeam(draft, team.id, person.id), playerName(person) + ' aus der Mannschaft entfernt.')}><Minus /></button>
+                  onClick={() => setLeaving(person)}><Minus /></button>
               </>}
             </li>)}</ul> : <p>Noch keine Spieler in dieser Mannschaft.</p>}
           </Card>
@@ -251,8 +252,17 @@ function Workspace({ value, message }: { value: RosterDraft; message?: string })
     </>}
     {picking && team && <TeamDialog title="Spieler hinzufügen" done={() => setPicking(false)}>
       <PlayerPicker data={data} selected={new Set(squad.map(person => person.id))} teamId={team.id}
-        add={person => change(draft => addToTeam(draft, team.id, person.id), playerName(person) + ' hinzugefügt.')}
-        remove={person => change(draft => removeFromTeam(draft, team.id, person.id), playerName(person) + ' entfernt.')} />
+        add={person => change(draft => addToTeam(draft, team.id, person.id), playerName(person) + ' hinzugefügt.')} />
+    </TeamDialog>}
+    {leaving && team && <TeamDialog title="Spieler entfernen?" done={() => setLeaving(null)}>
+      <p>Möchtest du {playerName(leaving)} aus der Mannschaft {team.name} entfernen? Das Spielerprofil und alle bisherigen Statistiken bleiben erhalten.</p>
+      <div className="vp-confirm">
+        <Action onClick={() => setLeaving(null)}>Abbrechen</Action>
+        <Action className="vp-danger" onClick={() => {
+          setLeaving(null)
+          change(draft => removeFromTeam(draft, team.id, leaving.id), playerName(leaving) + ' aus der Mannschaft entfernt.')
+        }}>Entfernen</Action>
+      </div>
     </TeamDialog>}
     {dialog && <TeamDialog title={dialog.title} done={close}>{dialog.content}</TeamDialog>}
   </section>

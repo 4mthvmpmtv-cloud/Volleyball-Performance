@@ -1,6 +1,8 @@
 @import "tailwindcss";
 @import "./design/material.css";
 
+/* Bewertungsfarben, unabhängig von Hell/Dunkel */
+:root { --rate-error:#ee6f6b; --rate-bad:#fac63f; --rate-good:#8ad97f; --rate-very:#136f2c }
 :root {
   color-scheme: dark;
   font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;

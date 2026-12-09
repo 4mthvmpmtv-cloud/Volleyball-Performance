@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { addToTeam, emptyRoster, jumpHeight, mergePlayers, playerHistory, preservesHistory, removeFromTeam, rosterSchema, teamSquad, type Measurement, type Player } from './model'
+import { addToTeam, doubleMemberships, emptyRoster, jumpHeight, mergePlayers, playerHistory, preservesHistory, removeFromTeam, rosterSchema, teamSquad, type Measurement, type Player } from './model'
 
 function player(firstName: string, lastName: string): Player {
   return { id: crypto.randomUUID(), firstName, lastName, displayName: '', gender: '', primary: 'AA',
@@ -73,5 +73,29 @@ describe('club roster rules', () => {
     expect(preservesHistory(before, data)).toBe(true)
     data.measurements[0].reached = 255
     expect(preservesHistory(before, data)).toBe(false)
+  })
+
+  it('rejects new double assignments but keeps older ones saveable', () => {
+    const data = structuredClone(emptyRoster)
+    const target = player('Nele', 'Test')
+    const source = player('Nele', 'Test')
+    data.players.push(target, source)
+    const teamId = crypto.randomUUID()
+    const seasonId = crypto.randomUUID()
+    data.teams.push({ id: teamId, name: 'Team A', archived: false, system: '', goal: '' })
+    data.seasons.push({ id: seasonId, name: '2025/26', archived: false, starts: '', ends: '' })
+    addToTeam(data, teamId, target.id)
+    data.memberships.push({ id: crypto.randomUUID(), teamId, seasonId, playerId: source.id, jersey: '', active: true })
+    const before = structuredClone(data)
+    // Zusammenführen darf keine zweite aktive Zuordnung erzeugen.
+    mergePlayers(data, source.id, target.id)
+    expect(doubleMemberships(data).size).toBe(0)
+    expect(preservesHistory(before, data)).toBe(true)
+    const doubled = structuredClone(data)
+    doubled.memberships.find(row => row.playerId === target.id && row.seasonId === seasonId)!.active = true
+    expect(preservesHistory(data, doubled)).toBe(false)
+    expect(preservesHistory(doubled, structuredClone(doubled))).toBe(true)
+    removeFromTeam(doubled, teamId, target.id)
+    expect(preservesHistory(data, doubled)).toBe(true)
   })
 })

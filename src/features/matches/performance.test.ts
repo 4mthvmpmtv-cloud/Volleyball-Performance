@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { append, undo } from './engine'
 import { roles, roleWeights, type Discipline, type Grade, type MatchDoc, type Role } from './model'
-import { playerSummary, progression, ratings, teamSummary, type Rating } from './stats'
+import { ringArc } from './PerformanceRing'
+import { playerSummary, progression, ratings, teamSummary, toneOf, type Rating } from './stats'
 import { sampleMatch } from './testing'
 
 /** Spiel, in dem die erste Person auf der gewünschten Position geführt wird. */
@@ -84,5 +85,27 @@ describe('Spielerperformance', () => {
 
   it('leaves the team performance at 20 percent per discipline regardless of positions', () => {
     for (const role of roles) expect(teamSummary(ratings(fiveActions(matchAs(role)))).performance).toBeCloseTo(55)
+  })
+})
+
+describe('Leistungsring', () => {
+  const circle = 2 * Math.PI * 44
+  /** Sichtbarer Anteil: Bogen plus die beiden runden Enden. */
+  const visible = (value: number | null) => {
+    const { length } = ringArc(value)
+    return value === null || value <= 0 || value >= 100 ? length / circle : (length + 9) / circle
+  }
+
+  it.each([null, 0, 5, 29.4, 50, 75, 99, 100] as const)('fills exactly the value %s', value => {
+    expect(visible(value)).toBeCloseTo((value ?? 0) / 100, 6)
+  })
+
+  it('starts the rounded arc at 12 o\'clock and never grows past a small value', () => {
+    expect(ringArc(50).offset).toBe(-4.5)
+    expect(ringArc(1).length).toBeCloseTo(0.01)
+  })
+
+  it('colours the ring by value only', () => {
+    expect([0, 29, 30, 49, 50, 79, 80, 100].map(toneOf)).toEqual(['error', 'error', 'bad', 'bad', 'good', 'good', 'very', 'very'])
   })
 })

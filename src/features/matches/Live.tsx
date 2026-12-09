@@ -191,7 +191,7 @@ function Board({ stored: match }: { stored: MatchDoc }) {
     </div>
 
     <section className="vp-pane vp-live-players" aria-label="Einzelspielerperformance">
-      <h2><i aria-hidden="true" />Einzelspieler – {match.teamName}</h2>
+      <h2><i aria-hidden="true" />Einzelspielerperformance – {match.teamName}</h2>
       <PlayerCards lineup={set.lineup} players={match.players} rows={rows} selected={selected} onSelect={select} />
     </section>
     <section className="vp-pane vp-live-team" aria-label="Teamperformance">
