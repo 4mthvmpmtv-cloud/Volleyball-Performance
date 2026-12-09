@@ -8,7 +8,8 @@ export async function authorizeDevice(page: Page, organization: string, key: str
   await dialog.getByLabel('Vereins-ID').fill(organization)
   await dialog.getByLabel('Verwaltungsschlüssel').fill(key)
   await dialog.getByRole('button', { name: 'Gerät freigeben', exact: true }).click()
-  await expect(dialog.getByText('Dieses Gerät ist freigegeben für')).toBeVisible()
+  await expect(dialog.getByText('Dieses Gerät ist freigegeben für'), 'Vereinszugang: ' + (await dialog.locator('.vp-club-access').innerText().catch(() => '(nicht lesbar)')))
+    .toBeVisible()
   await dialog.getByRole('button', { name: 'Fertig' }).click()
   await expect(dialog).toHaveCount(0)
 }
