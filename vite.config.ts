@@ -2,6 +2,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { loadEnv } from 'vite'
+import { readFileSync } from 'node:fs'
 import { defineConfig } from 'vitest/config'
 
 export default defineConfig(({ mode }) => {
@@ -25,6 +26,13 @@ export default defineConfig(({ mode }) => {
     },
     plugins: [
       react(),
+      {
+        // iOS lädt das Apple-Symbol ohne Anmeldung der Seite nach. Hinter einem Zugangsschutz (Vercel-Testumgebung)
+        // bekäme es die Anmeldeseite und zeigt ein Ersatzsymbol; eingebettet bleibt es unabhängig davon.
+        name: 'inline-apple-touch-icon',
+        transformIndexHtml: html => html.replace('/icons/v2/apple-touch-icon.png',
+          'data:image/png;base64,' + readFileSync('public/icons/v2/apple-touch-icon.png').toString('base64')),
+      },
       tailwindcss(),
       VitePWA({
         registerType: 'prompt',
