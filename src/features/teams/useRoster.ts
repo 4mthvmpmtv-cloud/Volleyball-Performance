@@ -215,7 +215,8 @@ export function useRoster() {
   useEffect(() => {
     const check = () => { void refreshRoster() }
     // Beim Bereichswechsel bleibt der bereits geladene Bestand sichtbar und wird im Hintergrund geprüft.
-    const mount = () => { void refreshRoster(false, state.kind !== 'ready') }
+    // Ohne Freigabe gibt es keinen Bestand zu verbergen: Die Eingabemaske des Vereinszugangs darf dabei nicht neu aufgebaut werden.
+    const mount = () => { void refreshRoster(false, state.kind !== 'ready' && state.kind !== 'unauthorized') }
     const focus = () => { void refreshRoster(false, false) }
     const visible = () => { if (document.visibilityState === 'visible') focus() }
     mount()
