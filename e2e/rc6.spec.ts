@@ -1,4 +1,4 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from '@playwright/test'
 
 /** RC.6: Visuelle Feinabstimmung. Prüft Werte der Materialebene, keine Pixelvergleiche. */
 const alpha = (color: string) => {
