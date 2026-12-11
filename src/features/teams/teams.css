@@ -124,7 +124,7 @@
 .vp-team-notice { margin: 0; color: var(--text); font-weight: 600 }
 .vp-team-row { display: flex; align-items: center; gap: 10px }
 .vp-team-row > .vp-team-person { flex: 1; min-width: 0 }
-.vp-team-jersey { width: 4.2rem; min-height: 44px; text-align: center; border: 1px solid var(--edge); border-radius: 10px; background: var(--bg); color: var(--text); font: inherit }
+.vp-team-jersey { width: 4.2rem; min-height: 44px; text-align: center; border: 1px solid var(--edge); border-radius: 10px; background: color-mix(in srgb, var(--bg) 34%, transparent); color: var(--text); font: inherit }
 .vp-team-toggle { flex: 0 0 44px; width: 44px; height: 44px; border: 1px solid var(--edge) }
 .vp-team-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px }
 .vp-team-grid input, .vp-team-grid select { width: 100% }
