@@ -3,24 +3,23 @@
 .vp-is-live .vp-main { max-width:none }
 .vp-live {
   --pane-sheen:color-mix(in srgb,#fff calc(var(--glass-reflection) * .75),transparent);
-  --pane-body:linear-gradient(170deg,#fffffff0,#eef5f9de 55%,#d3e3eee6);
-  --pane-edge:#ffffffd9; --chip:#ffffffe8; --chip-edge:#ffffff; --rule:#2c47562b; --active:#d3f3d2; --active-edge:#12742f; --shine:#ffffffd0;
+  --pane-body:linear-gradient(170deg,#ffffffa6,#eef5f98c 55%,#d3e3ee94);
+  --pane-edge:#ffffff66; --chip:#ffffff52; --chip-edge:#ffffff70; --rule:#2c47562b; --active:#d3f3d2; --active-edge:#12742f; --shine:#ffffff70;
   position:relative; display:flex; flex-direction:column; gap:8px; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
 :root:not([data-theme=light]) .vp-live {
   --pane-sheen:color-mix(in srgb,#fff calc(var(--glass-reflection) * .17),transparent);
-  --pane-body:linear-gradient(170deg,#344a59e6,#1b2a36de 55%,#121c25eb);
-  --pane-edge:#ffffff38; --chip:#ffffff1c; --chip-edge:#ffffff30; --rule:#ffffff1f; --active:#1f5a34; --active-edge:#7fd695; --shine:#ffffff30 }
+  --pane-body:linear-gradient(170deg,#344a5986,#1b2a367a 55%,#121c2590);
+  --pane-edge:#ffffff24; --chip:#ffffff14; --chip-edge:#ffffff22; --rule:#ffffff1f; --active:#1f5a34; --active-edge:#7fd695; --shine:#ffffff1a }
 /* Ohne Foto im Hintergrund entsteht das Glas aus Verläufen und Kantenlicht, ganz ohne Filter: Schrift bleibt scharf. */
 .vp-pane { min-width:0; border-radius:22px; border:1px solid var(--pane-edge);
   background:linear-gradient(118deg,#fff0 26%,var(--pane-sheen) 44%,#fff0 60%),var(--pane-body);
-  box-shadow:0 0 0 1px var(--glass-edge-dark),0 16px 32px -18px #05121fb0,inset 1px 1.5px 0 var(--shine),inset -1px -1px 0 var(--shine),
-    inset 0 0 calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -.9) var(--shine),
-    inset 0 calc(var(--glass-refract) * -1.2) calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -1.4) #0a1c2a70 }
+  box-shadow:0 12px 26px -20px #05121f80,inset 1px 1.5px 0 var(--shine),
+    inset 0 0 calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -.9) var(--shine) }
 .vp-live h2 { font-size:.9rem }
 
 /* Spielstand */
 .vp-live-top { display:grid; grid-template-columns:48px minmax(0,1fr) 56px; gap:10px; align-items:center }
-.vp-round { display:grid; place-content:center; justify-items:center; width:48px; height:48px; border-radius:50%; border:1px solid var(--chip-edge); background:var(--chip); box-shadow:0 6px 16px -8px #05121f90 }
+.vp-round { display:grid; place-content:center; justify-items:center; width:48px; height:48px; border-radius:50%; border:1px solid var(--chip-edge); background:var(--chip); box-shadow:none }
 .vp-sync-compact { width:56px; height:56px }
 .vp-sync-compact svg { width:18px; height:18px; color:var(--success) }
 .vp-sync-compact small { font-size:.6rem; font-weight:700; line-height:1.1 }
@@ -39,7 +38,7 @@
 /* Nur die Farbe blitzt auf: skalierte Schrift würde unscharf gezeichnet. */
 @keyframes vp-count { from { color:var(--active-edge) } }
 .vp-plus { position:relative; overflow:hidden; width:clamp(68px,7vw,96px); height:58px; border-radius:16px; color:#fff; font-size:1.5rem; font-weight:800; touch-action:manipulation;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--club) 88%,#000),color-mix(in srgb,var(--club) 58%,#000)); border:1px solid #ffffff55; box-shadow:0 8px 18px -8px #05121fa0,inset 0 1px #ffffff55 }
+  background:linear-gradient(180deg,color-mix(in srgb,var(--club) 88%,#000),color-mix(in srgb,var(--club) 58%,#000)); border:1px solid #ffffff30; box-shadow:inset 0 1px #ffffff30 }
 .vp-plus span { position:relative; z-index:1 }
 .vp-plus::before { content:''; position:absolute; inset:0; background:#a3261f; transform:scaleX(0); transform-origin:left }
 .vp-plus.is-holding::before { transform:scaleX(1); transition:transform .6s linear }
@@ -58,7 +57,7 @@
 .vp-live-rating { display:flex; flex-direction:column; gap:4px; padding:8px 10px }
 .vp-tabs { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:3px; border-radius:15px; background:var(--chip); border:1px solid var(--chip-edge) }
 .vp-tabs button { display:flex; align-items:center; justify-content:center; gap:8px; min-height:40px; border-radius:12px; font-weight:700; font-size:.92rem }
-.vp-tabs button[aria-pressed=true] { background:var(--active); box-shadow:inset 0 0 0 1px var(--active-edge),0 4px 10px -6px #05121f80 }
+.vp-tabs button[aria-pressed=true] { background:var(--active); box-shadow:inset 0 0 0 1px var(--active-edge) }
 .vp-live-status { display:flex; gap:10px; justify-content:space-between; min-height:20px; padding:0 4px; font-size:.8rem; white-space:nowrap }
 .vp-live-status span { overflow:hidden; text-overflow:ellipsis }
 .vp-live-status [role=status] { color:var(--muted); text-align:right }
@@ -67,8 +66,8 @@
 .vp-matrix-row h2 { display:flex; align-items:center; gap:8px; font-size:.92rem; line-height:1.2; min-width:0 }
 .vp-matrix-row h2 svg { width:24px; height:24px }
 .vp-rate { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100%; max-height:76px; min-height:48px; min-width:0; padding:2px; border-radius:15px; line-height:1.15; touch-action:manipulation;
-  color:#16120a; background:linear-gradient(180deg,#ffffff5c,#ffffff0a 48%,#0000000d),var(--tone); border:1px solid #ffffffa0; box-shadow:0 5px 10px -6px #05121f90,inset 0 -3px #00000024 }
-.vp-rate-very { color:#fff; background:linear-gradient(180deg,#ffffff2e,#ffffff05 48%,#0000001f),var(--tone) }
+  color:#16120a; background:linear-gradient(180deg,#ffffff26,#ffffff00 55%),var(--tone); border:1px solid #ffffff55; box-shadow:none }
+.vp-rate-very { color:#fff; background:linear-gradient(180deg,#ffffff1a,#ffffff00 55%),var(--tone) }
 .vp-rate b { font-size:1rem; font-weight:750 }
 .vp-rate small { font-size:.7rem; font-weight:600; text-align:center; overflow-wrap:anywhere }
 .vp-rate:active:not(:disabled) { transform:scale(.95); filter:brightness(.9) }
@@ -80,7 +79,7 @@
 /* Spielsteuerung */
 .vp-live-bar { display:flex; align-items:center; gap:8px; padding:6px 10px; border-radius:18px }
 .vp-control { flex:1 1 auto; display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; min-width:0; padding:4px 8px; border-radius:14px; white-space:nowrap; font-weight:650; font-size:.9rem;
-  background:linear-gradient(180deg,var(--pane-sheen),#fff0 55%),var(--chip); border:1px solid var(--chip-edge); box-shadow:inset 0 1px var(--shine),0 6px 14px -8px #05121fa0 }
+  background:var(--chip); border:1px solid var(--chip-edge); box-shadow:inset 0 1px var(--shine) }
 .vp-control:active { filter:brightness(.92); transform:scale(.97) }
 .vp-control em { font-style:normal; font-size:.72rem; min-width:20px; padding:0 5px; border-radius:10px; background:var(--active) }
 .vp-divider { align-self:stretch; width:1px; margin:6px 4px; background:var(--rule) }
@@ -92,8 +91,8 @@
 .vp-player-cards,.vp-gauges { list-style:none; margin:0; padding:0 }
 .vp-player-cards { flex:1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px }
 .vp-player-cards button { display:flex; flex-direction:column; align-items:center; gap:2px; width:100%; height:100%; min-height:72px; padding:3px 2px 4px; border-radius:15px; line-height:1.2;
-  background:linear-gradient(180deg,var(--pane-sheen),#fff0 55%),var(--chip); border:2px solid var(--chip-edge); box-shadow:inset 0 1px var(--shine),0 6px 14px -8px #05121fa0 }
-.vp-player-cards button[aria-pressed=true] { background:var(--active); border-color:var(--active-edge); box-shadow:inset 0 0 0 1px var(--active-edge),0 6px 14px -8px #05121fa0 }
+  background:color-mix(in srgb,var(--chip) 60%,transparent); border:1px solid var(--chip-edge); box-shadow:none }
+.vp-player-cards button[aria-pressed=true] { background:var(--active); border-color:var(--active-edge); box-shadow:inset 0 0 0 1px var(--active-edge) }
 .vp-player-cards em { display:flex; align-items:baseline; justify-content:center; gap:4px; font-style:normal; white-space:nowrap }
 .vp-player-cards b { font-size:1.15rem; line-height:1.1; font-variant-numeric:tabular-nums }
 .vp-player-cards .vp-card-name { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; line-clamp:2; flex:none; font-size:.7rem; font-weight:600; line-height:1.1; max-width:100%; overflow:hidden; overflow-wrap:anywhere; text-align:center }
@@ -168,8 +167,10 @@
   .vp-rate b { font-size:.78rem }
   .vp-rate small { font-size:.58rem; line-height:1.1 }
   .vp-live-bar { grid-template-columns:repeat(2,minmax(0,1fr)) }
-  .vp-live { padding-bottom:76px }
-  .vp-live-bar .vp-undo { position:fixed; right:12px; bottom:max(12px,env(safe-area-inset-bottom)); z-index:4; padding:4px 18px; background:var(--surface); border-color:var(--active-edge); box-shadow:0 8px 24px #0007 }
+  .vp-live { padding-bottom:calc(68px + env(safe-area-inset-bottom)) }
+  /* rc.6: Rückgängig liegt in einem eigenen, freigehaltenen Streifen am unteren Rand und deckt am Seitenende keine Bewertungsfläche oder Karte ab. */
+  .vp-live-bar .vp-undo { position:fixed; left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); bottom:max(8px,env(safe-area-inset-bottom)); z-index:4; min-height:48px; justify-content:center;
+    background:color-mix(in srgb,var(--chip) 70%,transparent); -webkit-backdrop-filter:blur(14px) saturate(1.5); backdrop-filter:blur(14px) saturate(1.5); border-color:var(--active-edge); box-shadow:none }
   .vp-live-team { order:6 }
   .vp-live-players { order:5 }
   .vp-live-bar { order:4 }
@@ -190,10 +191,10 @@
  * damit Spielstand, Feld, Tracking-Punkte und Ringe unverändert lesbar sind. Kein Filter, keine Animation.
  */
 .vp-has-scene.vp-is-live .vp-live {
-  --pane-body:linear-gradient(170deg,#ffffffe6,#eef5f9d8 55%,#d3e3eee0);
+  --pane-body:linear-gradient(170deg,#ffffffb0,#eef5f99a 55%,#d3e3eea0);
 }
 :root:not([data-theme=light]) .vp-has-scene.vp-is-live .vp-live {
-  --pane-body:linear-gradient(170deg,#344a59e0,#1b2a36d6 55%,#121c25e2);
+  --pane-body:linear-gradient(170deg,#344a5995,#1b2a3688 55%,#121c259a);
 }
 .vp-has-scene.vp-is-live .vp-pane.vp-scoreboard { background:var(--pane-body) }
 @media (max-width:760px) {

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0-rc.6 · 11.12.2026 (noch nicht veröffentlicht)
+
+Visuelle Feinabstimmung des bestehenden Designsystems, kein Redesign. Keine Änderung an Datenbank, Datenmodell, Berechnungen, Bewertungsfarben oder Funktionen.
+
+- Glas: höhere Transparenz in allen drei Stufen (Dezent, Ausgewogen, Intensiv bleiben deutlich unterscheidbar), weniger milchige und weißliche Tönung, hellere Kartenverläufe entfernt, Kantenlicht und weiße Ränder deutlich dezenter, Schlagschatten und Plastikrand reduziert, Hintergrundbilder treten stärker hervor
+- Verschachtelte Flächen (Karten in Karten, Einstellungen, Dialoge) nur leicht getönt und ohne eigenen Schatten, damit sie sich nicht undurchsichtig aufaddieren
+- Auswahlfelder, Eingabefelder, Filter, Segmentschalter und Aktionsknöpfe durchscheinend im selben Material; Navigation transparenter
+- Leistungsringe: durchsichtiger Innenraum statt weißer Scheibe, kein Außenschatten, schlanke Kante; Farben, Prozentwerte und Formeln unverändert; ein Ring für Dashboard, Analyse, Spielerprofil und Live-Spiel
+- Live-Spiel: Spielstand nicht mehr milchig, Spielfeldrahmen und Linien zurückgenommen, Spielerfelder und Leistungskarten transparent im Designsystem, Bewertungsknöpfe ohne Plastikkanten (Farben unverändert)
+- iPhone: „Rückgängig“ liegt in einem freigehaltenen Streifen am unteren Rand und überdeckt am Seitenende keine Bewertungsfläche und keine Karte; iPad quer unverändert ohne zusätzliches Scrollen
+- Neue Tests `e2e/rc6.spec.ts` und eine Überdeckungsprüfung in `e2e/live-area.spec.ts`
+- [Abnahme rc.6](docs/testing/ABNAHME-RC6.md), [Prüfbericht](docs/testing/PRUEFBERICHT-RC6.md), [Vorher/Nachher](docs/testing/rc6/)
+
 ## 1.0.0-rc.5 · 09.12.2026 (noch nicht veröffentlicht)
 
 - Liquid Glass deutlich transparenter in allen drei Stufen und beiden Darstellungen; reine Material- und Alphawerte, Kantenlicht unverändert. Der Flächenfilter auf Karten in „Intensiv“ entfällt: Hintergrund scheint klar durch, Scrollen bleibt flüssig.

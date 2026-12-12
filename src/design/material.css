@@ -19,22 +19,22 @@
   --photo-milk: #0a1620;
   --photo-print: #07121b;
   --photo-head: #091822;
-  --photo-clear-balanced: 58%;
-  --photo-clear-intense: 76%;
+  --photo-clear-balanced: 64%;
+  --photo-clear-intense: 82%;
   --photo-clear: var(--photo-clear-balanced);
-  --photo-floating-clear: 44%;
+  --photo-floating-clear: 54%;
   --photo-streak: 8%;
   --photo-muted: var(--muted);
-  --glass-lift: 12%;
-  --glass-floating-lift: 7%;
-  --glass-transmission: 62%;
-  --glass-floating-transmission: 30%;
+  --glass-lift: 7%;
+  --glass-floating-lift: 5%;
+  --glass-transmission: 66%;
+  --glass-floating-transmission: 32%;
   --glass-reflection: 72%;
   --glass-blur: 18px;
   --glass-saturate: 1.65;
   --glass-refract: 9px;
-  --glass-glow: 24%;
-  --glass-depth: 56%;
+  --glass-glow: 12%;
+  --glass-depth: 34%;
   --glass-edge-dark: #00000073;
   --glass-scene:
     radial-gradient(ellipse at 68% 7%, var(--scene-light), transparent 49%),
@@ -60,45 +60,45 @@
   --glass-lens-light: #fcffff;
   --glass-lens-ink: #36534d;
   --photo-veil: #deeaf52e;
-  --photo-milk: #f3fbff;
-  --photo-print: #f5fcff;
+  --photo-milk: #e4f0f7;
+  --photo-print: #eef7fc;
   --photo-head: #0e2736;
-  --photo-clear-balanced: 50%;
-  --photo-clear-intense: 70%;
+  --photo-clear-balanced: 58%;
+  --photo-clear-intense: 78%;
   --photo-muted: #233739;
   --glass-edge-dark: #2b4a6030;
 }
 
 :is(:root, .vp-material-sample)[data-glass=subtle] {
-  --photo-clear: 34%;
-  --photo-floating-clear: 24%;
+  --photo-clear: 36%;
+  --photo-floating-clear: 30%;
   --photo-streak: 0%;
   --glass-lift: 3%;
   --glass-floating-lift: 3%;
-  --glass-transmission: 34%;
-  --glass-floating-transmission: 16%;
+  --glass-transmission: 36%;
+  --glass-floating-transmission: 18%;
   --glass-reflection: 30%;
   --glass-blur: 6px;
   --glass-saturate: 1.1;
   --glass-refract: 0px;
-  --glass-glow: 6%;
-  --glass-depth: 34%;
+  --glass-glow: 4%;
+  --glass-depth: 22%;
 }
 
 :is(:root, .vp-material-sample)[data-glass=strong] {
   --photo-clear: var(--photo-clear-intense);
-  --photo-floating-clear: 60%;
-  --photo-streak: 20%;
-  --glass-lift: 16%;
-  --glass-floating-lift: 10%;
-  --glass-transmission: 84%;
+  --photo-floating-clear: 70%;
+  --photo-streak: 12%;
+  --glass-lift: 9%;
+  --glass-floating-lift: 6%;
+  --glass-transmission: 86%;
   --glass-floating-transmission: 28%;
   --glass-reflection: 96%;
   --glass-blur: 30px;
   --glass-saturate: 2.1;
   --glass-refract: 16px;
-  --glass-glow: 40%;
-  --glass-depth: 72%;
+  --glass-glow: 20%;
+  --glass-depth: 44%;
 }
 
 
@@ -160,12 +160,11 @@
   background-clip: padding-box;
   /* Außen: dunkle Haarlinie und Schlagschatten trennen Ebenen. Innen: Licht läuft von der Kante ins Glas. */
   --glass-shell:
-    0 0 0 1px var(--glass-edge-dark),
-    0 2px 5px -1px color-mix(in srgb, var(--glass-shadow) 20%, transparent),
-    0 18px 40px -18px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent),
-    inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .55), transparent),
+    0 0 0 1px color-mix(in srgb, var(--glass-edge-dark) 45%, transparent),
+    0 12px 30px -20px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent),
+    inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .3), transparent),
     inset 0 0 calc(var(--glass-refract) * 2.2) calc(var(--glass-refract) * -.8) color-mix(in srgb, var(--glass-light) var(--glass-glow), transparent),
-    inset 0 calc(var(--glass-refract) * -1.2) calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -1.4) color-mix(in srgb, var(--glass-obscure) 55%, transparent);
+    inset 0 calc(var(--glass-refract) * -1.2) calc(var(--glass-refract) * 2) calc(var(--glass-refract) * -1.4) color-mix(in srgb, var(--glass-obscure) 30%, transparent);
   box-shadow: var(--glass-shell);
 }
 
@@ -184,7 +183,7 @@
   --muted: var(--photo-muted);
   --glass-tint: color-mix(in srgb, var(--photo-milk), transparent var(--photo-clear));
   background-image:
-    linear-gradient(180deg, color-mix(in srgb, var(--photo-print) 16%, transparent), transparent 80%),
+    linear-gradient(180deg, color-mix(in srgb, var(--photo-print) 7%, transparent), transparent 80%),
     radial-gradient(ellipse at 9% -8%, color-mix(in srgb, var(--glass-light) var(--glass-highlight), transparent), transparent 75%),
     linear-gradient(127deg, transparent 22%, color-mix(in srgb, var(--glass-light) var(--photo-streak), transparent) 48%, transparent 62%),
     radial-gradient(ellipse at 100% 100%, color-mix(in srgb, var(--glass-obscure) 22%, transparent), transparent 58%);
@@ -213,7 +212,7 @@
 .vp-dialog {
   --glass-tint: var(--glass-floating);
   --glass-highlight: var(--glass-floating-lift);
-  box-shadow: var(--glass-shell), 0 26px 52px -20px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent);
+  box-shadow: var(--glass-shell), 0 18px 40px -24px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent);
 }
 
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
@@ -243,16 +242,16 @@
     position: absolute;
     inset: -1px;
     z-index: -1;
-    padding: calc(1px + var(--glass-refract) * .28);
+    padding: calc(1px + var(--glass-refract) * .05);
     border-radius: inherit;
     pointer-events: none;
     background:
-      radial-gradient(ellipse at 10% -6%, color-mix(in srgb, var(--glass-light) 55%, transparent), transparent 44%),
-      radial-gradient(ellipse at 97% 105%, color-mix(in srgb, var(--glass-light) 42%, transparent), transparent 36%),
+      radial-gradient(ellipse at 10% -6%, color-mix(in srgb, var(--glass-light) 34%, transparent), transparent 44%),
+      radial-gradient(ellipse at 97% 105%, color-mix(in srgb, var(--glass-light) 22%, transparent), transparent 36%),
       linear-gradient(126deg, transparent 26%, color-mix(in srgb, var(--glass-obscure) 20%, transparent) 55%, transparent 76%);
     box-shadow:
-      inset 1px 1.5px 0 color-mix(in srgb, var(--glass-light) 78%, transparent),
-      inset -1px -1px 0 color-mix(in srgb, var(--glass-light) 46%, transparent);
+      inset 1px 1.5px 0 color-mix(in srgb, var(--glass-light) 40%, transparent),
+      inset -1px -1px 0 color-mix(in srgb, var(--glass-light) 20%, transparent);
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
@@ -269,12 +268,11 @@
   color: var(--text);
   border-radius: 999px;
   background: linear-gradient(152deg,
-    color-mix(in srgb, var(--glass-lens-light) 86%, transparent),
-    color-mix(in srgb, var(--lens-tint) 90%, transparent) 78%);
+    color-mix(in srgb, var(--glass-lens-light) 38%, transparent),
+    color-mix(in srgb, var(--lens-tint) 44%, transparent) 78%);
   box-shadow:
-    inset 0 1px 1px color-mix(in srgb, var(--glass-light) 72%, transparent),
-    inset 0 -2px 3px color-mix(in srgb, var(--glass-obscure) 29%, transparent),
-    0 5px 12px -6px color-mix(in srgb, var(--glass-shadow) 65%, transparent);
+    inset 0 1px 1px color-mix(in srgb, var(--glass-light) 38%, transparent),
+    inset 0 -1px 2px color-mix(in srgb, var(--glass-obscure) 16%, transparent);
 }
 
 .vp-lens::after {
@@ -332,15 +330,13 @@
 /* Bedienelemente innerhalb der Flächen: kleine Glaskörper mit Lichtreaktion beim Berühren. */
 :is(.vp-action, .vp-status, .vp-sync, .vp-segments, .vp-match-open, .vp-tiles button, .vp-pick, .vp-switcher > button, .vp-bench button) {
   --chip-shadow:
-    inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .5), transparent),
-    inset 0 -1px color-mix(in srgb, var(--glass-obscure) 28%, transparent),
-    0 6px 14px -9px color-mix(in srgb, var(--glass-shadow) var(--glass-depth), transparent);
+    inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .26), transparent);
   box-shadow: var(--chip-shadow);
   transition: box-shadow var(--short), filter var(--short), transform var(--short), background-color var(--short);
 }
 
 :is(.vp-action:not(.vp-primary), .vp-status, .vp-sync, .vp-match-open, .vp-tiles button, .vp-switcher > button, .vp-bench button) {
-  background-image: linear-gradient(180deg, color-mix(in srgb, var(--glass-light) var(--glass-lift), transparent), transparent 58%);
+  background-image: linear-gradient(180deg, color-mix(in srgb, var(--glass-light) calc(var(--glass-lift) * .6), transparent), transparent 58%);
 }
 
 :is(.vp-action, .vp-match-open, .vp-tiles button, .vp-switcher > button, .vp-bench button, .vp-segments button):active:not(:disabled) {
@@ -350,8 +346,7 @@
 }
 
 .vp-segments button[aria-pressed=true] {
-  box-shadow: inset 0 0 0 1px var(--accent-ink), inset 0 1px 1px color-mix(in srgb, var(--glass-light) 55%, transparent),
-    0 5px 12px -7px color-mix(in srgb, var(--glass-shadow) 80%, transparent);
+  box-shadow: inset 0 0 0 1px var(--accent-ink), inset 0 1px 1px color-mix(in srgb, var(--glass-light) 30%, transparent);
 }
 
 @media (hover: hover) {
@@ -378,4 +373,27 @@
     -webkit-backdrop-filter: none;
     backdrop-filter: none;
   }
+}
+
+/*
+ * rc.6: Verschachtelte Flächen. Karten in Karten, Dialogen und Einstellungen werden nur leicht eingefärbt und
+ * erhalten keinen eigenen Schatten, damit sich Glasschichten beim Übereinanderlegen nicht undurchsichtig addieren.
+ */
+:is(.vp-card, .vp-dialog) .vp-card,
+.vp-settings-section .vp-card {
+  --glass-tint: color-mix(in srgb, var(--glass-body), transparent 90%);
+  --glass-shell: inset 0 1px color-mix(in srgb, var(--glass-light) calc(var(--glass-reflection) * .18), transparent);
+  background-image: none;
+  box-shadow: var(--glass-shell);
+}
+:is(.vp-card, .vp-dialog) .vp-card::after,
+.vp-settings-section .vp-card::after { opacity: .35 }
+
+/* Eingabe-, Auswahl- und Filterfelder: durchscheinend statt deckend, einheitliche dezente Kante. */
+:is(.vp-fields, .vp-form-row, .vp-picker, .vp-dialog-body) :is(input:not([type=checkbox], [type=radio], [type=range]), select, textarea),
+.vp-team-jersey,
+.vp-pick select {
+  background: color-mix(in srgb, var(--bg) 34%, transparent);
+  border-color: var(--edge);
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--glass-obscure) 16%, transparent);
 }

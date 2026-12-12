@@ -1,24 +1,20 @@
-# Checkpoint · Version 1.0.0-rc.5
+# Checkpoint · Version 1.0.0-rc.6
 
-Stand 09.12.2026.
+Stand 11.12.2026.
 
-- **Auftrag:** rc.5 (transparenteres Glas, Vereinszugang in den Einstellungen, Hintergrund je Bereich, Hintergrund im Live-Spiel).
-- **Branch:** `feature/rc5` → `develop` (Pull Request #15). `main` unverändert.
-- **Testadresse:** https://volleyball-performance-test-git-develop-volleyball-performance.vercel.app (Vercel-Zugang erforderlich); aktualisiert sich nach dem Zusammenführen nach `develop`.
-- **Fertig:** alle Punkte inklusive Tests; CI grün (Code-Stand `b4578c3`).
-- **Letzte Tests:** `docs/testing/PRUEFBERICHT-RC5.md`.
+- **Auftrag:** rc.6 (visuelle Feinabstimmung: Glas, Ringe, Live-Spiel; kein Redesign).
+- **Branch:** `feature/rc6` → `develop`. `main` unverändert.
+- **Fertig:** Umsetzung, lokale Tests, Vorher/Nachher, Prüfbericht, Abnahme.
+- **Letzte Tests:** `docs/testing/PRUEFBERICHT-RC6.md`.
 
 ## Offen
 
-1. Zusammenführen von #15 nach `develop` (Freigabe des Projektinhabers).
-2. Persönliche Abnahme auf iPad und iPhone (`ABNAHME-RC5.md`).
-3. Branch `chore/rc2-snapshots` löschen.
-4. Das Repository ist öffentlich; die Hintergrundmotive sind damit öffentlich sichtbar. Eigene Bilder hochladen gibt es nicht; Entscheidung des Projektinhabers.
-5. Freigabe nach `main` erst nach der Abnahme.
-6. WebKit-Live-Test: vereinzelte Zeitüberschreitung im Spielaufbau und eine zeitabhängige Rotationsprüfung beobachten (Ursache offen; Abschnittsmarken im Protokoll).
+1. CI auf dem Pull Request, Referenzbilder in der CI erneuern, Zusammenführen nach `develop` (Freigabe des Projektinhabers).
+2. Persönliche Abnahme auf iPad und iPhone (`ABNAHME-RC6.md`).
+3. Freigabe nach `main` erst nach der Abnahme.
+4. Vorheriger Stand rc.5 siehe Git-Verlauf dieser Datei.
 
 ## Hinweise für die Entwicklung
 
-- Karten nie mit `backdrop-filter` versehen (halbiert die Bildrate beim Scrollen); Transparenz über Alphawerte.
+- Karten nie mit `backdrop-filter` versehen; Transparenz über Alphawerte. Verschachtelte Karten bleiben nur leicht getönt und ohne Schatten.
 - Referenzbilder lassen sich nur in der CI-Umgebung erneuern (Hilfs-Workflow auf einem Hilfsbranch, danach löschen).
-- Der Vereinszugang liegt in den Einstellungen (`ClubAccess`); Bereiche ohne Freigabe zeigen `AccessNotice`.

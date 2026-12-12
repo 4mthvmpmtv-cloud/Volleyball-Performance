@@ -242,6 +242,16 @@ test('live area: score, long press, rotation, ratings, performance and offline e
       expect(box.width).toBeGreaterThanOrEqual(44)
     }
   }
+  // rc.6: Rückgängig überdeckt am Seitenende weder Bewertungsflächen noch Spielerkarten.
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight))
+  const undo = (await button(page, 'Rückgängig').boundingBox())!
+  for (const box of await page.locator('.vp-rate, .vp-player-cards button').all()) {
+    const rect = await box.boundingBox()
+    if (!rect) continue
+    const overlap = rect.x < undo.x + undo.width && rect.x + rect.width > undo.x && rect.y < undo.y + undo.height && rect.y + rect.height > undo.y
+    expect(overlap, 'Rückgängig überdeckt eine Fläche').toBe(false)
+  }
   await expect(page.locator('.vp-live-team .vp-gauge')).toHaveCount(5)
   await expect(page.locator('.vp-live-players .vp-gauge')).toHaveCount(6)
 })
